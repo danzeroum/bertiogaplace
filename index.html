@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projeto Maré · Guia</title>
+<meta name="description" content="Guia único do Projeto Maré: ideia, produtos, dinheiro, pessoas, riscos e todos os documentos do repositório.">
+<meta name="theme-color" content="#0b5c7a">
+<style>
+:root{
+  --accent:#0b5c7a; --accent-strong:#073f55; --accent-soft:#e3f2f7; --gold:#f2a900;
+  --bg:#f6f8fa; --surface:#ffffff; --text:#1c2b33; --muted:#52646e; --border:#d7e0e5;
+  --ok:#2e7d32; --warn:#b26a00; --bad:#b3261e; --shadow:0 1px 3px rgba(10,40,55,.10),0 6px 16px rgba(10,40,55,.06);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Source Serif Pro",Cambria,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --accent:#59c0e0; --accent-strong:#9fdcf0; --accent-soft:#12303b; --bg:#0f171c; --surface:#17232a; --text:#e8eff3; --muted:#a5b6bf; --border:#2b3c46;
+    --ok:#81c784; --warn:#ffb74d; --bad:#ff8a80; --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --accent:#59c0e0; --accent-strong:#9fdcf0; --accent-soft:#12303b; --bg:#0f171c; --surface:#17232a; --text:#e8eff3; --muted:#a5b6bf; --border:#2b3c46;
+  --ok:#81c784; --warn:#ffb74d; --bad:#ff8a80; --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 var(--serif)}
+h1,h2,h3,h4,nav,button,label,summary,.sans{font-family:var(--sans)}
+a{color:var(--accent)} a:hover{color:var(--accent-strong)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--gold);z-index:60;transition:width .1s}
+header.top{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:8px 16px}
+.brand{display:flex;align-items:center;gap:8px;font:700 17px var(--sans);color:var(--text);text-decoration:none}
+.brand svg{width:30px;height:30px}
+.top .sp{flex:1}
+.top button,.btn{font:600 15px var(--sans);min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-strong);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.layout{display:grid;gap:32px;grid-template-columns:1fr}
+@media(min-width:1000px){.layout{grid-template-columns:250px minmax(0,1fr)}}
+aside.toc{font-family:var(--sans);font-size:15px}
+@media(min-width:1000px){aside.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto}}
+aside.toc details{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:6px 12px}
+aside.toc summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+@media(min-width:1000px){aside.toc summary{pointer-events:none}aside.toc summary::marker{content:""}}
+aside.toc ol{list-style:none;margin:0;padding:0 0 8px}
+aside.toc a{display:block;padding:7px 10px;border-radius:8px;color:var(--muted);text-decoration:none;border-left:3px solid transparent}
+aside.toc a:hover{background:var(--accent-soft)}
+aside.toc a.on{color:var(--accent-strong);font-weight:700;border-left-color:var(--gold);background:var(--accent-soft)}
+.doneDot{color:var(--gold);font-weight:900}
+main{min-width:0}
+.hero{padding:40px 0 24px}
+.hero h1{font:800 clamp(30px,5vw,48px)/1.12 var(--sans);letter-spacing:-.02em;margin:0 0 12px}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:60ch;margin:0 0 20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;font-family:var(--sans)}
+.chip{font:600 13px var(--sans);padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong)}
+.chip.ok{background:rgba(46,125,50,.15);color:var(--ok)} .chip.warn{background:rgba(178,106,0,.15);color:var(--warn)} .chip.bad{background:rgba(179,38,30,.13);color:var(--bad)}
+.stairs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;margin:22px 0}
+.stairs button{border:2px solid var(--border);background:var(--surface);border-radius:12px 12px 4px 4px;padding:10px 4px;text-align:center;cursor:pointer;color:var(--text);font:600 13px/1.25 var(--sans);min-height:44px}
+.stairs button .ic{display:block;font-size:26px}
+.stairs button[aria-pressed="true"]{border-color:var(--gold);background:var(--accent-soft)}
+.stairs button:nth-child(1){min-height:86px}.stairs button:nth-child(2){min-height:106px}.stairs button:nth-child(3){min-height:126px}.stairs button:nth-child(4){min-height:146px}.stairs button:nth-child(5){min-height:166px}
+@media(max-width:560px){.stairs button{font-size:11px}.stairs button .ic{font-size:20px}}
+#stairInfo{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--gold);border-radius:10px;padding:14px 18px;box-shadow:var(--shadow);font-family:var(--sans)}
+section.sec{padding:36px 0;border-top:1px solid var(--border)}
+section.sec>h2{font:800 clamp(24px,3.4vw,32px)/1.2 var(--sans);margin:0 0 6px;letter-spacing:-.01em}
+.kicker{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+p.sub{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.prose{max-width:68ch}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0 0 10px}
+.card .btn{margin:2px 6px 2px 0}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.who button{font:600 15px var(--sans);min-height:44px;padding:8px 14px;border:2px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);cursor:pointer}
+.who button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.path ol{padding-left:20px;margin:0}.path li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font:15px/1.45 var(--sans)}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);color:var(--accent-strong)}
+.scroll{overflow-x:auto;border-radius:10px}
+.tool{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:var(--shadow);margin:18px 0;font-family:var(--sans)}
+.tool h3{margin:0 0 4px}.tool .note{color:var(--muted);font-size:14px;margin:0 0 12px}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+input[type=number],input[type=search],input[type=range]{font:16px var(--sans);min-height:44px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);width:100%}
+input[type=range]{padding:0}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:10px;align-items:center;font:14px var(--sans)}
+.bar .track{background:var(--border);border-radius:6px;height:26px;position:relative;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:6px;transition:width .3s}
+.bar .fill.lo{background:var(--gold)} .bar .fill.neg{background:var(--bad)}
+.bar .val{position:absolute;left:8px;top:3px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap}
+.status{font:700 13px var(--sans)}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font:14px var(--sans);margin:0 0 14px}
+.callout{border-left:5px solid var(--gold);background:var(--accent-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-family:var(--sans);font-size:15px}
+.callout.bad{border-left-color:var(--bad)}
+.sev{display:flex;gap:8px;margin-bottom:12px}
+.sev button{font:600 14px var(--sans);min-height:44px;padding:6px 12px;border:2px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);cursor:pointer}
+.sev button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.issue{border:1px solid var(--border);border-left:5px solid var(--border);border-radius:10px;padding:12px 16px;margin:10px 0;background:var(--surface);font-family:var(--sans)}
+.issue.alta{border-left-color:var(--bad)}.issue.media{border-left-color:var(--warn)}.issue.baixa{border-left-color:var(--muted)}
+.issue h4{margin:0 0 4px;font-size:16px}.issue p{margin:0;font-size:15px;color:var(--muted)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font:16px/1.4 var(--sans)}
+.check input{width:24px;height:24px;margin-top:2px;flex:none}
+.meter{height:10px;background:var(--border);border-radius:6px;overflow:hidden;margin:8px 0 14px}
+.meter i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.idx{display:grid;gap:10px;margin-top:12px}
+.idx .grp h3{font-size:15px;margin:14px 0 6px;color:var(--accent-strong)}
+.idx ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.idx li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font:15px/1.4 var(--sans)}
+.idx li a{font-weight:700} .idx li code{font:12px var(--mono);color:var(--muted);display:block;overflow-wrap:anywhere;background:none;padding:0}
+.idx,.idx .grp,.idx li{min-width:0}.idx li{overflow-wrap:anywhere}
+.term{border-bottom:2px dotted var(--accent);cursor:help;background:none;border-top:0;border-left:0;border-right:0;padding:0;color:inherit;font:inherit}
+#pop{position:fixed;z-index:80;max-width:280px;background:var(--text);color:var(--bg);padding:10px 12px;border-radius:8px;font:14px/1.4 var(--sans);box-shadow:var(--shadow);display:none}
+.quiz fieldset{border:1px solid var(--border);border-radius:10px;margin:0 0 12px;padding:12px 16px;background:var(--surface);font-family:var(--sans)}
+.quiz legend{font-weight:700;padding:0 6px}
+.quiz label{display:block;padding:6px 0;min-height:44px}
+.quiz .fb{font-size:14px;margin-top:6px}
+footer.foot{padding:32px 0 60px;color:var(--muted);font:14px/1.5 var(--sans);border-top:1px solid var(--border)}
+code{font:.88em var(--mono);background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+svg text{font-family:var(--sans)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{header.top,aside.toc,#progress,.who,.sev,.tool input,.btn{display:none!important}body{background:#fff;font-size:12pt}.layout{display:block}section.sec{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="Projeto Maré, início">
+    <svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="20" fill="#0b5c7a"/><path d="M12 54c10-10 18-10 28 0s18 10 28 0 10-8 16-4" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M12 72c10-10 18-10 28 0s18 10 28 0 10-8 16-4" fill="none" stroke="#f2a900" stroke-width="7" stroke-linecap="round"/><circle cx="68" cy="28" r="9" fill="#f2a900"/></svg>
+    Projeto Maré
+  </a>
+  <span class="sp"></span>
+  <a class="btn primary" href="painel/index.html">Abrir o painel</a>
+  <button id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">🌓</button>
+</header>
+
+<div class="wrap">
+<div class="layout">
+
+<aside class="toc" aria-label="Sumário">
+  <details id="tocBox" open>
+    <summary>Neste guia <span id="tocCount" style="margin-left:auto;font-weight:400;color:var(--muted)"></span></summary>
+    <ol id="tocList"></ol>
+  </details>
+</aside>
+
+<main id="conteudo" tabindex="-1">
+
+<!-- ============ INÍCIO ============ -->
+<section class="hero" id="inicio" data-toc="Início">
+  <div class="chips"><span class="chip">Bertioga · SP</span><span class="chip">Projeto social</span><span class="chip warn">Em construção</span><span class="chip">Leitura: 10 min</span></div>
+  <h1>Ajudar o pequeno comércio de Bertioga a vender mais, passo a passo.</h1>
+  <p class="lead">Uma escada de 5 degraus, um ajudante de bairro e um painel simples. Começa na banca mais simples e cresce por multiplicação, quarteirão a quarteirão.</p>
+  <div class="stairs" role="group" aria-label="A escada de 5 degraus. Toque num degrau para ver o que ele é.">
+    <button type="button" data-i="0" aria-pressed="true"><span class="ic">💬</span>1 · WhatsApp de loja</button>
+    <button type="button" data-i="1" aria-pressed="false"><span class="ic">📍</span>2 · Apareça no mapa</button>
+    <button type="button" data-i="2" aria-pressed="false"><span class="ic">🔳</span>3 · Pix com QR</button>
+    <button type="button" data-i="3" aria-pressed="false"><span class="ic">🪪</span>4 · Seu MEI</button>
+    <button type="button" data-i="4" aria-pressed="false"><span class="ic">📦</span>5 · Vender mais</button>
+  </div>
+  <div id="stairInfo" aria-live="polite"></div>
+</section>
+
+<!-- ============ COMECE AQUI ============ -->
+<section class="sec" id="comece" data-toc="Comece aqui">
+  <p class="kicker">Por onde entrar</p>
+  <h2>Quem é você?</h2>
+  <p class="sub">Escolha seu papel. Mostramos só os 3 a 5 documentos que importam para você.</p>
+  <div class="who" role="group" aria-label="Escolha seu papel" id="whoBtns"></div>
+  <div class="card path" id="whoOut" aria-live="polite"></div>
+</section>
+
+<!-- ============ A IDEIA ============ -->
+<section class="sec" id="ideia" data-toc="A ideia">
+  <p class="kicker">De onde vem</p>
+  <h2>O que a China fez, traduzido para Bertioga</h2>
+  <p class="sub">Não foi um app: foi uma pilha de 5 camadas. A pesquisa mapeou o que o Brasil já tem e o que falta na cidade: a camada de organização local.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Camada</th><th>China (dado da pesquisa*)</th><th>Em Bertioga</th></tr></thead>
+    <tbody>
+      <tr><td>Bairro como grupo</td><td>7.780 aldeias conectadas ao e-commerce</td><td>Vitrine única por bairro (Centrinho, Enseada…)</td></tr>
+      <tr><td>Coordenação pública</td><td>1.489 condados com centro público</td><td>Prefeitura + associação + Sebrae + operador</td></tr>
+      <tr><td>Logística</td><td>337,8 mil estações em povoados</td><td>Entregadores e pontos de coleta parceiros</td></tr>
+      <tr><td>Pagamento</td><td>QR code universal</td><td><span class="term" tabindex="0" data-def="Pix: pagamento instantâneo do Banco Central. Em 2024 fez 63,8 bilhões de transações, segundo a pesquisa.">Pix</span> com QR</td></tr>
+      <tr><td>Venda e crédito</td><td>Live commerce; crédito pelo histórico de vendas</td><td>WhatsApp (82% dos pequenos negócios); crédito só mais tarde</td></tr>
+    </tbody></table></div>
+  <div class="callout">* Números levantados na pesquisa e <b>ainda a confirmar</b> antes de citar em público. O dado de R$ 700 bi das aldeias Taobao é em <b>yuan</b>, não em reais.</div>
+  <div class="grid g2">
+    <div class="card"><h3>O ajudante de bairro</h3><p>Na China, uma pessoa da própria comunidade ajudava cada vendedor. No Maré é o <b>ajudante</b>: faz os passos <i>com</i> o lojista, nunca por ele. Também gera emprego local.</p><a class="btn" href="docs/product/comunicacao-simples.md">Linguagem simples</a></div>
+    <div class="card"><h3>Duas estratégias, um objetivo</h3><p>Marketplaces dão <b>alcance nacional</b> a quem vende produto. A vitrine Maré (WhatsApp + Pix) serve a quem vende <b>comida e serviço</b> e guarda o cliente e os dados na cidade.</p><a class="btn" href="docs/business/china-model-adaptation.md">Modelo chinês adaptado</a></div>
+  </div>
+</section>
+
+<!-- ============ PRODUTOS ============ -->
+<section class="sec" id="produtos" data-toc="O que já funciona">
+  <p class="kicker">Para usar hoje</p>
+  <h2>As ferramentas prontas</h2>
+  <p class="sub">Tudo abre direto no navegador, sem instalar e sem servidor. Os dados ficam no aparelho.</p>
+  <div class="grid g3">
+    <div class="card"><h3>🧭 Painel de Canais</h3><p>Três telas: <b>Simples</b> (um passo por vez, voz, letra grande), <b>Completo</b> (canais, números, simulador) e <b>Operador</b> (quadro de todas as lojas).</p><a class="btn primary" href="painel/index.html">Abrir painel</a><a class="btn" href="painel/README.md">Como usar</a></div>
+    <div class="card"><h3>🛍️ Vitrine demo</h3><p>Protótipo navegável: vitrine do bairro, carrinho, Pix de mentirinha e painel do operador.</p><a class="btn primary" href="demo/index.html">Abrir demo</a></div>
+    <div class="card"><h3>🧮 Simuladores</h3><p>Margem por canal, custo do operador e ponto de equilíbrio. Dois estão logo abaixo; a planilha completa está no repositório.</p><a class="btn" href="docs/business/simulador_custos_operador.xlsx">Planilha de custos</a><a class="btn" href="docs/pesquisa/comparativo_marketplaces_bertioga.xlsx">Planilha de taxas</a></div>
+  </div>
+
+  <div class="tool" id="toolMargem">
+    <h3>Quanto sobra em cada canal?</h3>
+    <p class="note">Mesmas fórmulas da planilha de taxas (dez/2026). Taxas mudam: confirme no painel de cada plataforma. A Temu não entra: ela negocia o preço-base.</p>
+    <div class="fields">
+      <label>Preço de venda (R$)<input type="number" id="m_p" value="99.90" step="0.01" min="0"></label>
+      <label>Custo do produto (R$)<input type="number" id="m_c" value="35" step="0.01" min="0"></label>
+      <label>Frete que você paga (R$)<input type="number" id="m_f" value="9" step="0.01" min="0"></label>
+      <label>Impostos (%)<input type="number" id="m_t" value="6" step="0.1" min="0"></label>
+    </div>
+    <div id="m_out" class="bars" aria-live="polite"></div>
+    <p class="note" id="m_warn"></p>
+  </div>
+</section>
+
+<!-- ============ CANAIS ============ -->
+<section class="sec" id="canais" data-toc="Canais de venda">
+  <p class="kicker">Onde vender</p>
+  <h2>Cada canal serve a um tipo de negócio</h2>
+  <p class="sub">TikTok Shop, Kwai, Temu, SHEIN, AliExpress, Mercado Livre e Shopee vendem <b>produto físico</b>. Comida e serviço têm outro caminho.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Você vende…</th><th>Comece por</th><th>Depois</th></tr></thead>
+    <tbody>
+      <tr><td>🛍️ Coisas (roupa, artesanato)</td><td>WhatsApp, Google, Mercado Livre, Shopee</td><td>TikTok Shop/Kwai (se grava vídeo), SHEIN, Temu</td></tr>
+      <tr><td>🍲 Comida e bebida</td><td>WhatsApp, iFood, vitrine Maré (Pix)</td><td>Keeta e 99Food <i>só quando houver cobertura em Bertioga</i></td></tr>
+      <tr><td>✂️ Serviço (cabelo, unha, aluguel)</td><td>WhatsApp, Google, Instagram, vitrine Maré</td><td>TikTok (perfil), grupos locais</td></tr>
+    </tbody></table></div>
+  <div class="callout bad"><b>Atenção:</b> a pesquisa inicial recomendava cadastrar lojas sem CNPJ nos marketplaces. Corrigido: marketplaces só <b>depois do MEI</b> (degrau 4).</div>
+  <p><a class="btn" href="docs/pesquisa/bertioga_plataformas_comparativo_executivo.pdf">Comparativo (PDF)</a> <a class="btn" href="docs/pesquisa/bertioga_roteiro_decisao.pdf">Roteiro de decisão (PDF)</a> <a class="btn" href="docs/business/onboarding-inscricoes.md">Guia de inscrições</a> <a class="btn" href="docs/business/china-partners-brazil.md">Canais oficiais</a></p>
+</section>
+
+<!-- ============ DINHEIRO ============ -->
+<section class="sec" id="dinheiro" data-toc="Quem paga">
+  <p class="kicker">Sustentação</p>
+  <h2>Quem paga o operador?</h2>
+  <p class="sub">Cinco pagadores em camadas: lojista, poder público, patrocinadores, parceiros regionais e consumidor. A conta foi corrigida (um erro de R$ 240 mil para R$ 60 mil nos patrocínios).</p>
+
+  <div class="tool" id="toolCen">
+    <h3>Receita do ano 1 em três cenários (R$ mil)</h3>
+    <p class="note">Cenários exploratórios, não promessa. Fonte: <code>docs/business/plano-receitas.md</code>.</p>
+    <div class="bars" id="cenBars"></div>
+    <p class="note">A = plano corrigido (mín–máx, com contrato público). B = sem contrato público. C = no ritmo do piloto (≈ 50 lojas).</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card"><h3>Piloto A · assinatura</h3><p>Valor fixo por mês (hipótese R$ 39). Previsível. Melhor para serviço e agenda, onde pedido é difícil de medir.</p></div>
+    <div class="card"><h3>Piloto B · grátis + por pedido</h3><p>Valor fixo por pedido (hipótese R$ 1,20) com teto mensal (R$ 49). Acompanha a temporada. Risco: pedido combinado por fora (medir, não punir).</p></div>
+  </div>
+  <p>Minha preferência para entrar é o <b>B</b> (sem risco para o lojista), mas o teste decide: sorteio no mesmo bairro e segmento, 15–30 lojas por modelo, regra combinada antes (receita líquida por loja aos 90 dias, retenção ≥ 80%).</p>
+
+  <div class="tool" id="toolEq">
+    <h3>Quantas lojas pagam a conta?</h3>
+    <p class="note">Hipóteses editáveis. Custo de pagamento (PSP) de 1,2% descontado.</p>
+    <div class="fields">
+      <label>Custo mensal do operador (R$)<input type="number" id="e_c" value="1800" min="0" step="100"></label>
+      <label>Assinatura A (R$/mês)<input type="number" id="e_a" value="39" min="0" step="1"></label>
+      <label>Valor por pedido B (R$)<input type="number" id="e_b" value="1.2" min="0" step="0.1"></label>
+      <label>Pedidos Maré por loja/mês<input type="number" id="e_p" value="10" min="0" step="1"></label>
+    </div>
+    <div id="e_out" aria-live="polite"></div>
+  </div>
+
+  <h3 class="sans">Custo do operador por estágio</h3>
+  <div class="bars" id="costBars"></div>
+  <p class="sub">Faixas do simulador, com 65% de encargos sobre CLT e 15% de reserva. O PDF do plano paralelo estimava menos (R$ 7–12 mil e R$ 22–36 mil) porque não aplicava encargos.</p>
+  <p><a class="btn" href="docs/business/plano-receitas.md">Plano de receitas</a> <a class="btn" href="docs/business/estrutura-custos-operador.md">Custos do operador</a> <a class="btn" href="docs/business/operador-cnpj.md">Cartão CNPJ</a> <a class="btn" href="docs/pesquisa/receitas/Plano_de_Receitas_Projeto_Mare.pdf">Plano (PDF)</a></p>
+</section>
+
+<!-- ============ PESSOAS ============ -->
+<section class="sec" id="pessoas" data-toc="Pessoas e multiplicação">
+  <p class="kicker">Equipe e crescimento</p>
+  <h2>Começa voluntário, cresce por multiplicação</h2>
+  <p class="sub">Cada pessoa aprende a base e aplica no seu quarteirão. Depois forma outras. O primeiro salário é da <b>coordenação</b>, só quando a receita pagar.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Escala</th><th>Quem cuida</th><th>Lojas</th><th>Para subir</th></tr></thead>
+    <tbody>
+      <tr><td>Quarteirão</td><td>1 multiplicador</td><td>~10</td><td>≥ 70% no degrau 2 em 30 dias</td></tr>
+      <tr><td>Bairro</td><td>1 embaixador</td><td>30–50</td><td>Retenção ≥ 80% e 1 multiplicador novo</td></tr>
+      <tr><td>Cidade/região</td><td>Coordenação</td><td>100+</td><td>Receita cobre a coordenação</td></tr>
+    </tbody></table></div>
+
+  <div class="tool" id="toolMult">
+    <h3>Quantas lojas a multiplicação alcança?</h3>
+    <p class="note">Simulação de hipóteses. Se o fator por trimestre ficar em 1 ou menos, <b>não cresce</b>: por isso o piloto mede primeiro quantos concluem a formação.</p>
+    <div class="fields">
+      <label>Multiplicadores no início: <output id="o_n">3</output><input type="range" id="r_n" min="1" max="10" value="3"></label>
+      <label>Fator por trimestre: <output id="o_f">1,5</output><input type="range" id="r_f" min="0.5" max="2.5" step="0.1" value="1.5"></label>
+      <label>Lojas por multiplicador: <output id="o_l">12</output><input type="range" id="r_l" min="5" max="15" value="12"></label>
+    </div>
+    <svg id="multSvg" viewBox="0 0 520 190" role="img" aria-label="Lojas alcançadas por trimestre" style="width:100%;height:auto"></svg>
+    <p id="multTxt" aria-live="polite" class="note"></p>
+  </div>
+
+  <div class="callout"><b>Voluntário não recebe pagamento fixo.</b> A Lei 9.608/1998 só permite ressarcimento de despesa comprovada, com termo de adesão. Horário fixo, metas e pagamento em troca podem parecer vínculo. Confirme com advogado.</div>
+  <p><a class="btn" href="docs/business/estrutura-e-multiplicacao.md">Estrutura e multiplicação</a> <a class="btn primary" href="docs/product/kit-multiplicador.md">Kit do multiplicador</a> <a class="btn" href="docs/pesquisa/mare_estrutura_operador.pdf">Plano de estrutura (PDF)</a></p>
+</section>
+
+<!-- ============ RISCOS ============ -->
+<section class="sec" id="riscos" data-toc="O que não fecha">
+  <p class="kicker">Transparência</p>
+  <h2>O que ainda não fecha</h2>
+  <p class="sub">A análise de consistência achou 20 pontos. Estes são os que mais mudam decisões.</p>
+  <div class="legend"><span><b class="ok">✔</b> verificado</span><span><b class="warn">⚠</b> parcial</span><span><b class="bad">❌</b> lacuna</span></div>
+  <div class="sev" role="group" aria-label="Filtrar por gravidade" id="sevBtns">
+    <button type="button" data-s="todas" aria-pressed="true">Todas</button><button type="button" data-s="alta" aria-pressed="false">Alta</button><button type="button" data-s="media" aria-pressed="false">Média</button>
+  </div>
+  <div id="issues"></div>
+  <p><a class="btn" href="docs/analise-consistencia.md">Análise completa</a> <a class="btn" href="docs/legal/memorando-estruturacao-cpsi.md">Memorando jurídico (CPSI)</a> <a class="btn" href="docs/security-lgpd.md">Segurança e LGPD</a></p>
+</section>
+
+<!-- ============ PROSPECÇÃO ============ -->
+<section class="sec" id="prospeccao" data-toc="Achar os primeiros lojistas">
+  <p class="kicker">Mãos à obra</p>
+  <h2>Como achar e validar os primeiros lojistas</h2>
+  <p class="sub">O Gemini acha candidatos no Google. Quem confirma é a Receita. Nada de inventar telefone ou CNPJ.</p>
+  <div class="grid g3">
+    <div class="card"><h3>1 · Achar</h3><p>Prompt único para o Gemini, por categoria e bairro. Campos sem dado viram <code>NAO_ENCONTRADO</code>.</p><a class="btn" href="docs/prospeccao/prompt-gemini.md">Abrir prompt</a></div>
+    <div class="card"><h3>2 · Confirmar</h3><p>Pessoa confere o CNPJ na consulta pública da Receita ou com o dono, na visita.</p><a class="btn" href="docs/prospeccao/modelo-prospeccao.csv">Modelo de planilha</a></div>
+    <div class="card"><h3>3 · Validar</h3><p>Script confere dígitos, situação ATIVA, MEI e município.</p><a class="btn" href="scripts/validar_cnpj.py">validar_cnpj.py</a></div>
+  </div>
+  <div class="callout"><b>Cuidado:</b> MEI é pessoa física. Use só telefone comercial e endereço do estabelecimento. O primeiro contato se identifica e oferece sair. Detalhes em <a href="docs/prospeccao/README.md">prospecção</a>.</div>
+</section>
+
+<!-- ============ PRÓXIMOS PASSOS ============ -->
+<section class="sec" id="proximos" data-toc="Próximos 90 dias">
+  <p class="kicker">O que fazer agora</p>
+  <h2>Checklist dos próximos 90 dias</h2>
+  <p class="sub">Marque o que já fez. O progresso fica salvo neste navegador.</p>
+  <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ckMeter"><i id="ckBar" style="width:0"></i></div>
+  <p class="sans" id="ckTxt" style="font-size:15px;color:var(--muted)"></p>
+  <div id="ckList" class="card"></div>
+  <h3 class="sans">Decisões que só você pode tomar</h3>
+  <ul class="prose">
+    <li><b>Custo real do operador:</b> equipe e infraestrutura, para fechar o ponto de equilíbrio.</li>
+    <li><b>Bairro e grupo de partida:</b> onde recrutar os primeiros multiplicadores.</li>
+    <li><b>Ajudante:</b> voluntário puro ou prestação de serviço por resultado, formalizada.</li>
+    <li><b>Marca única:</b> hoje aparecem “Projeto Maré”, “Bertioga Digital” e “Feito em Bertioga”.</li>
+  </ul>
+</section>
+
+<!-- ============ ÍNDICE ============ -->
+<section class="sec" id="indice" data-toc="Todos os arquivos">
+  <p class="kicker">Mapa do repositório</p>
+  <h2>Todos os documentos e códigos</h2>
+  <p class="sub">Busque por palavra: “taxa”, “CNPJ”, “lojista”, “pix”, “LGPD”…</p>
+  <label class="sans" for="q" style="font-weight:600;font-size:14px">Buscar</label>
+  <input type="search" id="q" placeholder="Ex.: pix, voluntário, ISS" autocomplete="off">
+  <p class="note sans" id="qCount" aria-live="polite" style="font-size:14px;color:var(--muted)"></p>
+  <div class="idx" id="idx"></div>
+  <p class="note sans" style="font-size:14px;color:var(--muted)">Arquivos <code>.md</code> abrem como texto no navegador; no GitHub aparecem formatados.</p>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="sec" id="teste" data-toc="Teste rápido">
+  <p class="kicker">Fixação</p>
+  <h2>Você entendeu o Maré?</h2>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<footer class="foot">
+  <p><b>Como esta página foi desenhada.</b> Organizada por <i>objetivo</i> (quem é você?) e não por pasta (arquitetura de informação); sumário fixo e progresso visível (visibilidade do estado); linguagem simples e termos com explicação ao toque (correspondência com o mundo real); simuladores no lugar de tabelas mortas (aprender fazendo); papéis como ponto de partida (design centrado no usuário). Baseada em “UX no Desenvolvimento de Software”, de Paula Azevedo Macedo.</p>
+  <p>Todo número vem dos documentos do repositório. O que ainda não foi verificado está marcado. Nada aqui substitui contador ou advogado.</p>
+</footer>
+</main>
+</div>
+</div>
+<div id="pop" role="tooltip"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var num=function(v){var n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
+var brl=function(n){return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var br0=function(n){return n.toLocaleString('pt-BR',{maximumFractionDigits:0})};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+
+/* ---- tema */
+var root=document.documentElement;
+var saved=store.get('mare.guia.theme'); if(saved) root.setAttribute('data-theme',saved);
+$('#themeBtn').onclick=function(){
+  var cur=root.getAttribute('data-theme'); if(!cur) cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  var nx=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',nx); store.set('mare.guia.theme',nx);
+};
+
+/* ---- escada */
+var STAIRS=[
+ ['💬','Seu WhatsApp de loja','O cliente já fala com você por aqui. Vamos deixar bonito: nome, horário, endereço, fotos e preços. Não precisa de CNPJ.'],
+ ['📍','Apareça no mapa','Quem chega na cidade procura no mapa do celular. Ajudante põe você no Google Maps com 3 fotos. Não precisa de CNPJ.'],
+ ['🔳','Receba pelo Pix com QR','O cliente paga na hora, sem troco e sem fiado. QR code colado na banca. Não precisa de CNPJ.'],
+ ['🪪','Tenha seu MEI','Com MEI você vende para mais lugares e pode pedir crédito. O Sebrae Aqui e a Sala do Empreendedor ajudam no cadastro.'],
+ ['📦','Vender mais','Conforme o que vende: Brasil todo (produto), entrega (comida) ou redes sociais (serviço). Marketplaces só aparecem aqui.']];
+function stair(i){
+  $$('.stairs button').forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});
+  $('#stairInfo').innerHTML='<b>'+STAIRS[i][0]+' Degrau '+(i+1)+': '+STAIRS[i][1]+'.</b> '+STAIRS[i][2];
+}
+$$('.stairs button').forEach(function(b){b.onclick=function(){stair(+b.dataset.i)}}); stair(0);
+
+/* ---- papéis */
+var ROLES={
+ lojista:{n:'🛍️ Sou lojista',t:[['painel/index.html','Abrir o painel (tela Simples)','Um passo por vez, com voz e letra grande.'],['docs/business/onboarding-inscricoes.md','Guia de inscrições','Passo a passo de cada canal.'],['docs/pesquisa/bertioga_roteiro_decisao.pdf','Roteiro de decisão','Três perguntas para escolher o caminho.']]},
+ multi:{n:'🤝 Quero ser multiplicador',t:[['docs/product/kit-multiplicador.md','Kit do multiplicador','Uma página: rotina, visita de 20 minutos, o que nunca fazer.'],['docs/product/comunicacao-simples.md','Linguagem simples','Como falar com quem tem pouca prática.'],['docs/business/estrutura-e-multiplicacao.md','Estrutura e multiplicação','Cargos, escala e trilha de formação.'],['painel/index.html','Painel','Para registrar o progresso das lojas.']]},
+ oper:{n:'🧭 Sou o operador',t:[['painel/index.html','Painel (tela Operador)','Quadro de todas as lojas e pilotos A×B.'],['docs/business/plano-receitas.md','Plano de receitas','Quem paga, cenários, pilotos.'],['docs/business/estrutura-custos-operador.md','Custos do operador','Estágios, simulador e o que não fecha.'],['docs/prospeccao/README.md','Prospecção','Gemini + Receita para achar lojistas.'],['docs/analise-consistencia.md','Análise de consistência','Os pontos que ainda não fecham.']]},
+ parc:{n:'🏛️ Sou prefeitura, Sebrae ou associação',t:[['README.md','Visão geral','A tese e os números da pesquisa.'],['docs/business/pilot-bertioga.md','Plano do piloto','Bairros, metas, riscos.'],['docs/legal/memorando-estruturacao-cpsi.md','Memorando jurídico','Contrato público de inovação (CPSI).'],['docs/pesquisa/bertioga_plataformas_comparativo_executivo.pdf','Comparativo de canais (PDF)','Uma página para reunião.']]},
+ dev:{n:'💻 Sou desenvolvedor',t:[['docs/architecture/overview.md','Arquitetura','Blocos, camadas e decisões.'],['docs/architecture/data-model.md','Modelo de dados','Multi-tenant e pedidos.'],['docs/architecture/decisions/README.md','Decisões (ADRs)','5 decisões estruturais.'],['backend/README.md','Backend (NestJS)','Esqueleto da API.'],['frontend/README.md','Frontend (PWA)','Vitrine offline-first.']]}
+};
+var wb=$('#whoBtns');
+Object.keys(ROLES).forEach(function(k,i){var b=document.createElement('button');b.type='button';b.textContent=ROLES[k].n;b.setAttribute('aria-pressed',i===0?'true':'false');b.onclick=function(){role(k)};wb.appendChild(b)});
+function role(k){
+  $$('#whoBtns button').forEach(function(b){b.setAttribute('aria-pressed',b.textContent===ROLES[k].n?'true':'false')});
+  $('#whoOut').innerHTML='<h3>Seus próximos passos</h3><ol>'+ROLES[k].t.map(function(x){return '<li><a href="'+x[0]+'"><b>'+esc(x[1])+'</b></a> — '+esc(x[2])+'</li>'}).join('')+'</ol>';
+}
+role('lojista');
+
+/* ---- popovers */
+var pop=$('#pop');
+function showPop(el){pop.textContent=el.dataset.def;pop.style.display='block';var r=el.getBoundingClientRect();pop.style.left=Math.max(8,Math.min(innerWidth-296,r.left))+'px';pop.style.top=(r.bottom+8)+'px'}
+$$('.term').forEach(function(t){t.addEventListener('mouseenter',function(){showPop(t)});t.addEventListener('focus',function(){showPop(t)});t.addEventListener('mouseleave',function(){pop.style.display='none'});t.addEventListener('blur',function(){pop.style.display='none'});t.addEventListener('click',function(){showPop(t)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')pop.style.display='none'});
+document.addEventListener('click',function(e){if(!e.target.closest('.term'))pop.style.display='none'});
+
+/* ---- margem */
+var CH=[['TikTok Shop',function(p){return [p<50?10:6,p<50?4:6]}],['Kwai Shop*',function(){return [20,4]}],['SHEIN Marketplace',function(){return [18,0]}],['AliExpress',function(){return [8,0]}],['Mercado Livre',function(){return [12,0]}],['Shopee',function(p){return [p<80?20:14,p<80?4.5:p<100?16:p<200?20:26]}]];
+function margem(){
+  var P=num($('#m_p').value),C=num($('#m_c').value),F=num($('#m_f').value),T=num($('#m_t').value)/100;
+  var rows=CH.map(function(c){var r=c[1](P);var left=P-(P*r[0]/100+r[1])-F-P*T-C;return {n:c[0],left:left,pct:P?left/P:0}}).sort(function(a,b){return b.left-a.left});
+  var max=Math.max.apply(null,rows.map(function(r){return Math.abs(r.left)}).concat([1]));
+  $('#m_out').innerHTML=rows.map(function(r){var w=Math.max(4,Math.abs(r.left)/max*100);return '<div class="bar"><span>'+r.n+'</span><div class="track"><div class="fill'+(r.left<0?' neg':'')+'" style="width:'+w+'%"></div><span class="val">'+brl(r.left)+' · '+(r.pct*100).toFixed(1).replace('.',',')+'%</span></div></div>'}).join('');
+  var pre=P-C-F; $('#m_warn').textContent=pre<0?'⚠ Com esse custo e frete o produto já dá prejuízo antes das taxas.':(P<50?'⚠ Abaixo de R$ 50 a taxa fixa pesa muito: pense em kits.':'* Kwai: estimativa de terceiros. Confirme no Seller Center.');
+}
+$$('#toolMargem input').forEach(function(i){i.addEventListener('input',margem)}); margem();
+
+/* ---- cenários e custos */
+function bars(id,items,unit){
+  var max=Math.max.apply(null,items.map(function(x){return x.hi}));
+  $(id).innerHTML=items.map(function(x){var w=Math.max(3,x.hi/max*100),lw=x.lo/max*100;
+   return '<div class="bar"><span>'+esc(x.n)+'</span><div class="track" role="img" aria-label="'+esc(x.n)+': '+esc(x.t)+'"><div class="fill'+(x.c?' '+x.c:'')+'" style="width:'+w+'%;opacity:.45"></div><div class="fill'+(x.c?' '+x.c:'')+'" style="width:'+lw+'%;position:absolute;left:0;top:0"></div><span class="val">'+esc(x.t)+'</span></div></div>'}).join('');
+}
+bars('#cenBars',[{n:'A · plano corrigido',lo:1073,hi:1573,t:'1.073–1.573'},{n:'B · sem contrato público',lo:673,hi:673,t:'673',c:''},{n:'C · ritmo do piloto',lo:59,hi:59,t:'≈ 59',c:'lo'}]);
+bars('#costBars',[{n:'Estágio 0 · validação',lo:0.4,hi:1.8,t:'R$ 0,4–1,8 mil/mês',c:'lo'},{n:'Estágio 1 · piloto',lo:11.1,hi:20.5,t:'R$ 11–20 mil/mês'},{n:'Estágio 2 · regional',lo:41.2,hi:73.4,t:'R$ 41–73 mil/mês'}]);
+
+/* ---- equilíbrio */
+function eq(){
+  var c=num($('#e_c').value),a=num($('#e_a').value),b=num($('#e_b').value),p=num($('#e_p').value),psp=.012;
+  var ra=a*(1-psp), rb=Math.min(b*p,49)*(1-psp);
+  var la=ra>0?Math.ceil(c/ra):null, lb=rb>0?Math.ceil(c/rb):null;
+  $('#e_out').innerHTML='<div class="grid g2"><div class="card"><h3>A · assinatura</h3><p>Líquido por loja: <b>'+brl(ra)+'</b>/mês</p><p>Lojas para cobrir: <b>'+(la?br0(la):'—')+'</b></p></div><div class="card"><h3>B · por pedido</h3><p>Líquido por loja: <b>'+brl(rb)+'</b>/mês (teto R$ 49)</p><p>Lojas para cobrir: <b>'+(lb?br0(lb):'—')+'</b></p></div></div>';
+}
+$$('#toolEq input').forEach(function(i){i.addEventListener('input',eq)}); eq();
+
+/* ---- multiplicação */
+function mult(){
+  var n=num($('#r_n').value),f=num($('#r_f').value),l=num($('#r_l').value);
+  $('#o_n').textContent=n;$('#o_f').textContent=String(f).replace('.',',');$('#o_l').textContent=l;
+  var pts=[0,1,2,3,4].map(function(t){var m=n*Math.pow(f,t);return {t:t,m:m,s:m*l}});
+  var max=Math.max.apply(null,pts.map(function(p){return p.s}).concat([10]));
+  var W=520,H=190,pl=40,pb=28,pt=14,pr=14,iw=W-pl-pr,ih=H-pt-pb;
+  var x=function(t){return pl+t/4*iw},y=function(s){return pt+ih-(s/max)*ih};
+  var d=pts.map(function(p,i){return (i?'L':'M')+x(p.t).toFixed(1)+' '+y(p.s).toFixed(1)}).join(' ');
+  var g='<line x1="'+pl+'" y1="'+(pt+ih)+'" x2="'+(W-pr)+'" y2="'+(pt+ih)+'" stroke="currentColor" opacity=".3"/><line x1="'+pl+'" y1="'+pt+'" x2="'+pl+'" y2="'+(pt+ih)+'" stroke="currentColor" opacity=".3"/>';
+  pts.forEach(function(p){g+='<circle cx="'+x(p.t)+'" cy="'+y(p.s)+'" r="5" fill="#0b5c7a"/><text x="'+x(p.t)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="currentColor">'+(p.t?'T'+p.t:'início')+'</text><text x="'+x(p.t)+'" y="'+(y(p.s)-9)+'" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">'+br0(p.s)+'</text>'});
+  $('#multSvg').innerHTML=g+'<path d="'+d+'" fill="none" stroke="#0b5c7a" stroke-width="3"/>'+g.split('<circle').slice(1).map(function(s){return '<circle'+s}).join('');
+  var last=pts[4];
+  $('#multTxt').textContent=f<=1?'Com fator '+String(f).replace('.',',')+' a rede não cresce: ela se mantém ou encolhe. Antes de falar em meta de lojas, é preciso melhorar a formação.':'Em 4 trimestres: cerca de '+br0(last.m)+' multiplicadores e '+br0(last.s)+' lojas ('+l+' por multiplicador). Hipótese a testar no piloto.';
+}
+$$('#toolMult input').forEach(function(i){i.addEventListener('input',mult)}); mult();
+
+/* ---- problemas */
+var ISS=[
+ ['alta','Cabeleireiro, lanchonete e ambulante não vendem nos marketplaces chineses','Cerca de 60% dos maiores segmentos de Bertioga são serviço e comida. Eles precisam de outro caminho (WhatsApp, mapa, Pix, apps de entrega).'],
+ ['alta','Keeta como “iminente” no litoral','O foco declarado para 2027 são as capitais. Cadastrar entregadores agora pode criar expectativa de emprego que não vem.'],
+ ['alta','Estratégias misturadas','Mandar lojistas para plataformas de terceiros deixa o histórico de vendas fora da cidade e enfraquece a ideia de crédito local.'],
+ ['alta','Calendário: mutirão em janeiro','Janeiro é o pico do comércio. Cadastro em fev–mar.'],
+ ['alta','Quem paga o operador','O contrato público vale 35–55% da receita do cenário A e depende de a prefeitura abrir a licitação. Tratar como bônus.'],
+ ['alta','Bolsa fixa para voluntários','R$ 300–600 por mês fixos contradizem a Lei 9.608: só ressarcimento de despesa comprovada.'],
+ ['media','Micro-taxa de 3% acima da referência','Os SaaS cobram 0,7–2% e zero com pagamento nativo; o custo de pagamento também não foi descontado.'],
+ ['media','Custos subestimados','Sem encargos de CLT o Estágio 1 sai por R$ 7–12 mil; com encargos e reserva, R$ 11–20 mil.'],
+ ['media','Regra de ouro do caixa','Com 30 lojas, o modelo B sozinho não cobre nem o estágio 0.'],
+ ['media','“Janela até dez/2029” do CNPJ','Não foi verificada na lei. Hipótese até um advogado ler os arts. 2º–4º da LC 182.'],
+ ['media','Três nomes, dois pilotos','“Projeto Maré”, “Bertioga Digital” e “Feito em Bertioga”: definir a marca e fundir os planos.']];
+function renderIss(s){
+  $('#issues').innerHTML=ISS.filter(function(i){return s==='todas'||i[0]===s}).map(function(i){return '<div class="issue '+i[0]+'"><h4>'+esc(i[1])+' <span class="chip '+(i[0]==='alta'?'bad':'warn')+'">'+(i[0]==='alta'?'alta':'média')+'</span></h4><p>'+esc(i[2])+'</p></div>'}).join('');
+}
+$$('#sevBtns button').forEach(function(b){b.onclick=function(){$$('#sevBtns button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});renderIss(b.dataset.s)}}); renderIss('todas');
+
+/* ---- checklist */
+var CK=['Recrutar 3–5 multiplicadores em um bairro','Fazer a Trilha do Multiplicador (~8 h) com eles','Testar o Modo Simples com 5 pessoas reais (meta: 4 de 5 completam sozinhas)','Rodar o prompt do Gemini em 1 categoria e validar os CNPJs','Reemitir o cartão CNPJ (o atual é de 17/08/2026)','Contador: confirmar CNAE de cada receita, ISS e enquadramento','Advogado: idade do CNPJ/startup (LC 182, arts. 2º–4º) e termo de voluntário','Preencher o custo real do operador no simulador','Sortear as lojas dos pilotos A e B no mesmo bairro e segmento','Convidar as lojas em fev–mar (fora do pico)','Checar cobertura de iFood, Keeta e 99Food em Bertioga'];
+var ckState={}; try{ckState=JSON.parse(store.get('mare.guia.ck')||'{}')}catch(e){ckState={}}
+function ckRender(){
+  $('#ckList').innerHTML=CK.map(function(t,i){return '<label class="check"><input type="checkbox" data-i="'+i+'"'+(ckState[i]?' checked':'')+'><span>'+esc(t)+'</span></label>'}).join('');
+  $$('#ckList input').forEach(function(c){c.onchange=function(){ckState[c.dataset.i]=c.checked;store.set('mare.guia.ck',JSON.stringify(ckState));ckUpd()}});
+  ckUpd();
+}
+function ckUpd(){var d=CK.filter(function(_,i){return ckState[i]}).length,p=Math.round(d/CK.length*100);$('#ckBar').style.width=p+'%';$('#ckMeter').setAttribute('aria-valuenow',p);$('#ckTxt').textContent=d+' de '+CK.length+' concluídos';markDone('proximos',d===CK.length)}
+ckRender();
+
+/* ---- índice de arquivos */
+var FILES=[
+['Comece','README.md','README','Visão geral, tese, números da pesquisa e quickstart','visao tese china'],
+['Comece','docs/analise-consistencia.md','Análise de consistência','20 incoerências da pesquisa, por gravidade','erros riscos validacao'],
+['Produto','painel/index.html','Painel de Canais','Simples, Completo e Operador; pilotos A×B','lojista operador status canais'],
+['Produto','painel/README.md','Painel: como usar','Como ensinar, visão do operador, LGPD','ensino'],
+['Produto','demo/index.html','Vitrine demo','Protótipo: vitrine, carrinho, Pix simulado','pix pedido'],
+['Produto','docs/product/comunicacao-simples.md','Comunicação simples','Níveis, escada, linguagem, mensagens, teste de usabilidade','simples ajudante'],
+['Produto','docs/product/kit-multiplicador.md','Kit do multiplicador','Rotina semanal, visita de 20 min, o que nunca fazer','voluntario multiplicador'],
+['Negócio','docs/business/china-model-adaptation.md','Modelo chinês adaptado','5 camadas e números','china camadas'],
+['Negócio','docs/business/china-partners-brazil.md','Canais e parceiros','Canais oficiais de TikTok, Kwai, Temu, SHEIN, Keeta, 99Food','plataformas contato'],
+['Negócio','docs/business/onboarding-inscricoes.md','Guia de inscrições','Passo a passo por canal e checklist por loja','cadastro taxa'],
+['Negócio','docs/business/pilot-bertioga.md','Plano do piloto','Bairros, cronograma, metas, riscos','bairro piloto'],
+['Negócio','docs/business/plano-receitas.md','Plano de receitas','Cinco pagadores, erros corrigidos, pilotos A×B','assinatura pedido receita'],
+['Negócio','docs/business/estrutura-e-multiplicacao.md','Estrutura e multiplicação','Cargos, escala, trilha, voluntariado','cargos equipe'],
+['Negócio','docs/business/estrutura-custos-operador.md','Custos do operador','Estágios, encargos, o que não fecha no PDF paralelo','custo equilibrio'],
+['Negócio','docs/business/operador-cnpj.md','Cartão CNPJ do operador','ME Ltda., CNAEs, ISS, comprovante','cnae iss mei'],
+['Negócio','docs/business/simulador_custos_operador.xlsx','Simulador de custos (planilha)','Custo por estágio e equilíbrio A×B','planilha excel'],
+['Jurídico','docs/legal/memorando-estruturacao-cpsi.md','Memorando jurídico','CPSI/LC 182, contratos, ISS, lacunas','lei contrato publico'],
+['Jurídico','docs/security-lgpd.md','Segurança e LGPD','Privacidade e proteção de dados','privacidade dados'],
+['Prospecção','docs/prospeccao/README.md','Fluxo de prospecção','Gemini + Receita; LGPD; primeiro contato','google gemini mei'],
+['Prospecção','docs/prospeccao/prompt-gemini.md','Prompt do Gemini','Prompt único por categoria e bairro','prompt'],
+['Prospecção','docs/prospeccao/modelo-prospeccao.csv','Modelo de planilha','Cabeçalho da planilha de prospecção','csv'],
+['Prospecção','scripts/validar_cnpj.py','Validador de CNPJ','Valida dígitos e consulta a Receita','script python'],
+['Pesquisa','docs/pesquisa/bertioga_plataformas_comparativo_executivo.pdf','Comparativo de canais (PDF)','Taxas e leitura por plataforma','taxa comissao'],
+['Pesquisa','docs/pesquisa/bertioga_roteiro_decisao.pdf','Roteiro de decisão (PDF)','Três perguntas, três cenários, 12 meses','decisao'],
+['Pesquisa','docs/pesquisa/comparativo_marketplaces_bertioga.xlsx','Planilha de taxas','Simulador de margem por canal','excel margem'],
+['Pesquisa','docs/pesquisa/mare_estrutura_operador.pdf','Estrutura do operador (PDF)','Plano paralelo de estágios e custos','estagios'],
+['Pesquisa','docs/pesquisa/receitas/Plano_de_Receitas_Projeto_Mare.pdf','Plano de receitas (PDF)','Versão original do plano','receita'],
+['Arquitetura','docs/architecture/overview.md','Visão geral','Blocos e camadas','arquitetura'],
+['Arquitetura','docs/architecture/data-model.md','Modelo de dados','Tabelas e relações','banco prisma'],
+['Arquitetura','docs/architecture/flows/order-flow.md','Fluxo do pedido','Do clique ao repasse','pedido'],
+['Arquitetura','docs/architecture/decisions/README.md','Decisões (ADRs)','Índice das 5 decisões','adr'],
+['Arquitetura','docs/architecture/decisions/001-multi-tenant.md','ADR 001 · multi-tenant','Uma plataforma, várias cidades','tenant'],
+['Arquitetura','docs/architecture/decisions/002-pwa-offline-first.md','ADR 002 · PWA offline','Funciona sem internet','pwa'],
+['Arquitetura','docs/architecture/decisions/003-checkout-whatsapp-pix.md','ADR 003 · WhatsApp e Pix','Checkout conversacional','whatsapp pix'],
+['Arquitetura','docs/architecture/decisions/004-onboarding-ia.md','ADR 004 · onboarding com IA','Foto vira catálogo','ia'],
+['Arquitetura','docs/architecture/decisions/005-deploy-pragmatico.md','ADR 005 · deploy','Docker Compose e Caddy','deploy'],
+['Arquitetura','docs/references/people-and-resources.md','Referências','Autores e leituras','livros'],
+['Arquitetura','docs/assets/arch-overview.svg','Mapa da arquitetura (SVG)','Diagrama','svg'],
+['Arquitetura','docs/assets/china-brasil-map.svg','Mapa China→Brasil (SVG)','Tradução das camadas','svg'],
+['Código','backend/README.md','Backend NestJS','API, pedidos, pagamentos, WhatsApp','api nestjs'],
+['Código','backend/prisma/schema.prisma','Schema Prisma','Banco de dados','sql'],
+['Código','frontend/README.md','Frontend Next.js','PWA da vitrine','next pwa'],
+['Código','infra/caddy/Caddyfile','Caddy','TLS automático','infra'],
+['Código','docker-compose.yml','Docker Compose','Subir tudo localmente','docker'],
+['Código','scripts/seed-bertioga.sql','Seed de Bertioga','Dados fictícios','seed'],
+['Código','CONTRIBUTING.md','Como contribuir','Regras do repositório','contribuir']];
+var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')};
+function renderIdx(q){
+  var nq=norm(q.trim()),groups={},c=0;
+  FILES.forEach(function(f){var hay=norm(f.join(' '));if(nq&&hay.indexOf(nq)<0)return;(groups[f[0]]=groups[f[0]]||[]).push(f);c++});
+  $('#idx').innerHTML=Object.keys(groups).map(function(g){return '<div class="grp"><h3>'+esc(g)+'</h3><ul>'+groups[g].map(function(f){return '<li><a href="'+f[1]+'">'+esc(f[2])+'</a> — '+esc(f[3])+'<code>'+esc(f[1])+'</code></li>'}).join('')+'</ul></div>'}).join('')||'<p class="sans">Nada encontrado. Tente outra palavra.</p>';
+  $('#qCount').textContent=c+' de '+FILES.length+' arquivos';
+}
+$('#q').addEventListener('input',function(e){renderIdx(e.target.value)}); renderIdx('');
+
+/* ---- quiz */
+var QZ=[
+ ['Qual é o primeiro degrau da escada?',['WhatsApp de loja','Cadastro no TikTok Shop','Abrir o MEI'],0,'Os degraus 1 a 3 não pedem CNPJ. O MEI é o degrau 4.'],
+ ['Quem recebe pagamento fixo mensal como voluntário?',['O multiplicador','Ninguém: só ressarcimento de despesa comprovada','O embaixador'],1,'A Lei 9.608/1998 só permite ressarcimento de despesa, com termo de adesão.'],
+ ['Se o fator de multiplicação por trimestre for 1 ou menos…',['A rede cresce devagar','A rede não cresce','Não faz diferença'],1,'Por isso o piloto mede primeiro quantos concluem a formação.'],
+ ['Para quem é a TikTok Shop, a SHEIN e a Temu?',['Quem vende produto físico que pode ser enviado','Cabeleireiros e manicures','Restaurantes'],0,'Comida e serviço têm outro caminho: WhatsApp, mapa, Pix e apps de entrega.']];
+$('#quiz').innerHTML=QZ.map(function(q,i){return '<fieldset><legend>'+(i+1)+'. '+esc(q[0])+'</legend>'+q[1].map(function(o,k){return '<label><input type="radio" name="q'+i+'" value="'+k+'"> '+esc(o)+'</label>'}).join('')+'<div class="fb" id="fb'+i+'" aria-live="polite"></div></fieldset>'}).join('');
+QZ.forEach(function(q,i){$$('input[name=q'+i+']').forEach(function(r){r.onchange=function(){var ok=+r.value===q[2];$('#fb'+i).innerHTML=ok?'<b class="ok">✔ Certo.</b> '+esc(q[3]):'<b class="bad">Ainda não.</b> '+esc(q[3]);var all=QZ.every(function(_,j){var c=$('input[name=q'+j+']:checked');return c&&+c.value===QZ[j][2]});markDone('teste',all)}})});
+
+/* ---- sumário e progresso */
+var secs=$$('[data-toc]'),toc=$('#tocList'),doneSecs={};
+secs.forEach(function(s){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.toc;a.dataset.id=s.id;li.appendChild(a);toc.appendChild(li)});
+function markDone(id,on){var a=$('#tocList a[data-id="'+id+'"]');if(!a)return;var m=a.querySelector('.doneDot');if(on&&!m){var s=document.createElement('span');s.className='doneDot';s.textContent=' ✔';a.appendChild(s)}if(!on&&m)m.remove();doneSecs[id]=on;updToc()}
+function updToc(){var seen=$$('#tocList a.seen').length;$('#tocCount').textContent=seen+'/'+secs.length+' vistos'}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$('#tocList a').forEach(function(a){a.classList.toggle('on',a.dataset.id===e.target.id)});var a=$('#tocList a[data-id="'+e.target.id+'"]');if(a)a.classList.add('seen');updToc()}})},{rootMargin:'-20% 0px -70% 0px'});
+  secs.forEach(function(s){io.observe(s)});
+}
+function prog(){var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);$('#progress').style.width=Math.min(100,Math.max(0,p*100))+'%'}
+addEventListener('scroll',prog,{passive:true});prog();
+if(matchMedia('(max-width:999px)').matches)$('#tocBox').removeAttribute('open');
+$$('#tocList a').forEach(function(a){a.addEventListener('click',function(){if(matchMedia('(max-width:999px)').matches)$('#tocBox').removeAttribute('open')})});
+updToc();
+})();
+</script>
+</body>
+</html>

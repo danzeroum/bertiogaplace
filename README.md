@@ -9,7 +9,9 @@ Um esqueleto arquitetural completo (documentação + código + demo) para adapta
 
 > ⚠️ **Natureza do repositório:** este é um *esqueleto educacional de arquitetura* — cada decisão está documentada, referenciada e ilustrada, e o código marca explicitamente onde entram as integrações reais (`TODO`/`FIXME`). Ele foi feito para ser estendido por um time pequeno, não para rodar em produção sem hardening (veja [Escopo e avisos](#escopo-e-avisos)).
 
-> 🧭 **Novo:** [`painel/`](painel/index.html) — Painel de Canais (gestão simples para lojistas + quadro do operador) · [`docs/analise-consistencia.md`](docs/analise-consistencia.md) — análise de coerência da pesquisa · [`docs/pesquisa/`](docs/pesquisa/) — PDFs e planilha de taxas.
+> 🗺️ **Comece pelo [guia visual (`index.html`)](index.html)** — todos os documentos, simuladores e o checklist dos próximos 90 dias em uma página.
+>
+> 🧭 **Também:** [`painel/`](painel/index.html) — Painel de Canais (gestão simples para lojistas + quadro do operador) · [`docs/analise-consistencia.md`](docs/analise-consistencia.md) — análise de coerência da pesquisa · [`docs/pesquisa/`](docs/pesquisa/) — PDFs e planilha de taxas.
 
 ---
 
