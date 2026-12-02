@@ -28,7 +28,7 @@
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
 
   /* ---------------------------------------------------------------- estado */
-  const blank = () => ({ v: 1, id: uid(), store: { name: '', owner: '', bairro: 'Centrinho', seg: 'produto', video: 'nao', jobs: 0, formal: false, plan: '' }, ch: {}, months: {}, sim: { price: 99.9, cost: 35, ship: 9, tax: 6, mkt: 0, over: {} }, simple: { steps: {} }, opPhone: '', updatedAt: 0 });
+  const blank = () => ({ v: 1, id: uid(), store: { name: '', owner: '', bairro: 'Centrinho', seg: 'produto', video: 'nao', jobs: 0, formal: false, plan: '', helper: '' }, ch: {}, months: {}, sim: { price: 99.9, cost: 35, ship: 9, tax: 6, mkt: 0, over: {} }, simple: { steps: {} }, opPhone: '', updatedAt: 0 });
   let self = Object.assign(blank(), ls.get(LS_SELF) || {});
   self.store = Object.assign(blank().store, self.store || {});
   self.sim = Object.assign(blank().sim, self.sim || {});
@@ -70,7 +70,7 @@
     const clip = (s, n) => String(s == null ? '' : s).slice(0, n);
     const s = p.store || {};
     const out = { app: 'mare-painel', v: 1, id: p.id, updatedAt: Math.min(num(p.updatedAt), Date.now() + 864e5),
-      store: { name: clip(s.name, 80), owner: clip(s.owner, 80), bairro: clip(s.bairro, 40), seg: SEG[s.seg] ? s.seg : 'produto', video: s.video === 'sim' ? 'sim' : 'nao', jobs: Math.max(0, Math.min(1000, Math.round(num(s.jobs)))), formal: !!s.formal, plan: clip(s.plan, 40) }, ch: {}, months: {} };
+      store: { name: clip(s.name, 80), owner: clip(s.owner, 80), bairro: clip(s.bairro, 40), seg: SEG[s.seg] ? s.seg : 'produto', video: s.video === 'sim' ? 'sim' : 'nao', jobs: Math.max(0, Math.min(1000, Math.round(num(s.jobs)))), formal: !!s.formal, plan: clip(s.plan, 40), helper: clip(s.helper, 60) }, ch: {}, months: {} };
     Object.keys(p.ch || {}).forEach((id) => {
       if (!CHB[id]) return; const c = p.ch[id] || {};
       out.ch[id] = { status: STI[c.status] != null ? c.status : 'nao', steps: (Array.isArray(c.steps) ? c.steps : []).map((n) => Math.round(num(n))).filter((n) => n >= 0 && n < CHB[id].steps.length), handle: clip(c.handle, 120), note: clip(c.note, 240), next: clip(c.next, 120), nextDate: /^\d{4}-\d{2}-\d{2}$/.test(c.nextDate || '') ? c.nextDate : '', statusAt: num(c.statusAt), updatedAt: num(c.updatedAt) };
@@ -125,7 +125,7 @@
   function renderInicio() {
     const s = self.store;
     $('#f_name').value = s.name; $('#f_owner').value = s.owner; $('#f_bairro').value = s.bairro; $('#f_seg').value = s.seg;
-    $('#f_video').value = s.video; $('#f_jobs').value = s.jobs; $('#f_formal').checked = !!s.formal; $('#f_plan').value = s.plan || '';
+    $('#f_video').value = s.video; $('#f_helper').value = s.helper || ''; $('#f_jobs').value = s.jobs; $('#f_formal').checked = !!s.formal; $('#f_plan').value = s.plan || '';
     renderReco(); renderSummary();
   }
   function renderReco() {
@@ -151,7 +151,7 @@
     ].map((x) => '<div class="stat"><b>' + h(x[0]) + '</b><span>' + h(x[1]) + '</span></div>').join('');
   }
   function bindInicio() {
-    const map = { f_name: 'name', f_owner: 'owner', f_bairro: 'bairro', f_seg: 'seg', f_video: 'video', f_plan: 'plan' };
+    const map = { f_name: 'name', f_owner: 'owner', f_bairro: 'bairro', f_seg: 'seg', f_video: 'video', f_plan: 'plan', f_helper: 'helper' };
     Object.keys(map).forEach((id) => $('#' + id).addEventListener('change', (e) => { self.store[map[id]] = e.target.value; touch(); renderReco(); renderSummary(); }));
     $('#f_name').addEventListener('input', (e) => { self.store.name = e.target.value; touch(); });
     $('#f_jobs').addEventListener('change', (e) => { self.store.jobs = Math.max(0, Math.round(num(e.target.value))); touch(); });
@@ -353,7 +353,7 @@
     const list = storeList();
     $('#storeList').innerHTML = list.length ? list.map((s) => {
       const used = Object.keys(s.ch || {}).filter((id) => s.ch[id].status !== 'nao' && s.ch[id].status !== 'nao_uso').length;
-      return '<div class="store"><div><b>' + h(s.store.name || '(sem nome)') + '</b><br><small>' + h(s.store.bairro) + ' · ' + h(SEG[s.store.seg]) + ' · ' + used + ' canais em andamento · atualizado ' + dayStr(s.updatedAt) + '</small></div><div class="row"><button data-view="' + h(s.id) + '">Abrir</button><button class="danger" data-del="' + h(s.id) + '">Remover</button></div></div>';
+      return '<div class="store"><div><b>' + h(s.store.name || '(sem nome)') + '</b><br><small>' + h(s.store.bairro) + ' · ' + h(SEG[s.store.seg]) + ' · ' + used + ' canais em andamento' + (s.store.helper ? ' · ajudante: ' + h(s.store.helper) : '') + ' · atualizado ' + dayStr(s.updatedAt) + '</small></div><div class="row"><button data-view="' + h(s.id) + '">Abrir</button><button class="danger" data-del="' + h(s.id) + '">Remover</button></div></div>';
     }).join('') : '<p class="hint">Nenhuma loja ainda.</p>';
   }
   function openStore(id) {
@@ -376,7 +376,7 @@
     let fatMes = 0, fatTotal = 0, pedMes = 0;
     list.forEach((s) => Object.keys(s.months || {}).forEach((m) => Object.values(s.months[m]).forEach((v) => { fatTotal += v.f; if (m === mk) { fatMes += v.f; pedMes += v.p; } })));
     const jobs = list.reduce((a, s) => a + (s.store.jobs || 0), 0), formal = list.filter((s) => s.store.formal).length;
-    const k = [[list.length, 'lojas cadastradas'], [anyActive, 'lojas vendendo em algum canal'], [brl(fatMes), 'faturamento no mês (' + mk + ')'], [pedMes, 'pedidos no mês'], [brl(fatTotal), 'faturamento acumulado'], [jobs, 'empregos diretos informados'], [formal, 'MEIs formalizados no programa'], [list.filter((s) => /^Piloto A/.test(s.store.plan || '')).length, 'lojas pagantes (assinatura)'], ['a coletar', 'recompra e avaliação média'], ['a coletar', 'pontos de coleta ativos']];
+    const k = [[list.length, 'lojas cadastradas'], [anyActive, 'lojas vendendo em algum canal'], [brl(fatMes), 'faturamento no mês (' + mk + ')'], [pedMes, 'pedidos no mês'], [brl(fatTotal), 'faturamento acumulado'], [jobs, 'empregos diretos informados'], [formal, 'MEIs formalizados no programa'], [(function () { const hs = {}; list.forEach((s) => { if (s.store.helper) hs[s.store.helper.trim().toLowerCase()] = (hs[s.store.helper.trim().toLowerCase()] || 0) + 1; }); const n = Object.keys(hs).length; return n ? n + ' (média ' + (list.filter((s) => s.store.helper).length / n).toFixed(1).replace('.', ',') + ' lojas)' : '—'; })(), 'ajudantes ativos'], [list.filter((s) => /^Piloto A/.test(s.store.plan || '')).length, 'lojas pagantes (assinatura)'], ['a coletar', 'recompra e avaliação média'], ['a coletar', 'pontos de coleta ativos']];
     $('#kpis').innerHTML = k.map((x) => '<div class="stat"><b>' + h(x[0]) + '</b><span>' + h(x[1]) + '</span></div>').join('');
     renderArms(list, mk);
     const cols = usedChannels(list);
