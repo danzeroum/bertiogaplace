@@ -25,3 +25,11 @@ Pedir ao Gemini o complemento (texto abaixo) e **só então** usar os candidatos
 ```
 Complete o MÓDULO 7. (1) Para as linhas com fonte_url NAO_ENCONTRADO, devolva o link do Google Maps de cada negócio; se não conseguir, mude confianca para baixa. (2) Confira os telefones com DDD (11) de Correios, Drogalis e Mercado Minuto Indaiá e corrija ou marque NAO_ENCONTRADO. (3) Acrescente mais 5 pontos em T1 (Vilinha) se existirem. (4) Informe se há, em Bertioga: agência ou ponto de retirada do Mercado Livre, Shopee e Cainiao/AliExpress, e lockers dos Correios. (5) Nunca use ponto e vírgula dentro de um campo; use " | ". (6) Termine com LACUNAS.
 ```
+
+---
+
+## Rodada 2 do M7 (complemento) — `dados/m7-logistica-2026-12-02_rodada2.csv`
+- **Atendeu ao pedido:** +5 pontos no **T1** (Litoral Formula, Kampai Mercado, Rei Natural, Drogaria Itapanhaú, Paula Pet Shop); telefone dos Correios virou `NAO_ENCONTRADO`; linhas sem link baixaram para confiança **baixa** (3 "alta/media" a menos).
+- **Retirada de outras redes:** Mercado Livre, Shopee, Cainiao/AliExpress e locker dos Correios aparecem como `NAO_ENCONTRADO`. **Isso não prova que não existem**; só que o Gemini não achou no Maps. Testar no app de cada plataforma com um CEP de Bertioga.
+- **Ainda pendente:** quase todas as linhas **sem link do Maps** (o chat não os fornece); Drogalis e Mercado Minuto mantêm telefone com DDD (11), marcados `divergente = SIM`; as linhas `NAO_ENCONTRADO` continuam com `tipo_info = FATO` (deveria ser `NAO_APLICA`).
+- **Conclusão:** o **chat chegou ao limite** para logística: boa lista de candidatos, mas sem identificador do lugar. Para decidir ponto de coleta, **visitar** os 3–5 melhores candidatos (farmácias e mercados no T1 e no T2, que já têm horário amplo).
