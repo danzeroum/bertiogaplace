@@ -63,7 +63,9 @@ gantt
 |---|---|---|
 | Comerciantes locais | Cliente final do produto | Mais venda, menos trabalho manual |
 | Prefeitura / Secretaria de Desenvolvimento | Apoiador institucional (política pública) | Formalização econômica, imagem de cidade digital |
-| Associação Comercial (ACIB/CDL local) | Canal de adesão e confiança | Fortalecimento da rede associativa |
+| **CDL Bertioga** (Av. Anchieta, 1.189) e Sincomércio (subsede) | Canal de adesão e confiança. *Associação comercial própria não foi encontrada em fonte oficial (M5, dez/2026).* | Fortalecimento da rede associativa |
+| **Sebrae Aqui** (Poupatempo, Av. 19 de Maio, 694/696) | Formalização de MEI **gratuita** no balcão e capacitação | Educação empreendedora (degrau 4 da escada) |
+| **Secretaria de Turismo e Cultura / Receptivo (CAT)** | Vitrine para visitantes e eventos | Consumo local e permanência do turista |
 | Sebrae | Capacitação complementar | Educação empreendedora |
 | Entregadores autônomos | Rede logística | Ganhos estáveis com fluxo previsível |
 | Moradores/turistas | Usuários finais | Conveniência, preço transparente, confiança |
