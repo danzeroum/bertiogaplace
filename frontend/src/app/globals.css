@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ajustes finos para experiencia touch em telas pequenas (celular na praia) */
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: env(safe-area-inset-top);
+}
+
+body {
+  overflow-x: hidden; /* evita balanço horizontal por mapas/banners */
+}

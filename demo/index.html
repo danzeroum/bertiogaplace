@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082f49">
+<title>Projeto Maré — Demo navegável (protótipo)</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="site" role="banner">
+  <div class="brand-row">
+    <span class="brand" aria-label="Projeto Maré">⚡ MARÉ</span>
+    <span class="badge">PROTÓTIPO DEMO · DADOS FICTÍCIOS</span>
+    <span class="tagline">Comércio local da Riviera digitalizado — adaptação brasileira do modelo chinês</span>
+    <button class="btn ghost small" id="cartBtn" aria-label="Abrir carrinho">
+      Carrinho: <span id="cartBadgeCount">0</span> itens · <span id="cartBadgeTotal">R$ 0,00</span>
+    </button>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Navegação das seções do protótipo">
+    <button class="tab-btn" role="tab" data-target="vitrine" aria-selected="true">🏖️ Vitrine do Bairro</button>
+    <button class="tab-btn" role="tab" data-target="como" aria-selected="false">🧭 Como funciona</button>
+    <button class="tab-btn" role="tab" data-target="china" aria-selected="false">🇨🇳 Modelo China → BR</button>
+    <button class="tab-btn" role="tab" data-target="arquitetura" aria-selected="false">🏗️ Arquitetura</button>
+    <button class="tab-btn" role="tab" data-target="operador" aria-selected="false">📊 Operador</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ══════════ PANEL 1: VITRINE ══════════ -->
+  <section class="panel" id="vitrine" role="tabpanel" aria-label="Vitrine coletiva do bairro">
+    <div class="hero">
+      <h1>O comércio da Riviera conectado em uma vitrine só.</h1>
+      <p class="lead">Em vez de cada loja tentar existir sozinha na internet, os bairros entram numa vitrine coletiva com pedido único, pagamento por Pix e entrega local — inspirada no modelo de “aldeias conectadas” que funcionou na China.</p>
+      <div class="hero-actions">
+        <button class="btn primary" data-goto="vitrine">Explorar lojas</button>
+        <button class="btn ghost" data-goto="china">Ver a inspiração chinesa</button>
+      </div>
+      <svg class="wave-svg" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true">
+        <g>
+          <path d="M0,72 C150,34 450,112 600,72 L600,130 L0,130 Z" fill="#0ea5e9" opacity="0.55"/>
+          <path d="M600,72 C750,34 1050,112 1200,72 L1200,130 L600,130 Z" fill="#0ea5e9" opacity="0.55"/>
+          <animateTransform attributeName="transform" type="translate" from="0 0" to="-600 0" dur="9s" repeatCount="indefinite"/>
+        </g>
+      </svg>
+    </div>
+
+    <h2 class="sec-title">Vitrine dos comércios locais</h2>
+    <p class="sec-sub">Clique nas lojas do mapa ou filtre pelos bairros. A vitrine é o ponto de encontro entre turista, morador e o comércio de rua — exatamente o papel que as “Taobao Villages” cumpriram na China <span class="hint">(fonte 2)</span>.</p>
+
+    <div class="map-wrap">
+      <svg viewBox="0 0 640 380" role="img" aria-label="Mapa estilizado dos bairros de Bertioga com lojas cadastradas">
+        <defs>
+          <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#7dd3fc"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="640" height="380" fill="#f0f9ff"/>
+        <circle cx="530" cy="70" r="150" fill="url(#seaGrad)" opacity="0.7"/>
+        <circle cx="610" cy="330" r="120" fill="url(#seaGrad)" opacity="0.55"/>
+
+        <g id="zoneLayer" font-family="ui-sans-serif, system-ui">
+          <ellipse class="zone-blob" data-zone="centrinho" cx="250" cy="205" rx="98" ry="64" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
+          <text x="250" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">🛒 Centrinho</text>
+          <ellipse class="zone-blob" data-zone="enseada" cx="470" cy="130" rx="112" ry="70" fill="#bae6fd" stroke="#0ea5e9" stroke-width="2"/>
+          <text x="470" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#0c4a6e">🏖️ Enseada</text>
+          <ellipse class="zone-blob" data-zone="boraceia" cx="150" cy="118" rx="86" ry="56" fill="#bbf7d0" stroke="#22c55e" stroke-width="2"/>
+          <text x="150" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">🌿 Boracéia</text>
+          <ellipse class="zone-blob" data-zone="guaratuba" cx="420" cy="292" rx="102" ry="60" fill="#fecaca" stroke="#ef4444" stroke-width="2"/>
+          <text x="420" y="288" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">⛵ Guaratuba</text>
+          <ellipse class="zone-blob" data-zone="riviera" cx="560" cy="252" rx="62" ry="46" fill="#ddd6fe" stroke="#8b5cf6" stroke-width="2"/>
+          <text x="560" y="249" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">🏨 Riviera</text>
+        </g>
+
+        <g id="pinLayer"><!-- alfinetes inseridos dinamicamente pelo app.js --></g>
+      </svg>
+
+      <div class="legend-bar" role="group" aria-label="Filtrar bairros">
+        <button class="chip-zone" data-zone="todos" aria-selected="true">Todos</button>
+        <button class="chip-zone" data-zone="centrinho" aria-selected="false">Centrinho</button>
+        <button class="chip-zone" data-zone="enseada" aria-selected="false">Enseada</button>
+        <button class="chip-zone" data-zone="boraceia" aria-selected="false">Boracéia</button>
+        <button class="chip-zone" data-zone="guaratuba" aria-selected="false">Guaratuba</button>
+        <button class="chip-zone" data-zone="riviera" aria-selected="false">Riviera</button>
+      </div>
+
+      <div class="store-sheet" id="storeSheet" hidden aria-live="polite">
+        <button class="btn small ghost" id="sheetClose" style="position:absolute;top:8px;right:8px;background:#fff;border:1px solid #cbd5e1;color:#0c4a6e;">✕</button>
+        <h3 id="storeName">—</h3>
+        <div class="meta" id="storeMeta">—</div>
+        <div id="storeMenu"></div>
+        <p class="hint" style="margin-top:.6rem;">Adicione itens e depois finalize em um único pedido (fluxo demonstrativo).</p>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:.6rem;">Pinos ilustrativos com coordenadas aproximadas — dados 100% fictícios para teste de piloto.</p>
+  </section>
+
+  <!-- ══════════ PANEL 2: COMO FUNCIONA ══════════ -->
+  <section class="panel" id="como" role="tabpanel" aria-label="Como funciona" hidden>
+    <h2 class="sec-title">Três engrenagens substituem anos de tentativa e erro</h2>
+    <p class="sec-sub">O aprendizado central chinês: nenhum lojista vence sozinho contra fricção de cadastro, frete e pagamento. O sistema reúne três peças numa jornada só.</p>
+
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+      <article class="card">
+        <div style="font-size:1.6rem;">🏪</div>
+        <h3 style="margin:.4rem 0 .3rem;">1. Vitrine coletiva geolocalizada</h3>
+        <p style="font-size:.88rem;">Catálogo unificado por bairro/praias com busca e página pública por loja. Na China, esses clusters viraram “Taobao Villages”: <strong>mais de R$ 700 bilhões/ano</strong> e <strong>6,83 milhões de empregos</strong> gerados em conjunto <span class="hint">(fonte 1)</span>.</p>
+      </article>
+      <article class="card">
+        <div style="font-size:1.6rem;">📱</div>
+        <h3 style="margin:.4rem 0 .3rem;">2. Pedido único + Pix + WhatsApp</h3>
+        <p style="font-size:.88rem;">O cliente pede onde já está (site ou conversa) e paga em segundos com Pix — o Brasil teve <strong>63,8 bilhões de transações Pix em 2024</strong>, alta de 52% <span class="hint">(fonte 12)</span>. Divisão de valores feita na origem, automaticamente.</p>
+      </article>
+      <article class="card">
+        <div style="font-size:1.6rem;">🛵</div>
+        <h3 style="margin:.4rem 0 .3rem;">3. Entrega local por zonas</h3>
+        <p style="font-size:.88rem;">Rotas por bairro/janela de temporada com rede de entregadores sob demanda. Referência: a China montou <strong>337,8 mil estações logísticas multisserviço</strong> para vencer o último quilômetro <span class="hint">(fonte 4)</span>.</p>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:1rem;overflow-x:auto;">
+      <h4 style="margin:0 0 .5rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);">Fluxo ponta a ponta de um pedido</h4>
+      <div style="display:flex;gap:.5rem;align-items:center;white-space:nowrap;font-size:.84rem;font-weight:600;color:var(--sea-800);">
+        <span style="background:var(--sea-100);padding:.45rem .7rem;border-radius:999px;">Cliente</span> →
+        <span style="background:var(--sea-100);padding:.45rem .7rem;border-radius:999px;">Site/PWA ou WhatsApp</span> →
+        <span style="background:var(--sea-100);padding:.45rem .7rem;border-radius:999px;">API Maré</span> →
+        <span style="background:var(--sea-100);padding:.45rem .7rem;border-radius:999px;">PSP Pix (split na origem)</span> →
+        <span style="background:var(--sea-100);padding:.45rem .7rem;border-radius:999px;">Loja prepara</span> →
+        <span style="background:var(--sea-100);padding:.45rem .7rem;border-radius:999px;">Entrega local</span> →
+        <span style="background:#dcfce7;padding:.45rem .7rem;border-radius:999px;">Repasse auditável ao lojista</span>
+      </div>
+      <p class="hint" style="margin-top:.6rem;">Cada etapa é rastreável: o dinheiro nunca passa “por fora” e toda mudança de estado do pedido tem registro (ADR-003 / ledger de dupla escrita).</p>
+    </div>
+  </section>
+
+  <!-- ══════════ PANEL 3: MODELO CHINA → BRASIL ══════════ -->
+  <section class="panel" id="china" role="tabpanel" aria-label="Modelo chinês adaptado ao Brasil" hidden>
+    <h2 class="sec-title">O que deu certo lá, números reais, e nossa versão daqui</h2>
+    <p class="sec-sub">A China não resolveu com “um app”: montou uma pilha de infraestrutura, plataforma, mensageria, crédito e coordenação pública. Abaixo, cada camada com dados oficiais chineses cruzados com a realidade brasileira.</p>
+
+    <div class="grid metrics">
+      <div class="card metric"><div class="lbl">Varejo online China 2024</div><div class="num">¥ 15,5 tri</div><div class="src">+7,2% no ano; bens físicos = 26,8% do consumo (fonte 8)</div></div>
+      <div class="card metric"><div class="lbl">Condados com centro de e-commerce rural</div><div class="num">1.489</div><div class="src">programa público acumulado até 2024 (fonte 3)</div></div>
+      <div class="card metric"><div class="lbl">Negócios individuais na China</div><div class="num">125 mi</div><div class="src">≈67% dos negócios; sustentam ~300 mi de empregos (fonte 6)</div></div>
+      <div class="card metric"><div class="lbl">Pix no Brasil 2024</div><div class="num">63,8 bi</div><div class="src">transações no ano, +52% (fonte 12)</div></div>
+      <div class="card metric"><div class="lbl">Pequenos negócios ativos BR</div><div class="num">≈24 mi</div><div class="src">97% das empresas; 26,5% do PIB (fonte 11)</div></div>
+      <div class="card metric"><div class="lbl">Microcrédito digital Alibaba</div><div class="num">68,5 mi</div><div class="src">microempreendimentos atendidos pelo MYbank (fonte 10)</div></div>
+    </div>
+
+    <h3 style="margin:1.6rem 0 .6rem;color:var(--sea-900);">Duas linhas do tempo paralelas</h3>
+    <div class="lanes">
+      <div class="lane">
+        <h3>🇨🇳 China — construção do ecossistema</h3>
+        <div class="ms"><i></i><div class="year">2009</div><div class="fact">Primeiros “Taobao Villages” mapeados: apenas <strong>3 aldeias</strong> conectadas ao e-commerce.</div><div class="src">fonte 2</div></div>
+        <div class="ms"><i></i><div class="year">2014–2024</div><div class="fact">Programa nacional de “e-commerce entrando no povoado” monta centros públicos em <strong>1.489 condados</strong> e logística última-milha.</div><div class="src">fontes 3, 4, 5</div></div>
+        <div class="ms"><i></i><div class="year">2022</div><div class="fact">Clusters somam <strong>7.780 aldeias em 28 províncias</strong>; vendas conjuntas superam R$ 700 bi/ano.</div><div class="src">fontes 1, 2</div></div>
+        <div class="ms"><i></i><div class="year">2024</div><div class="fact">Pagamentos digitais massificados + crédito transacional (MYbank: <strong>68,5 mi</strong> de clientes) e varejo online de ¥ 15,5 tri.</div><div class="src">fontes 8, 10</div></div>
+      </div>
+      <div class="lane">
+        <h3>🧺 Brasil/Bertioga — o que já existe (e aproveita)</h3>
+        <div class="ms"><i></i><div class="year">2020 → 2024</div><div class="fact">Pix vira infraestrutura popular: <strong>63,8 bi</strong> de transações só em 2024, aceitação por praticamente todo pequeno negócio.</div><div class="src">fonte 12</div></div>
+        <div class="ms"><i></i><div class="year">2024 → 2026</div><div class="fact">Ecossistemas digitais maduros: e-commerce brasileiro faturando <strong>R$ 204,3 bi</strong> e mensageria com catálogo oficial no WhatsApp.</div><div class="src">fontes 13, 14</div></div>
+        <div class="ms"><i></i><div class="year">Hoje</div><div class="fact">Bertioga concentra <strong>~11,8 mil empresas ativas</strong> (55% MEI) e um perfil perfeito: comércio de rua, pousadas, quiosques e temporada.</div><div class="src">dados públicos Receita/IBGE (via Data Ocean)</div></div>
+        <div class="ms"><i></i><div class="year">Piloto proposto</div><div class="fact">Vitrine coletiva do bairro + pedido unificado + repasse auditável em <strong>versão pequena, replicável e financiável</strong>.</div><div class="src">este repo</div></div>
+      </div>
+    </div>
+
+    <article class="card" style="margin-top:1.2rem;border-left:6px solid #f59e0b;">
+      <h3 style="margin:.2rem 0 .4rem;">⚠️ O que decidimos <em>não</em> copiar</h3>
+      <ul style="font-size:.9rem;margin:.4rem 0 .8rem;padding-left:1.1rem;">
+        <li><strong>Superapp fechado:</strong> aqui, protocolos abertos (Pix, WhatsApp, padrões web). Nenhum dono de loja pode ficar preso a uma única plataforma.</li>
+        <li><strong>Vigilância social/crédito por scoring opaco:</strong> no Brasil isso seria barrado pela LGPD e pela confiança do pequeno comerciante. Score só com consentimento expresso (Open Finance).</li>
+        <li><strong>Incentivo estatal pesado:</strong> o equivalente possível são parcerias com Sebrae/prefeitura/associação comercial para treinamento e primeira logística.</li>
+        <li><strong>Crédito automático sem salvaguardas:</strong> carteira de crédito cresce devagar, com governança e limites claros.</li>
+      </ul>
+      <p class="hint">Riscos e contrapartidas detalhados em <code>docs/business/china-model-adaptation.md</code> e nas decisões registradas (<code>docs/architecture/decisions/</code>).</p>
+    </article>
+  </section>
+
+  <!-- ══════════ PANEL 4: ARQUITETURA ══════════ -->
+  <section class="panel" id="arquitetura" role="tabpanel" aria-label="Arquitetura técnica" hidden>
+    <h2 class="sec-title">Esqueleto técnico clicável</h2>
+    <p class="sec-sub">Clique em qualquer componente para ver o papel dele, o arquivo correspondente no repositório e a referência clássica que sustenta a decisão.</p>
+
+    <div class="arch-layers">
+      <div class="layer">
+        <h4>🖥️ Experiência (front-end PWA)</h4>
+        <div class="chips">
+          <button class="chip" data-key="loja" aria-selected="true">Loja pública (offline-first)</button>
+          <button class="chip" data-key="painel" aria-selected="false">Painel do Operador</button>
+          <button class="chip" data-key="whats" aria-selected="false">Canal WhatsApp</button>
+        </div>
+      </div>
+      <div class="layer">
+        <h4>⚙️ Núcleo (backend NestJS + domínio)</h4>
+        <div class="chips">
+          <button class="chip" data-key="multi" aria-selected="false">Multi-tenant + RLS</button>
+          <button class="chip" data-key="pedidos" aria-selected="false">Motor de pedidos idempotente</button>
+          <button class="chip" data-key="ledger" aria-selected="false">Split financeiro + Ledger</button>
+          <button class="chip" data-key="onboard" aria-selected="false">Onboarding IA curado</button>
+        </div>
+      </div>
+      <div class="layer">
+        <h4>🔌 Integrações externas</h4>
+        <div class="chips">
+          <button class="chip" data-key="pix" aria-selected="false">PSP Pix com split</button>
+          <button class="chip" data-key="meta" aria-selected="false">Meta Cloud API</button>
+          <button class="chip" data-key="llm" aria-selected="false">Visão LLM (onboarding)</button>
+          <button class="chip" data-key="open" aria-selected="false">Open Finance (fase 3)</button>
+        </div>
+      </div>
+      <div class="layer">
+        <h4>🗄️ Dados &amp; operação</h4>
+        <div class="chips">
+          <button class="chip" data-key="pg" aria-selected="false">PostgreSQL (RLS)</button>
+          <button class="chip" data-key="redis" aria-selected="false">Redis + filas BullMQ</button>
+          <button class="chip" data-key="otel" aria-selected="false">Observabilidade</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="aside-panel" id="archAside" aria-live="polite">
+      <h5>Loja pública (offline-first)</h5>
+      <p>Página de entrada do bairro inteiro: catálogos, buscas por praça/praias e pedidos. Funciona mesmo quando o Wi-Fi da praia cai — o service worker guarda telas e fila comandos até a rede voltar.</p>
+      <p class="ref">Refs: ADR-002 · MDN/web.dev (PWA) · Martin Fowler (“single database, shared schema”)</p>
+    </div>
+    <p class="hint" style="margin-top:.6rem;">Este painel replica o conteúdo real de <code>docs/architecture/overview.md</code> e dos ADRs do repositório.</p>
+  </section>
+
+  <!-- ══════════ PANEL 5: OPERADOR ══════════ -->
+  <section class="panel" id="operador" role="tabpanel" aria-label="Painel do operador simulado" hidden>
+    <h2 class="sec-title">Central do Operador — simulação viva</h2>
+    <p class="sec-sub">Tela usada pela equipe local (prefeitura/associação/equipe do projeto). Cada widget abaixo corresponde a uma regra de negócio que <em>já está codificada</em> no back-end deste repo. Os números são atualizados nesta sessão conforme você faz pedidos na aba Vitrine.</p>
+
+    <div class="kpis">
+      <div class="kpi"><div class="l">Pedidos hoje</div><div class="v" id="kpiPedidos" data-target="47">0</div></div>
+      <div class="kpi"><div class="l">Ticket médio</div><div class="v" id="kpiTicket" data-target="4290" data-money="1">R$ 0,00</div></div>
+      <div class="kpi"><div class="l">Repasses previstos no mês</div><div class="v" id="kpiRepasses" data-target="894000" data-money="1">R$ 0,00</div></div>
+      <div class="kpi"><div class="l">Lojas ativas</div><div class="v" id="kpiLojas" data-target="5">0</div></div>
+      <div class="kpi"><div class="l">Aprovação pós-curadoria IA</div><div class="v" id="kpiAprov" data-target="92" data-suffix="%">0%</div></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1.2fr 1fr;margin-top:1rem;">
+      <article class="card">
+        <h3 style="margin:.2rem 0 .5rem;font-size:1rem;color:var(--sea-900);">Pedidos nos últimos 7 dias</h3>
+        <div class="bars" role="img" aria-label="Gráfico de barras com volume semanal de pedidos">
+          <div class="bar-col"><span class="val">12</span><div class="bar" style="height:20%"></div><span class="lab">Seg</span></div>
+          <div class="bar-col"><span class="val">18</span><div class="bar" style="height:31%"></div><span class="lab">Ter</span></div>
+          <div class="bar-col"><span class="val">26</span><div class="bar" style="height:45%"></div><span class="lab">Qua</span></div>
+          <div class="bar-col"><span class="val">22</span><div class="bar" style="height:38%"></div><span class="lab">Qui</span></div>
+          <div class="bar-col"><span class="val">31</span><div class="bar" style="height:54%"></div><span class="lab">Sex</span></div>
+          <div class="bar-col"><span class="val">45</span><div class="bar max" style="height:78%"></div><span class="lab">Sáb</span></div>
+          <div class="bar-col"><span class="val">38</span><div class="bar" style="height:66%"></div><span class="lab">Dom</span></div>
+        </div>
+        <p class="hint">Padrão sazonal esperado: fim de semana concentra a maior parte dos pedidos (piloto de verão amplifica esse efeito).</p>
+      </article>
+
+      <article class="card">
+        <h3 style="margin:.2rem 0 .5rem;font-size:1rem;color:var(--sea-900);">Eventos em tempo real <span class="hint">(simulação)</span></h3>
+        <ul class="feed" id="liveFeed"></ul>
+      </article>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1.2fr 1fr;margin-top:1rem;">
+      <article class="card governance">
+        <h4>🔒 Trava de Governança: teto de desconto</h4>
+        <p style="font-size:.85rem;margin:.3rem 0 .5rem;">Regra dura do produto: descontos acima de 5% são bloqueados por código (o vendedor vê o limite acontecer). Arraste o controle para testar a trava:</p>
+        <div class="slider-row">
+          <label for="discRange" class="hint">Desconto desejado</label>
+          <input type="range" id="discRange" min="0" max="30" value="5" step="1" aria-describedby="ruleMsg">
+          <output id="discVal">5%</output>
+          <span class="rule-msg ok" id="ruleMsg">✅ Liberado — dentro do teto permitido</span>
+        </div>
+        <hr style="border:none;border-top:1px dashed #fde68a;margin:.7rem 0;">
+        <h4 style="color:#92400e;">Anti-duplicidade (duplo clique)</h4>
+        <p style="font-size:.85rem;margin:.3rem 0 .5rem;">Clique repetidamente no botão — o sistema aceita 1 ação e descarta as demais durante o bloqueio:</p>
+        <div class="slider-row">
+          <button class="btn small primary" id="dblBtn">Confirmar pedido (tentativa)</button>
+          <span class="hint" id="dblAttempts">0 tentativas</span>
+          <span class="hint" id="dblRejected" style="color:var(--bad);">0 descartadas</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 style="margin:.2rem 0 .5rem;font-size:1rem;color:var(--sea-900);">Últimas operações financeiras</h3>
+        <table class="demo" aria-label="Simulação das últimas operações financeiras">
+          <thead><tr><th>Data/hora</th><th>Status</th><th>Valor líquido</th></tr></thead>
+          <tbody id="simOrdersTbody"></tbody>
+        </table>
+        <button class="btn small" id="exportCsvBtn" style="margin-top:.7rem;background:var(--sea-600);color:#fff;">⬇ Exportar CSV (demonstração)</button>
+        <p class="hint" style="margin-top:.4rem;">CSV gerado no navegador com separador (;) compatível com Excel/Sheets brasileiro.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════ CARRINHO (drawer) ══════════ -->
+<div class="overlay" id="cartOverlay" hidden></div>
+<aside class="drawer" id="cartDrawer" aria-label="Carrinho de compras" hidden>
+  <header>
+    <strong style="color:var(--sea-900);">Seu pedido</strong>
+    <button class="btn small ghost" id="clearCartBtn" style="background:#fff;border:1px solid #cbd5e1;color:#0c4a6e;">Limpar</button>
+  </header>
+  <div class="items" id="cartItems"><p class="hint">Nenhum item ainda. Adicione produtos a partir do mapa do bairro.</p></div>
+  <footer>
+    <div class="totals"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+    <div class="totals"><span>Entrega (zona)</span><span id="cartFrete">—</span></div>
+    <div class="totals grand"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+    <button class="btn primary" id="checkoutBtn" style="width:100%;margin-top:.7rem;">Finalizar pedido</button>
+    <p class="hint" id="cartEmptyHint" style="margin-top:.5rem;">Demonstração: nenhuma cobrança real acontece neste fluxo.</p>
+  </footer>
+</aside>
+
+<!-- ══════════ MODAL DE CHECKOUT ══════════ -->
+<div class="modal" id="checkoutModal" hidden role="dialog" aria-modal="true" aria-label="Fluxo de pagamento (simulação)">
+  <div class="modal-card" id="checkoutCard">
+    <!-- Conteúdo injetado dinamicamente pelo app.js -->
+  </div>
+</div>
+
+<footer class="site-foot" role="contentinfo">
+  <div class="inner">
+    <div>
+      <h5>Sobre este protótipo</h5>
+      <p>Material educativo criado para validar a narrativa e a arquitetura do Projeto Maré com lojistas e parceiros de Bertioga/Riviera. Todos os nomes, preços e movimentações desta página são fictícios; nada usa dados reais de pessoas ou estabelecimentos.</p>
+    </div>
+    <div>
+      <h5>Referências citadas nesta demo (números usados acima)</h5>
+      <ol class="refs-list">
+        <li><a href="https://www.alibabanews.com/%E4%B8%AD%E5%9C%8B%E9%9B%BB%E5%95%86%E5%8F%8A%E6%B7%98%E5%AF%B6%E6%9D%91%E7%B6%93%E9%A9%97%E6%9C%89%E5%8A%A9%E6%8C%AF%E8%88%88%E6%B5%B7%E5%A4%96%E8%BE%B2%E6%9D%91/" target="_blank" rel="noopener">Alibaba News — estudo sobre “Taobao villages” e venda rural</a></li>
+        <li><a href="https://www.abeedata.com/home/article/detail/id/18503" target="_blank" rel="noopener">Lista oficial 2022 “Taobao Villages/Towns”</a></li>
+        <li><a href="https://www.mofcom.gov.cn/zfxxgk/gkml/art/2024/art_93ae97e497ad41e1b182ae30cd492d62.html" target="_blank" rel="noopener">Ministério do Comércio da China — leitura sobre o programa de e-commerce rural</a></li>
+        <li><a href="https://www.stdaily.com/web/gdxw/2024-10/17/content_244161.html" target="_blank" rel="noopener">Science and Technology Daily — estações logísticas “expresso no povoado”</a></li>
+        <li><a href="https://app.www.gov.cn/govdata/gov/202401/27/511612/article.html" target="_blank" rel="noopener">Gov.cn — metas de serviço postal rural 2024</a></li>
+        <li><a href="https://www.news.cn/fortune/20241108/2c412fc39ab746ec938aab0d59e715b3/c.html" target="_blank" rel="noopener">Xinhua — número de negócios individuais registrados na China</a></li>
+        <li><a href="https://paper.people.com.cn/rmrb/html/2024-02/14/nw.D110000renmrb_20240214_4-01.htm" target="_blank" rel="noopener">People’s Daily — emprego apoiado por negócios individuais</a></li>
+        <li><a href="https://www.stats.gov.cn/sj/zxfb/202501/t20250117_1958327.html" target="_blank" rel="noopener">Escritório Nacional de Estatísticas da China (NBS) — varejo e online 2024</a></li>
+        <li><a href="https://www.100ec.cn/detail--6649899.html" target="_blank" rel="noopener">Rede de Ecologia E-commerce (100EC) — usuários de live commerce 2024</a></li>
+        <li><a href="https://www.news.cn/tech/20250515/6939daa8151f4a94b655574e5e990b26/c.html" target="_blank" rel="noopener">Xinhua Tech — relatório ESG 2024 do MYbank (Alibaba)</a></li>
+        <li><a href="https://agenciasebrae.com.br/dados/pequenos-negocios-somam-24-milhoes-de-empresas-ativas/" target="_blank" rel="noopener">Agência Sebrae de Notícias — 24 milhões de pequenos negócios ativos</a></li>
+        <li><a href="https://portal.febraban.org.br/noticia/4290/pt-br/" target="_blank" rel="noopener">Febraban — balanço de meios de pagamento 2024 (Pix)</a></li>
+        <li><a href="https://www.ecommercebrasil.com.br/noticias/e-commerce-resultados-2024-brasil-abcomm" target="_blank" rel="noopener">E-Commerce Brasil/ABComm — faturamento do e-commerce 2024</a></li>
+        <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing?locale=pt_BR" target="_blank" rel="noopener">Meta for Developers — precificação oficial da API do WhatsApp Business</a></li>
+        <li><a href="https://tolky.to/blog/nova-precificacao-whatsapp-business-2026" target="_blank" rel="noopener">Tolky — tabela de referência em reais da API do WhatsApp (Brasil)</a></li>
+        <li><a href="https://www.letsmoney.com.br/noticias/open-finance-288-milhoes-consentimentos-outubro-bip/" target="_blank" rel="noopener">Letsmoney/Open Finance Brasil — consentimentos ativos</a></li>
+      </ol>
+    </div>
+    <div>
+      <h5>Como subir este repo no GitHub</h5>
+      <code class="block">git init<br>git add -A<br>git commit -m "feat: esqueleto inicial do Projeto Maré"<br>git remote add origin github.com/SEU-USUARIO/projeto-mare.git<br>git push -u origin main</code>
+      <p>Licença MIT — detalhes em <code>LICENSE</code>. Documentação principal: <code>README.md</code> e <code>docs/</code>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="./app.js" defer></script>
+</body>
+</html>

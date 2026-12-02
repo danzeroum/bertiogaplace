@@ -1,0 +1,255 @@
+// Schema Prisma - Projeto Maré (fonte canônica do modelo de dados).
+// Guia de leitura: docs/architecture/data-model.md
+// Regras: dinheiro em centavos (Int); tudo que é do lojista tem tenant_id.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Núcleo multi-tenant (ADR-001) ──────────────────────────────
+
+model Tenant {
+  id        String   @id @default(uuid())
+  slug      String   @unique // ex.: "bertioga-centrinho"
+  nome      String
+  config    Json     @default("{}") // temas, taxas, zonas, horários
+  createdAt DateTime @default(now())
+
+  establishments Establishment[]
+  users          User[]
+}
+
+model User {
+  id             String   @id @default(uuid())
+  tenantId       String
+  phone          String?  // E.164
+  email          String?
+  role           Role     @default(CUSTOMER)
+  displayName    String?
+  createdAt      DateTime @default(now())
+
+  tenant Tenant  @relation(fields: [tenantId], references: [id])
+  orders Order[]
+
+  @@unique([tenantId, phone])
+  @@index([tenantId])
+}
+
+enum Role {
+  CUSTOMER
+  STORE_MANAGER
+  OPERATOR_ADMIN
+  COURIER
+  PLATFORM_ADMIN
+}
+
+// ─── Catálogo e território ──────────────────────────────────────
+
+model Establishment {
+  id             String   @id @default(uuid())
+  tenantId       String
+  name           String
+  categoria      String   // restaurante, pousada, quiosque, mercadinho...
+  bairro         String   // Centrinho, Enseada, Boracéia, Guaratuba, Riviera
+  latitude       Float?   // WGS84; futura migração para PostGIS ver data-model.md
+  longitude      Float?
+  ativo          Boolean  @default(true)
+  whatsappPhone  String?
+  descricao      String?
+  createdAt      DateTime @default(now())
+
+  tenant    Tenant    @relation(fields: [tenantId], references: [id])
+  menuItems MenuItem[]
+
+  @@unique([tenantId, slug_publico]) // pagina publica por loja (slug curto)
+  @@index([tenantId, bairro, ativo])
+}
+
+model MenuItem {
+  id              String   @id @default(uuid())
+  tenantId        String
+  establishmentId String
+  name            String
+  description     String?
+  priceCents      Int      // sempre em centavos
+  currency        String   @default("BRL")
+  tags            String[] // ex.: ["vegano", "sem-gluten"]
+  meta            Json     @default("{}") // alergênicos, origem, composição
+  ativo           Boolean  @default(true)
+  createdAt       DateTime @default(now())
+
+  establishment Establishment @relation(fields: [establishmentId], references: [id])
+
+  @@index([tenantId, establishmentId, ativo])
+}
+
+// ─── Pedidos (fluxo: docs/architecture/flows/order-flow.md) ──────
+
+model Order {
+  id               String       @id @default(uuid())
+  publicCode       String       @unique // código curto opaco p/ URL/recibo: ORD-7K3F9Q
+  tenantId         String
+  customerId       String?
+  idempotencyKey   String       @unique // chave anti-duplicidade (client gera)
+  status           OrderStatus  @default(PENDING_PAYMENT)
+  subtotalCents    Int
+  freteCents       Int
+  totalCents       Int
+  zoneId           String
+  notes            String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  customer User?      @relation(fields: [customerId], references: [id])
+  items    OrderItem[]
+  payment  Payment?
+  delivery Delivery?
+  ledger   LedgerEntry[]
+
+  @@index([tenantId, status, createdAt])
+}
+
+enum OrderStatus {
+  DRAFT
+  PENDING_PAYMENT
+  PAID
+  PREPARING
+  DISPATCHED
+  DELIVERED
+  COMPLETED
+  EXPIRED
+  REFUND_PENDING
+  REFUNDED
+}
+
+model OrderItem {
+  id             String  @id @default(uuid())
+  orderId        String
+  menuItemId     String?
+  snapshotName   String  // congela nome/preço no momento do pedido (auditoria)
+  unitPriceCents Int
+  quantity       Int
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+}
+
+// ─── Pagamentos e repasses (ADR-003) ────────────────────────────
+
+model Payment {
+  id                String        @id @default(uuid())
+  orderId           String        @unique
+  tenantId          String
+  provider          String        // pix-psp-cartao
+  providerChargeId  String        // identificador no PSP/BaaS
+  qrPayload         String?
+  status            PaymentStatus @default(PENDING)
+  amountCents       Int
+  feePspCents       Int           @default(0)
+  platformShareCents Int          @default(0)
+  merchantShareCents Int          @default(0)
+  paidAt            DateTime?
+  createdAt         DateTime      @default(now())
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([tenantId, status])
+}
+
+enum PaymentStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  REFUNDED
+}
+
+model LedgerEntry {
+  id           String  @id @default(uuid())
+  tenantId     String
+  orderId      String
+  direction    Direction
+  account      String  // plataforma | lojista | psp
+  amountCents  Int
+  reason       String? // estorno, taxa, repasse...
+  createdAt    DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([tenantId, account, createdAt])
+}
+
+enum Direction {
+  CREDIT
+  DEBIT
+}
+
+// ─── Entregas (módulo logístico) ─────────────────────────────────
+
+model DeliveryZone {
+  id        String @id @default(uuid())
+  tenantId  String
+  name      String // "centrinho", "enseada-praia"...
+  maxRadiusM Int   @default(5000)
+  feeCents  Int     @default(690)
+  active    Boolean @default(true)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+}
+
+model Delivery {
+  id         String         @id @default(uuid())
+  orderId    String         @unique
+  tenantId   String
+  zoneId     String
+  courierId  String?
+  status     DeliveryStatus @default(SCHEDULED)
+  estimatedMinutes Int      @default(40)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([tenantId, status])
+}
+
+enum DeliveryStatus {
+  SCHEDULED
+  PICKED
+  DISPATCHED
+  DELIVERED
+  CANCELLED
+}
+
+// ─── Relacionamento com o cliente e mídia ───────────────────────
+
+model LeadCapture {
+  id        String   @id @default(uuid())
+  tenantId  String
+  phone     String
+  source    String   // qr_praia, instagram, busca...
+  optedIn   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([tenantId, phone])
+}
+
+model MediaAsset {
+  id            String   @id @default(uuid())
+  tenantId      String
+  ownerType     String   // establishment | campaign
+  ownerId       String
+  kind          String   // image | video
+  storageKey    String
+  altText       String?
+  aiGenerated   Boolean  @default(false)
+  reviewedByHuman Boolean @default(false) // obrigatório para publicar (ADR-004)
+  createdAt     DateTime @default(now())
+
+  @@index([tenantId, ownerType, ownerId])
+}

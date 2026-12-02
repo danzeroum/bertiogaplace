@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-label="Diagrama de blocos da arquitetura do Projeto Maré">
+  <title>Arquitetura Projeto Maré — visão de blocos</title>
+  <defs>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto">
+      <path d="M2 2 L10 6 L2 10 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="900" height="620" fill="#f8fafc" rx="18"/>
+  <text x="24" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#082f49">Projeto Maré — Arquitetura em blocos (visão estática para impressão)</text>
+
+  <style>
+    .band { fill:#eff6fb; stroke:#cbd5e1; stroke-dasharray:6 4; }
+    .box { fill:#ffffff; stroke:#0ea5e9; stroke-width:1.5; }
+    .lbl { font:700 11px system-ui,sans-serif; fill:#64748b; letter-spacing:0.08em; }
+    .bt  { font:700 13px system-ui,sans-serif; fill:#0c4a6e; }
+    .bs  { font:11px system-ui,sans-serif; fill:#64748b; }
+    .foot { font:11px system-ui,sans-serif; fill:#94a3b8; }
+  </style>
+
+  <!-- Faixa 1 -->
+  <rect class="band" x="50" y="56" width="800" height="116" rx="14"/>
+  <text class="lbl" x="66" y="76">EXPERIÊNCIA (FRONT-END PWA)</text>
+  <rect class="box" x="75" y="92" width="230" height="62" rx="12"/>
+  <text class="bt" x="190" y="117" text-anchor="middle">Loja pública</text>
+  <text class="bs" x="190" y="135" text-anchor="middle">offline-first / mapa do bairro</text>
+  <rect class="box" x="335" y="92" width="230" height="62" rx="12"/>
+  <text class="bt" x="450" y="117" text-anchor="middle">Painel do Operador</text>
+  <text class="bs" x="450" y="135" text-anchor="middle">KPIs e governança</text>
+  <rect class="box" x="595" y="92" width="230" height="62" rx="12"/>
+  <text class="bt" x="710" y="117" text-anchor="middle">Canal WhatsApp</text>
+  <text class="bs" x="710" y="135" text-anchor="middle">pedido conversacional</text>
+
+  <line x1="450" y1="172" x2="450" y2="204" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Faixa 2 -->
+  <rect class="band" x="50" y="208" width="800" height="140" rx="14"/>
+  <text class="lbl" x="66" y="228">NÚCLEO (API NESTJS + DOMÍNIO)</text>
+  <rect class="box" x="74" y="244" width="170" height="84" rx="12"/>
+  <text class="bt" x="159" y="276" text-anchor="middle">API multi-tenant</text>
+  <text class="bs" x="159" y="296" text-anchor="middle">Row-Level Security</text>
+  <rect class="box" x="268" y="244" width="170" height="84" rx="12"/>
+  <text class="bt" x="353" y="276" text-anchor="middle">Motor de pedidos</text>
+  <text class="bs" x="353" y="296" text-anchor="middle">idempotência e estados</text>
+  <rect class="box" x="462" y="244" width="170" height="84" rx="12"/>
+  <text class="bt" x="547" y="276" text-anchor="middle">Split + Ledger</text>
+  <text class="bs" x="547" y="296" text-anchor="middle">dupla escrita auditável</text>
+  <rect class="box" x="656" y="244" width="170" height="84" rx="12"/>
+  <text class="bt" x="741" y="276" text-anchor="middle">Onboarding IA</text>
+  <text class="bs" x="741" y="296" text-anchor="middle">foto, revisão humana</text>
+
+  <line x1="450" y1="348" x2="450" y2="380" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Faixa 3 -->
+  <rect class="band" x="50" y="384" width="800" height="112" rx="14"/>
+  <text class="lbl" x="66" y="404">ADAPTERS DE INTEGRAÇÃO EXTERNA</text>
+  <rect class="box" x="75" y="420" width="230" height="62" rx="12"/>
+  <text class="bt" x="190" y="445" text-anchor="middle">PSP Pix com split</text>
+  <text class="bs" x="190" y="463" text-anchor="middle">retido na origem</text>
+  <rect class="box" x="335" y="420" width="230" height="62" rx="12"/>
+  <text class="bt" x="450" y="445" text-anchor="middle">Meta Cloud API</text>
+  <text class="bs" x="450" y="463" text-anchor="middle">status e rastreamento</text>
+  <rect class="box" x="595" y="420" width="230" height="62" rx="12"/>
+  <text class="bt" x="710" y="445" text-anchor="middle">Visão LLM</text>
+  <text class="bs" x="710" y="463" text-anchor="middle">extração do cardápio</text>
+
+  <line x1="450" y1="496" x2="450" y2="524" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Faixa 4 -->
+  <rect class="band" x="50" y="528" width="800" height="86" rx="14"/>
+  <text class="lbl" x="66" y="548">DADOS E OPERAÇÃO</text>
+  <rect class="box" x="75" y="560" width="230" height="44" rx="12"/>
+  <text class="bt" x="190" y="580" text-anchor="middle" font-size="12">PostgreSQL + RLS</text>
+  <rect class="box" x="335" y="560" width="230" height="44" rx="12"/>
+  <text class="bt" x="450" y="580" text-anchor="middle" font-size="12">Redis + filas (BullMQ)</text>
+  <rect class="box" x="595" y="560" width="230" height="44" rx="12"/>
+  <text class="bt" x="710" y="580" text-anchor="middle" font-size="12">Observabilidade</text>
+
+  <text class="foot" x="24" y="614">Bloqueio entre tenants obrigatório · webhooks assinados antes de tocar estado · integrações substituíveis por adapters.</text>
+</svg>

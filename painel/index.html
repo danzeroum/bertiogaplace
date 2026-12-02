@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Canais · Maré</title>
+<meta name="description" content="Acompanhe em que pé está cada rede social e canal de venda da sua loja. Funciona offline, sem cadastro.">
+<meta name="theme-color" content="#0b5c7a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">🌊</span><div><strong>Painel de Canais</strong><small id="subtitle">Projeto Maré · Bertioga</small></div></div>
+  <div class="modeswitch" role="tablist" aria-label="Modo">
+    <button id="modeLojista" role="tab" class="on">Minha loja</button>
+    <button id="modeOperador" role="tab">Operador</button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- ===================== MODO LOJISTA ===================== -->
+  <section id="viewLojista">
+    <nav class="tabs" id="tabsLojista" role="tablist">
+      <button data-tab="inicio" class="on">Início</button>
+      <button data-tab="canais">Canais</button>
+      <button data-tab="numeros">Números</button>
+      <button data-tab="simulador">Simulador</button>
+      <button data-tab="enviar">Enviar</button>
+      <button data-tab="aprenda">Aprenda</button>
+    </nav>
+
+    <div class="pane" id="pane-inicio">
+      <div class="card">
+        <h2>Sobre a sua loja</h2>
+        <p class="hint">Fica só neste aparelho. Não pedimos CNPJ, senha nem documentos.</p>
+        <div class="grid2">
+          <label>Nome da loja<input id="f_name" autocomplete="off"></label>
+          <label>Seu nome<input id="f_owner" autocomplete="off"></label>
+          <label>Bairro
+            <select id="f_bairro"><option>Centrinho</option><option>Enseada</option><option>Boracéia</option><option>Guaratuba</option><option>Riviera de São Lourenço</option><option>Outro</option></select>
+          </label>
+          <label>O que você vende?
+            <select id="f_seg">
+              <option value="produto">Produtos que dá para embalar e enviar (roupa, artesanato, utilidades…)</option>
+              <option value="alimentacao">Comida e bebida (lanchonete, restaurante, ambulante…)</option>
+              <option value="servico">Serviço (cabeleireiro, manicure, aluguel de temporada…)</option>
+            </select>
+          </label>
+          <label>Você consegue gravar vídeos?
+            <select id="f_video"><option value="nao">Não / pouco tempo</option><option value="sim">Sim</option></select>
+          </label>
+          <label>Empregos diretos criados pelo programa
+            <input id="f_jobs" type="number" min="0" value="0">
+          </label>
+          <label class="check"><input id="f_formal" type="checkbox"> Me formalizei (MEI/ME) depois de entrar no programa</label>
+          <label>Plano / contribuição (opcional)
+            <select id="f_plan"><option value="">—</option><option>Gratuito (piloto)</option><option>Assinatura mensal</option><option>Convênio / patrocínio</option></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card" id="recoCard">
+        <h2>Por onde começar</h2>
+        <div id="reco"></div>
+      </div>
+
+      <div class="card">
+        <h2>Resumo</h2>
+        <div id="summary" class="stats"></div>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-canais" hidden>
+      <div class="legend" id="legend"></div>
+      <div class="filters" id="chanFilters"></div>
+      <div id="chanList"></div>
+    </div>
+
+    <div class="pane" id="pane-numeros" hidden>
+      <div class="card">
+        <h2>Números do mês</h2>
+        <label class="inline">Mês <input type="month" id="n_month"></label>
+        <p class="hint">Preencha uma vez por mês, em 2 minutos. Isso vira o histórico da sua loja (e prova resultado para crédito e apoio público).</p>
+        <div id="numTable"></div>
+        <div id="numTotal" class="stats"></div>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-simulador" hidden>
+      <div class="card">
+        <h2>Quanto sobra de verdade?</h2>
+        <p class="hint">Mude só os campos amarelos. As taxas vêm de dez/2026 e <b>mudam</b>: confira no painel de cada plataforma. Você pode ajustar a comissão de cada canal.</p>
+        <div class="grid3 yellow">
+          <label>Preço de venda (R$)<input id="s_price" type="number" step="0.01" value="99.90"></label>
+          <label>Custo do produto (R$)<input id="s_cost" type="number" step="0.01" value="35"></label>
+          <label>Frete que você paga (R$)<input id="s_ship" type="number" step="0.01" value="9"></label>
+          <label>Impostos (%)<input id="s_tax" type="number" step="0.1" value="6"></label>
+          <label>Marketing/afiliado (%)<input id="s_mkt" type="number" step="0.1" value="0"></label>
+        </div>
+        <div id="simOut"></div>
+        <p class="hint" id="simWarn"></p>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-enviar" hidden>
+      <div class="card">
+        <h2>Enviar meu status ao operador</h2>
+        <p>Você decide quando enviar. Vai só o que está neste painel (nome da loja, status dos canais, números do mês) — nada de documentos.</p>
+        <div class="row">
+          <button class="primary" id="btnMakeCode">Gerar código</button>
+          <button id="btnDownload">Baixar arquivo</button>
+          <a id="btnWpp" class="btn" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        </div>
+        <label>Código (copie e cole no WhatsApp, se preferir)
+          <textarea id="codeOut" rows="5" readonly></textarea>
+        </label>
+        <div class="row"><button id="btnCopy">Copiar código</button></div>
+        <hr>
+        <h3>Backup e troca de aparelho</h3>
+        <p class="hint">O painel guarda tudo no navegador. Se trocar de celular, baixe o arquivo e importe no novo.</p>
+        <input type="file" id="fileImportSelf" accept=".json,.txt,.mare">
+      </div>
+    </div>
+
+    <div class="pane" id="pane-aprenda" hidden>
+      <div class="card">
+        <h2>Aprenda em 5 passos (10 minutos)</h2>
+        <ol class="lessons">
+          <li><b>Início</b> — preencha o nome e o que você vende. O painel sugere por onde começar.</li>
+          <li><b>Canais</b> — cada canal é um cartão. Toque no status e escolha em que pé você está: <i>não iniciado → documentos prontos → enviado → em análise → aprovado → 1ª venda → vendendo</i>.</li>
+          <li><b>Marque os passos</b> — dentro do cartão há um checklist curto. Marcar passo = progresso visível.</li>
+          <li><b>Números</b> — uma vez por mês: pedidos e faturamento de cada canal.</li>
+          <li><b>Enviar</b> — gere o código e mande para o operador no WhatsApp. Ele vê todas as lojas num quadro só.</li>
+        </ol>
+        <button class="primary" id="btnDemo">Carregar loja de exemplo (treino)</button>
+        <button id="btnReset" class="danger">Apagar tudo deste aparelho</button>
+        <p class="hint">Dica: o modo treino não envia nada a ninguém. Use à vontade e depois apague.</p>
+      </div>
+      <div class="card">
+        <h2>Cuidados</h2>
+        <ul>
+          <li>Cadastre-se <b>só pelos endereços oficiais</b> (os links estão em cada cartão). Ninguém precisa pagar para "liberar vaga".</li>
+          <li>Taxas mudam. Confira no painel da plataforma antes de definir preço.</li>
+          <li>Não coloque o CNPJ, senhas nem documentos neste painel.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MODO OPERADOR ===================== -->
+  <section id="viewOperador" hidden>
+    <nav class="tabs" id="tabsOp" role="tablist">
+      <button data-tab="quadro" class="on">Quadro</button>
+      <button data-tab="lojas">Lojas</button>
+      <button data-tab="importar">Importar</button>
+      <button data-tab="indicadores">Indicadores</button>
+    </nav>
+
+    <div class="pane" id="op-quadro">
+      <div class="card">
+        <h2>Quadro geral</h2>
+        <p class="hint">Linhas = lojas. Colunas = canais. A cor mostra em que pé cada uma está. Toque numa loja para ver detalhes.</p>
+        <div class="legend" id="legendOp"></div>
+        <div class="matrix-wrap"><table class="matrix" id="matrix"></table></div>
+      </div>
+      <div class="card"><h2>Precisam de ajuda</h2><div id="stuck"></div></div>
+    </div>
+
+    <div class="pane" id="op-lojas" hidden>
+      <div class="card">
+        <div class="row between"><h2>Lojas</h2><button class="primary" id="btnAddStore">+ Cadastrar loja (modo mutirão)</button></div>
+        <div id="storeList"></div>
+      </div>
+    </div>
+
+    <div class="pane" id="op-importar" hidden>
+      <div class="card">
+        <h2>Receber status de lojistas</h2>
+        <label>Cole o código recebido
+          <textarea id="opCode" rows="4" placeholder="MARE1:..."></textarea>
+        </label>
+        <div class="row">
+          <button class="primary" id="btnOpImport">Importar código</button>
+          <label class="btn filebtn">Importar arquivos<input type="file" id="opFiles" accept=".json,.txt,.mare" multiple hidden></label>
+        </div>
+        <p id="opMsg" class="hint" role="status"></p>
+        <hr>
+        <div class="row">
+          <button id="btnCsv">Baixar planilha (CSV)</button>
+          <button id="btnOpBackup">Backup do operador</button>
+          <label class="btn filebtn">Restaurar backup<input type="file" id="opRestore" accept=".json" hidden></label>
+        </div>
+        <p class="hint"><b>Conexão automática:</b> hoje a troca é por código/arquivo (funciona sem internet e sem servidor). O formato é o mesmo que a API do Projeto Maré usará para sincronizar sozinho — veja <code>painel/README.md</code>.</p>
+      </div>
+    </div>
+
+    <div class="pane" id="op-indicadores" hidden>
+      <div class="card"><h2>Indicadores do programa</h2><div id="kpis" class="stats"></div></div>
+      <div class="card"><h2>Funil por canal</h2><div id="funnel"></div></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg"><form method="dialog"><div id="dlgBody"></div><div class="row"><button value="ok" class="primary">Fechar</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

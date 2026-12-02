@@ -1,0 +1,15 @@
+{
+  "name": "Maré — comércio local da Riviera",
+  "short_name": "Maré",
+  "description": "Vitrine coletiva dos comércios de bairro: pedido único, Pix e entrega local.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#0ea5e9",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["food", "shopping", "travel"],
+  "prefer_related_applications": false
+}

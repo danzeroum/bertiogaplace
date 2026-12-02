@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Logo Projeto Maré">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="72" fill="none" stroke="url(#g)" stroke-width="10"/>
+  <path d="M36 92 C58 64 102 64 124 92" fill="none" stroke="#0ea5e9" stroke-width="12" stroke-linecap="round"/>
+  <path d="M30 108 C56 84 104 84 130 108" fill="none" stroke="#0c4a6e" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="80" cy="52" r="14" fill="#fbbf24"/>
+</svg>

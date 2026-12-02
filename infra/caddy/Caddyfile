@@ -1,0 +1,24 @@
+# Caddyfile — referencia de reverso/TLS para o piloto (ADR-005).
+# Uso: substituir dominio real e subir com o compose. O Caddy provê TLS grátis automático
+# via ACME; em cidades pequenas é o jeito mais barato de ter HTTPS confiável.
+
+https://mare.exemplo.com.br {
+	encode gzip
+
+	rate_limit {
+		# Limite conservador de tentativas de checkout/login por IP.
+		window 1m
+		max 120
+		period 60
+	}
+
+	reverse_proxy /api/* localhost:3000
+	reverse_proxy /* localhost:8000
+
+	tls internal {
+		# Producao: emitir certificados ACME publicos (remover 'internal').
+		issuer internal {
+			provision ok
+		}
+	}
+}
