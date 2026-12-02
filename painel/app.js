@@ -375,7 +375,7 @@
     let fatMes = 0, fatTotal = 0, pedMes = 0;
     list.forEach((s) => Object.keys(s.months || {}).forEach((m) => Object.values(s.months[m]).forEach((v) => { fatTotal += v.f; if (m === mk) { fatMes += v.f; pedMes += v.p; } })));
     const jobs = list.reduce((a, s) => a + (s.store.jobs || 0), 0), formal = list.filter((s) => s.store.formal).length;
-    const k = [[list.length, 'lojas cadastradas'], [anyActive, 'lojas vendendo em algum canal'], [brl(fatMes), 'faturamento no mês (' + mk + ')'], [pedMes, 'pedidos no mês'], [brl(fatTotal), 'faturamento acumulado'], [jobs, 'empregos diretos informados'], [formal, 'MEIs formalizados no programa'], ['a coletar', 'recompra e avaliação média'], ['a coletar', 'pontos de coleta ativos']];
+    const k = [[list.length, 'lojas cadastradas'], [anyActive, 'lojas vendendo em algum canal'], [brl(fatMes), 'faturamento no mês (' + mk + ')'], [pedMes, 'pedidos no mês'], [brl(fatTotal), 'faturamento acumulado'], [jobs, 'empregos diretos informados'], [formal, 'MEIs formalizados no programa'], [list.filter((s) => /^Assinatura/.test(s.store.plan || '')).length, 'lojas pagantes (assinatura)'], ['a coletar', 'recompra e avaliação média'], ['a coletar', 'pontos de coleta ativos']];
     $('#kpis').innerHTML = k.map((x) => '<div class="stat"><b>' + h(x[0]) + '</b><span>' + h(x[1]) + '</span></div>').join('');
     const cols = usedChannels(list);
     $('#funnel').innerHTML = list.length ? cols.map((c) => {
