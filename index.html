@@ -331,7 +331,7 @@ svg text{font-family:var(--sans)}
   <h2>Como achar e validar os primeiros lojistas</h2>
   <p class="sub">O Gemini acha candidatos no Google. Quem confirma é a Receita. Nada de inventar telefone ou CNPJ.</p>
   <div class="grid g3">
-    <div class="card"><h3>1 · Achar</h3><p>Prompt único para o Gemini, por categoria e bairro. Campos sem dado viram <code>NAO_ENCONTRADO</code>.</p><a class="btn" href="docs/prospeccao/prompt-gemini.md">Abrir prompt</a></div>
+    <div class="card"><h3>1 · Achar</h3><p>Prompt único para o Gemini, por categoria e bairro. Campos sem dado viram <code>NAO_ENCONTRADO</code>.</p><a class="btn" href="docs/prospeccao/prompt-gemini-regiao-central.md">Prompt completo (Vilinha → Indaiá)</a></div>
     <div class="card"><h3>2 · Confirmar</h3><p>Pessoa confere o CNPJ na consulta pública da Receita ou com o dono, na visita.</p><a class="btn" href="docs/prospeccao/modelo-prospeccao.csv">Modelo de planilha</a></div>
     <div class="card"><h3>3 · Validar</h3><p>Script confere dígitos, situação ATIVA, MEI e município.</p><a class="btn" href="scripts/validar_cnpj.py">validar_cnpj.py</a></div>
   </div>
@@ -534,6 +534,7 @@ var FILES=[
 ['Jurídico','docs/security-lgpd.md','Segurança e LGPD','Privacidade e proteção de dados','privacidade dados'],
 ['Prospecção','docs/prospeccao/README.md','Fluxo de prospecção','Gemini + Receita; LGPD; primeiro contato','google gemini mei'],
 ['Prospecção','docs/prospeccao/prompt-gemini.md','Prompt do Gemini','Prompt único por categoria e bairro','prompt'],
+['Prospecção','docs/prospeccao/prompt-gemini-regiao-central.md','Prompt completo: Vilinha → Indaiá','10 módulos: inventário, categorias, apoio, apps, logística, quarteirões','gemini regiao central categorias'],
 ['Prospecção','docs/prospeccao/modelo-prospeccao.csv','Modelo de planilha','Cabeçalho da planilha de prospecção','csv'],
 ['Prospecção','scripts/validar_cnpj.py','Validador de CNPJ','Valida dígitos e consulta a Receita','script python'],
 ['Pesquisa','docs/pesquisa/bertioga_plataformas_comparativo_executivo.pdf','Comparativo de canais (PDF)','Taxas e leitura por plataforma','taxa comissao'],

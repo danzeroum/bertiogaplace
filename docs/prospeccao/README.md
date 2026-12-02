@@ -2,6 +2,8 @@
 
 Objetivo: montar a **lista dos primeiros lojistas e quarteirões** com dados públicos, sem inventar nada.
 
+> **Para a região central (Vilinha → Indaiá):** use [`prompt-gemini-regiao-central.md`](prompt-gemini-regiao-central.md), com 10 módulos.
+
 ## Fluxo em 4 passos
 1. **Gemini acha candidatos** (`prompt-gemini.md`): nome, bairro, canais que já usa, palpite de degrau da escada.
 2. **Humano confirma o CNPJ** (consulta pública da Receita ou conversa com o dono).
