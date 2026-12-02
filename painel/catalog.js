@@ -60,11 +60,11 @@ window.MARE_CHANNELS = [
     steps: ['Cadastro do restaurante enviado', 'Cardápio com fotos revisado', 'Horários e área de entrega definidos', 'Pedido-teste feito'], sim: null },
   { id: 'keeta', name: 'Keeta (Meituan)', kind: 'entrega', fits: ['alimentacao'],
     url: 'https://merchant.keeta-global.com/br', help: 'https://courier.keeta-global.com/br',
-    fee: 'Comissão abaixo do líder (promocional) — confirmar', need: 'Confirmar se Bertioga já tem cobertura antes de investir tempo',
+    fee: 'Comissão abaixo do líder (promocional) — confirmar', need: 'Sem evidência pública de cobertura em Bertioga (out/2026: só Santos e São Vicente na Baixada). Testar um CEP no app antes de investir tempo',
     steps: ['Cobertura de Bertioga verificada no portal', 'Cadastro do restaurante enviado', 'Cardápio digital pronto', 'Zona de entrega ativa'], sim: null },
   { id: '99food', name: '99Food (DiDi)', kind: 'entrega', fits: ['alimentacao'],
     url: 'https://food.99app.com/store', help: 'https://food.99app.com/store',
-    fee: 'Sem custo inicial divulgado; confirmar', need: 'Confirmar cobertura na cidade',
+    fee: 'Sem custo inicial divulgado; confirmar', need: 'Já opera em Bertioga desde 21/07/2026 (imprensa); confirmar por CEP no app',
     steps: ['Cobertura verificada', 'Cadastro enviado', 'Cardápio publicado'], sim: null },
 
   /* ---------------- PRESENÇA / SOCIAL ---------------- */
@@ -122,8 +122,8 @@ window.mareRecommend = function (store) {
     add('ifood', 'Único app de entrega já operando no país todo.');
     add('mare', 'Pedido por WhatsApp + Pix, sem comissão de app grande.');
     add('instagram', 'Cardápio e fotos.');
-    add('keeta', 'Só vale quando houver cobertura em Bertioga — confira antes.');
-    add('99food', 'Segunda opção para negociar comissão, quando houver cobertura.');
+    add('99food', 'Já opera em Bertioga desde jul/2026: segunda opção para negociar comissão (confira o CEP).');
+    add('keeta', 'Sem cobertura confirmada em Bertioga: só vale se aparecer no app.');
   } else {
     add('instagram', 'Antes/depois e agenda.');
     add('mare', 'Agenda e pedido por WhatsApp com Pix.');

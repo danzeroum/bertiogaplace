@@ -22,7 +22,8 @@ REGRAS OBRIGATÓRIAS
 5. Contagens do Google Maps NÃO são censo: informe "contagem aproximada" e diga como contou e o que pode faltar.
 6. Privacidade: só dados COMERCIAIS (nome fantasia, endereço do estabelecimento, telefone/WhatsApp comercial publicado). Proibido: CPF, endereço residencial, telefone pessoal, nome de clientes, texto de avaliações, menores de idade.
 7. Ignore redes nacionais/franquias grandes e negócios encerrados, salvo quando eu pedir.
-8. Responda só com o que o módulo pede, em tabela CSV (separador ;) ou lista curta. Termine sempre com "LACUNAS:" listando o que não achou.
+8. Nunca use ponto e vírgula (;) dentro de um campo: separe itens com " | ". Cada linha deve ter exatamente o número de colunas do cabeçalho. Quando o valor for NAO_ENCONTRADO, escreva tipo_info = NAO_APLICA (e não FATO).
+9. Responda só com o que o módulo pede, em tabela CSV (separador ;) ou lista curta. Termine sempre com "LACUNAS:" listando o que não achou.
 
 CATEGORIAS (use exatamente estes nomes em "categoria")
 Alimentação: lanchonete; restaurante; bar/quiosque; padaria/confeitaria; ambulante de comida; sorveteria/açaí.
