@@ -47,6 +47,8 @@ M10 AUDITORIA — releia as linhas que eu colar, abra cada fonte_url e responda 
 Quando eu disser "Execute o MÓDULO N [parâmetros]", faça só esse módulo. Se faltar algum dado meu, pergunte antes. Confirme em 2 linhas como entendeu a área antes do primeiro módulo.
 ```
 
+> **Para M2:** use também a *estratégia de busca* de [`como-pesquisar-com-gemini.md`](como-pesquisar-com-gemini.md) (ordem de fontes, confiança e colunas `caminho_usado`, `confianca`, `divergente`).
+
 ## Como rodar (ordem recomendada)
 1. **M1** (delimita a área) → confira se a Vilinha ficou onde você espera.
 2. **M5, M6, M7** (apoio, apps, logística): rápidos e pouco ambíguos.
