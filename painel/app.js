@@ -375,14 +375,28 @@
     let fatMes = 0, fatTotal = 0, pedMes = 0;
     list.forEach((s) => Object.keys(s.months || {}).forEach((m) => Object.values(s.months[m]).forEach((v) => { fatTotal += v.f; if (m === mk) { fatMes += v.f; pedMes += v.p; } })));
     const jobs = list.reduce((a, s) => a + (s.store.jobs || 0), 0), formal = list.filter((s) => s.store.formal).length;
-    const k = [[list.length, 'lojas cadastradas'], [anyActive, 'lojas vendendo em algum canal'], [brl(fatMes), 'faturamento no mês (' + mk + ')'], [pedMes, 'pedidos no mês'], [brl(fatTotal), 'faturamento acumulado'], [jobs, 'empregos diretos informados'], [formal, 'MEIs formalizados no programa'], [list.filter((s) => /^Assinatura/.test(s.store.plan || '')).length, 'lojas pagantes (assinatura)'], ['a coletar', 'recompra e avaliação média'], ['a coletar', 'pontos de coleta ativos']];
+    const k = [[list.length, 'lojas cadastradas'], [anyActive, 'lojas vendendo em algum canal'], [brl(fatMes), 'faturamento no mês (' + mk + ')'], [pedMes, 'pedidos no mês'], [brl(fatTotal), 'faturamento acumulado'], [jobs, 'empregos diretos informados'], [formal, 'MEIs formalizados no programa'], [list.filter((s) => /^Piloto A/.test(s.store.plan || '')).length, 'lojas pagantes (assinatura)'], ['a coletar', 'recompra e avaliação média'], ['a coletar', 'pontos de coleta ativos']];
     $('#kpis').innerHTML = k.map((x) => '<div class="stat"><b>' + h(x[0]) + '</b><span>' + h(x[1]) + '</span></div>').join('');
+    renderArms(list, mk);
     const cols = usedChannels(list);
     $('#funnel').innerHTML = list.length ? cols.map((c) => {
       const counts = ST.map((st) => list.filter((s) => ((s.ch[c.id] || {}).status || 'nao') === st.id).length);
       const tot = list.length || 1;
       return '<div class="funnel-row"><span>' + h(c.name) + ' <small>(' + usedBy(c.id, 'aprovado') + ' aprov.)</small></span><div class="stack" role="img" aria-label="' + h(c.name) + '">' + ST.map((st, i) => counts[i] ? '<i title="' + h(st.label + ': ' + counts[i]) + '" style="width:' + counts[i] / tot * 100 + '%;background:' + st.color + '"></i>' : '').join('') + '</div></div>';
     }).join('') + '<div class="legend" style="margin-top:10px">' + legendHtml() + '</div>' : '<p class="hint">Sem dados.</p>';
+  }
+  function renderArms(list, mk) {
+    const cfg = op.cfg = Object.assign({ A: 39, B: 1.2, cap: 49 }, op.cfg || {});
+    ['A', 'B', 'cap'].forEach((k) => { const el = $(k === 'cap' ? '#cfgCap' : '#cfg' + k); if (document.activeElement !== el) el.value = cfg[k]; });
+    const A = list.filter((s) => /^Piloto A/.test(s.store.plan || '')), B = list.filter((s) => /^Piloto B/.test(s.store.plan || ''));
+    const maré = (s) => ((s.months || {})[mk] || {}).mare || { p: 0, f: 0 };
+    const recA = A.length * num(cfg.A);
+    const ped = B.reduce((a, s) => a + maré(s).p, 0), recB = B.reduce((a, s) => a + Math.min(maré(s).p * num(cfg.B), num(cfg.cap)), 0);
+    const ativosB = B.filter((s) => maré(s).p > 0).length;
+    $('#arms').innerHTML = [
+      [A.length, 'lojas no piloto A'], [brl(recA), 'A · receita bruta estimada/mês', ], [brl(A.length ? recA / A.length : 0), 'A · por loja'],
+      [B.length, 'lojas no piloto B'], [ped, 'B · pedidos Maré no mês'], [ativosB + '/' + B.length, 'B · lojas com ao menos 1 pedido'], [brl(recB), 'B · receita bruta estimada/mês'], [brl(B.length ? recB / B.length : 0), 'B · por loja']
+    ].map((x) => '<div class="stat"><b>' + h(x[0]) + '</b><span>' + h(x[1]) + '</span></div>').join('');
   }
   function csvEscape(v) { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",;\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   function exportCsv() {
@@ -397,10 +411,10 @@
   }
   function demoOp() {
     const now = Date.now(), d = (n) => now - n * 86400000, mk = monthNow();
-    const mk1 = (i, name, seg, bairro, ch, jobs, formal, m) => { op.stores['demo-' + i] = { app: 'mare-painel', v: 1, id: 'demo-' + i, updatedAt: now, receivedAt: now, store: { name, owner: 'Exemplo', bairro, seg, video: 'nao', jobs, formal, plan: '' }, ch, months: m ? { [mk]: m } : {} }; };
+    const mk1 = (i, name, seg, bairro, ch, jobs, formal, m) => { op.stores['demo-' + i] = { app: 'mare-painel', v: 1, id: 'demo-' + i, updatedAt: now, receivedAt: now, store: { name, owner: 'Exemplo', bairro, seg, video: 'nao', jobs, formal, plan: i % 2 ? 'Piloto A · assinatura' : 'Piloto B · grátis + por pedido' }, ch, months: m ? { [mk]: m } : {} }; };
     const c = (status, ago, extra) => Object.assign({ status, steps: [], handle: '', note: '', next: '', nextDate: '', statusAt: d(ago), updatedAt: d(ago) }, extra || {});
     mk1(1, '[Exemplo] Moda Praia da Rita', 'produto', 'Centrinho', { whatsapp: c('ativo', 40), mercadolivre: c('primeira', 12), tiktokshop: c('analise', 21), shein: c('docs', 5), temu: c('travado', 9, { note: 'Endereço não bate com a Receita' }) }, 1, true, { mercadolivre: { p: 14, f: 1380 } });
-    mk1(2, '[Exemplo] Lanchonete do Zé', 'alimentacao', 'Enseada', { whatsapp: c('ativo', 30), ifood: c('aprovado', 8), keeta: c('nao', 0), mare: c('enviado', 3) }, 2, true, { ifood: { p: 60, f: 2900 } });
+    mk1(2, '[Exemplo] Lanchonete do Zé', 'alimentacao', 'Enseada', { whatsapp: c('ativo', 30), ifood: c('aprovado', 8), keeta: c('nao', 0), mare: c('enviado', 3) }, 2, true, { ifood: { p: 60, f: 2900 }, mare: { p: 18, f: 900 } });
     mk1(3, '[Exemplo] Salão da Ana', 'servico', 'Centrinho', { whatsapp: c('ativo', 50), google: c('aprovado', 18), instagram: c('primeira', 6) }, 0, false, null);
     mk1(4, '[Exemplo] Artesanato Caiçara', 'produto', 'Boracéia', { shopee: c('enviado', 17, { next: 'Cobrar validação', nextDate: '2026-11-25' }), shein: c('analise', 16), whatsapp: c('docs', 4) }, 0, false, null);
     mk1(5, '[Exemplo] Mercadinho Guará', 'alimentacao', 'Guaratuba', { whatsapp: c('ativo', 25), ifood: c('docs', 2), mare: c('aprovado', 6) }, 1, true, { whatsapp: { p: 35, f: 1700 } });
@@ -415,6 +429,7 @@
       if (d && confirm('Remover esta loja do seu quadro?')) { delete op.stores[d.dataset.del]; saveOp(); renderOp(); }
     });
     $('#btnAddStore').onclick = addStoreDialog;
+    [['cfgA', 'A'], ['cfgB', 'B'], ['cfgCap', 'cap']].forEach(([id, k]) => $('#' + id).addEventListener('change', (e) => { op.cfg = Object.assign({ A: 39, B: 1.2, cap: 49 }, op.cfg || {}); op.cfg[k] = Math.max(0, num(e.target.value)); saveOp(); renderOp(); }));
     const importAll = async (items) => {
       const pkgs = []; let bad = 0;
       for (const it of items) { try { pkgs.push(sanitize(await decode(it))); } catch (e) { bad++; } }

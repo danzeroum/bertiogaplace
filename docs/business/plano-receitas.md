@@ -34,7 +34,7 @@ O diagnóstico e a lógica geral estão **coerentes**: SaaS cobra recorrência b
 9. **Ticket Pix de R$ 245,91** é média de todas as transações PF+PJ (inclui transferências e aluguel), não ticket de pedido. Não serve para justificar a taxa.
 10. **Calendário:** "30–90 dias: onboard de 30–50 lojas" cai em jan–fev, o pico que o próprio plano diz concentrar caixa e atenção do lojista. Mesma contradição já apontada na análise de consistência.
 11. **Datas e números desatualizados:** "votação prevista para abril/2026" (trabalho por aplicativo) já passou em dez/2026; população 69.714 (2025) × 64.188 (Censo 2022 no README); 12.064 empresas × 11.800 em outros documentos — datar cada um.
-12. **Sem lado do custo.** Falta equipe, infraestrutura, PSP, WhatsApp, impostos sobre a receita e ponto de equilíbrio. E se o operador for MEI, R$ 1 mi passa de longe o limite do MEI (R$ 81 mil/ano): será preciso ME/EPP.
+12. **Sem lado do custo.** Falta equipe, infraestrutura, PSP, WhatsApp, impostos sobre a receita e ponto de equilíbrio. Sobre o porte: o operador é **ME (Ltda.)**, então R$ 1 mi não estoura o limite do MEI; confirmar com contador o enquadramento no Simples e o CNAE de cada receita (ver `operador-cnpj.md`).
 
 ## Três cenários de receita do ano 1 (R$ mil)
 
@@ -50,7 +50,7 @@ O diagnóstico e a lógica geral estão **coerentes**: SaaS cobra recorrência b
 
 ## Versão recomendada
 
-1. **Preço por tier, um mecanismo só.** Entrada grátis até N pedidos/mês; acima, assinatura fixa (R$ 19–49 MEI; R$ 49–99 ME) **sem** micro-taxa, ou micro-taxa de 1,5–2% **sem** assinatura. Testar os dois no piloto.
+1. **Dois pilotos de cobrança, em paralelo** (ver abaixo), em vez de escolher já.
 2. **Meta realista do ano 1:** 40–60 lojas pagantes, patrocínio 1–2 campanhas, CPSI tratado como **upside** (fora do caixa-base).
 3. **Retirar plataformas (Keeta, Temu etc.) da camada 4** ou, se mantidas, com política escrita de neutralidade (nunca pagam por recomendação).
 4. **Clube de consumidor:** fora do ano 1, ou só patrocinado e contado na camada 3.
@@ -60,3 +60,23 @@ O diagnóstico e a lógica geral estão **coerentes**: SaaS cobra recorrência b
 ## No painel
 
 O campo **Plano/contribuição** da loja agora usa os tiers acima, e o quadro do operador mostra **lojas pagantes** (assinatura). Isso dá a medida real da camada 1 sem planilha à parte.
+
+## Piloto A × Piloto B
+
+| | **A · Assinatura** | **B · Grátis + por pedido** |
+|---|---|---|
+| Lojista paga | Valor fixo/mês (hipótese R$ 39) | R$ 0 para entrar; **valor fixo por pedido** na vitrine Maré (hipótese R$ 1,20), com **teto mensal** (hipótese R$ 49) |
+| Risco do lojista | Paga mesmo sem vender | Zero se não vender |
+| Risco do operador | Churn de quem não vê valor | **Vazamento:** lojista combina por fora do Pix/split para não pagar |
+| Casa melhor com | Serviço e quem vende por agenda/WhatsApp (pedido difícil de medir) | Comida e produto (muito pedido, ticket baixo, sazonal) |
+| Receita | Previsível, não acompanha a temporada | Acompanha a temporada (alta no verão, baixa no inverno) |
+
+**Minha preferência para entrar:** **B** como porta de entrada — valor **fixo por pedido** (não %), com teto que vira assinatura. Motivos: o lojista desconfia e não arrisca nada; a sua própria pesquisa mostrou que % sobre ticket baixo "sangra"; e o valor fixo por pedido é o que o Goomer pratica. **A** deve ser oferecida a serviço/agenda, onde pedido não é mensurável. Mas isso é hipótese: o teste decide.
+
+**Como testar sem enganar a si mesmo**
+- **Sorteie dentro do mesmo bairro e segmento** (alternando lojas), não um bairro para cada braço: senão bairro e modelo se confundem.
+- Hoje só dá para ter **15–30 lojas por braço**: o resultado é indicativo, não estatístico.
+- **Combine a regra antes:** adotar o modelo com maior receita líquida por loja aos 90 dias, desde que a retenção seja ≥ 80% e não haja reclamação de cobrança.
+- **Meça:** lojas ativas D30/D90, pedidos por loja, receita bruta e líquida (menos PSP ≈ 0,9–1,5%), horas de suporte por loja, reclamações, e vazamento (pedidos Maré × pedidos que o lojista admite por fora).
+- Marque cada loja no painel (campo Plano → Piloto A/B). O quadro do operador compara os dois braços com preços editáveis.
+- Calendário: convidar as lojas em fev–mar, fora do pico.

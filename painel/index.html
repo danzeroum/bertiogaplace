@@ -55,7 +55,7 @@
           </label>
           <label class="check"><input id="f_formal" type="checkbox"> Me formalizei (MEI/ME) depois de entrar no programa</label>
           <label>Plano / contribuição (opcional)
-            <select id="f_plan"><option value="">—</option><option>Gratuito (entrada)</option><option>Assinatura MEI</option><option>Assinatura ME/Simples</option><option>Patrocinada</option></select>
+            <select id="f_plan"><option value="">—</option><option>Gratuito (entrada)</option><option>Piloto A · assinatura</option><option>Piloto B · grátis + por pedido</option><option>Patrocinada</option></select>
           </label>
         </div>
       </div>
@@ -197,6 +197,10 @@
 
     <div class="pane" id="op-indicadores" hidden>
       <div class="card"><h2>Indicadores do programa</h2><div id="kpis" class="stats"></div></div>
+      <div class="card"><h2>Piloto A × Piloto B (modelo de cobrança)</h2>
+        <p class="hint">A = assinatura fixa. B = grátis, com valor fixo por pedido feito na vitrine Maré (com teto mensal). Os preços abaixo são <b>hipóteses</b>: ajuste e compare.</p>
+        <div class="grid3"><label>A · assinatura (R$/mês)<input id="cfgA" type="number" step="1" min="0"></label><label>B · valor por pedido (R$)<input id="cfgB" type="number" step="0.1" min="0"></label><label>B · teto mensal (R$)<input id="cfgCap" type="number" step="1" min="0"></label></div>
+        <div id="arms" class="stats" style="margin-top:10px"></div></div>
       <div class="card"><h2>Funil por canal</h2><div id="funnel"></div></div>
     </div>
   </section>
