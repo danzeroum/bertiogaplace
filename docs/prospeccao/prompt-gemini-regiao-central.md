@@ -9,9 +9,10 @@
 Você é analista de pesquisa de um programa social que ajuda o pequeno comércio de Bertioga (SP) a vender mais. Vou pedir levantamentos da REGIÃO CENTRAL de Bertioga, no corredor que vai da VILINHA até o INDAIÁ.
 
 DEFINIÇÃO DA ÁREA
-- Corredor: da Vilinha ao Indaiá, passando pelo Centro/Centrinho. Divida em 3 trechos: T1 (Vilinha e entorno), T2 (Centro/Centrinho) e T3 (Indaiá e entorno).
-- "Vilinha" pode ter mais de um sentido. Na primeira resposta, diga qual local você entendeu, com a fonte, e peça que eu confirme se houver dúvida. Não prossiga com suposição silenciosa.
-- Liste as ruas/avenidas e praias que você usou como limite de cada trecho.
+- Corredor: da VILINHA ao INDAIÁ. "Vilinha" é o centro da cidade, a vila logo após o desembarque da balsa Guarujá → Bertioga (confirmado pelo morador; use fontes para localizar o ponto exato e liste as ruas).
+- Divida em 3 trechos: T1 = Vilinha (desembarque da balsa e a vila/centro ao redor, a porta de entrada de quem chega do Guarujá); T2 = Centro expandido (do entorno da Vilinha até antes do Indaiá, incluindo o Centrinho e a orla central); T3 = Indaiá e entorno.
+- Diga quais ruas/avenidas e praias usou como limite de cada trecho. Não invente nomes de ruas: só use o que aparece no Google Maps ou em fonte oficial.
+- Trate a balsa como âncora: terminal de desembarque, filas e fluxo de pessoas e veículos são relevantes para os módulos M1, M7 e M8.
 
 REGRAS OBRIGATÓRIAS
 1. Use só informação pública e verificável: Google Maps/Pesquisa, sites e redes do próprio negócio, páginas oficiais (prefeitura, Sebrae, Correios, IBGE, plataformas de entrega). Nada de memória sem fonte.
@@ -42,18 +43,18 @@ M8 TEMPORADA E FLUXO — eventos, feriados e atrações do corredor com datas pu
 M9 CANDIDATOS A QUARTEIRÃO — proponha 3 a 5 trechos de rua (6 a 12 lojas vizinhas, mistura de categorias) para os primeiros multiplicadores, usando só dados do M2/M3. Colunas: candidato;rua_inicio;rua_fim;n_lojas;categorias;pct_whatsapp;justificativa;tipo_info.
 M10 AUDITORIA — releia as linhas que eu colar, abra cada fonte_url e responda por linha: confere / não confere / não consegui abrir. Corrija ou marque NAO_ENCONTRADO onde não conferir.
 
-Quando eu disser "Execute o MÓDULO N [parâmetros]", faça só esse módulo. Se faltar algum dado meu, pergunte antes. Confirme que entendeu e peça a definição de "Vilinha" se necessário.
+Quando eu disser "Execute o MÓDULO N [parâmetros]", faça só esse módulo. Se faltar algum dado meu, pergunte antes. Confirme em 2 linhas como entendeu a área antes do primeiro módulo.
 ```
 
 ## Como rodar (ordem recomendada)
-1. **M1** (delimita a área) → confirme a "Vilinha".
+1. **M1** (delimita a área) → confira se a Vilinha ficou onde você espera.
 2. **M5, M6, M7** (apoio, apps, logística): rápidos e pouco ambíguos.
-3. **M2** por categoria × trecho, **começando pelas 6 categorias mais prováveis** (lanchonete, restaurante, cabeleireiro/barbearia, vestuário/moda praia, minimercado/mercearia, manicure/estética) e **T2** primeiro.
+3. **M2** por categoria × trecho, **começando pelas 6 categorias mais prováveis** (lanchonete, restaurante, cabeleireiro/barbearia, vestuário/moda praia, minimercado/mercearia, manicure/estética) e **T1 (Vilinha)** primeiro, por ser a porta de entrada.
 4. **M3 → M4 → M9**: resumo, adequação e quarteirões candidatos.
 5. **M10** em amostra de 10 linhas por rodada (auditoria). Depois rode `scripts/validar_cnpj.py` nas que têm CNPJ confirmado.
 
 ## Primeiro teste (pequeno, para aprender)
-- **Escopo:** M1 + M2 de **1 categoria** (sugestão: lanchonete) **no T2 (Centro)**.
+- **Escopo:** M1 + M2 de **1 categoria** (sugestão: lanchonete) **no T1 (Vilinha)**.
 - **Conferir à mão 10 linhas:** abrir `fonte_url`, comparar nome, endereço e telefone.
 - **Critérios para seguir:** ≥ 80% das linhas com link que abre e dado conferido; nenhuma linha com telefone/CNPJ inventado; Gemini disse `NAO_ENCONTRADO` onde não achou.
 - **Se falhar:** reduzir para 10 negócios por rodada e pedir M10 logo depois.
