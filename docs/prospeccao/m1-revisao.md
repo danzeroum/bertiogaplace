@@ -40,3 +40,19 @@ Execute o MÓDULO 10 (AUDITORIA) nestas linhas do M1: Parque dos Tupiniquins; Pr
 ```
 2. Confira **você** no mapa: a Vilinha está onde você acha, os limites de T1/T2/T3 fazem sentido.
 3. Só então siga para M5, M6 e M7.
+
+---
+
+## Rodada 2 — M10 (auditoria) respondida pelo Gemini
+- **Dados salvos:** `dados/m1-delimitacao-2026-12-02.csv` (bruto do Gemini, 49 linhas) e `dados/m1-delimitacao-2026-12-02_checado.csv` (com `http_status`, `cita_nome` e `revisao`, gerado por `scripts/checar_links.py`).
+- **Melhorou muito:** os 7 pontos foram corrigidos; fontes privadas (Buser, ZAP, Loft etc.) saíram; quase tudo agora cita páginas oficiais da prefeitura. **Os 35 links únicos abrem (HTTP 200)** e 47 de 49 páginas citam o assunto. Contradição da Mogi–Bertioga explicada: a SP-098 termina no km 98,10, no encontro com a Rio–Santos (SP-055), junto ao acesso do Indaiá. Isso bate com o que a prefeitura escreve na página do Portal Indaiá.
+- **Ainda há 7 pontos** (coluna `revisao` no CSV checado). Os principais:
+  1. **UBS Central:** a página oficial a coloca na **Praça Vicente Molinari, 295, Centro** (ex-CEM); o CSV a coloca em Maitinga, e a linha do "Hospital" usa esse mesmo nº 295. Um dos dois está errado.
+  2. **"Hospital Municipal Santa Teresinha":** o nome não está na página citada, que fala em hospital novo em obra.
+  3. **Feira do Bem:** a página da prefeitura é de **17/12/2024** e diz "inaugurada"; a data 13/12/2025 vem de outra fonte, não citada.
+  4. **Poupatempo, polo da balsa, Rua/Avenida Waldemar Costa Filho, notícia da balsa de 2022:** fonte fraca ou nome divergente.
+- **Achado novo:** manchete oficial de 01/12/2026 diz que o espaço da **antiga feirinha** na Av. Anchieta vira área de caminhada e lazer. Provavelmente os feirantes foram para a Feira do Bem. **Perguntar à prefeitura (M5)**: quem eram e onde estão hoje — são candidatos naturais ao primeiro quarteirão.
+- **Limite do método:** "o link abre" e "a página cita a palavra" não provam que a frase do Gemini está certa. Os 7 pontos acima foram os que cruzei à mão.
+
+## Próximo passo
+Ao salvar este M1 como base, tratar os 7 pontos como **pendentes**. Seguir para M5, M6 e M7; no M5 incluir a pergunta da antiga feirinha.

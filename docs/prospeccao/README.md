@@ -10,6 +10,10 @@ Objetivo: montar a **lista dos primeiros lojistas e quarteirões** com dados pú
 3. **Script valida** (`scripts/validar_cnpj.py`): dígitos verificadores, situação ATIVA, MEI sim/não, CNAE, município. Foi testado: CNPJ inventado é barrado, CNPJ real volta com situação e município.
 4. **Visita e entrada no painel:** loja confirmada vira cadastro no modo mutirão; o degrau sugerido vira ponto de partida.
 
+## Ferramentas de conferência
+- `scripts/validar_cnpj.py` — valida CNPJ na Receita.
+- `scripts/checar_links.py` — confere se cada `fonte_url` abre e se a página cita o assunto. Teste com o M1: 49 linhas, 35 links únicos, todos abriram.
+
 ## Por que não deixar só o Gemini
 Modelos de linguagem erram ou inventam telefone, CNPJ e endereço. O Gemini é ótimo para *achar* no Google; a *verdade* vem da Receita e da visita. Por isso o prompt manda escrever `NAO_ENCONTRADO` em vez de chutar, e o script barra CNPJ com dígito errado.
 
