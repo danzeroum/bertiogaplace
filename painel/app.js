@@ -28,10 +28,11 @@
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
 
   /* ---------------------------------------------------------------- estado */
-  const blank = () => ({ v: 1, id: uid(), store: { name: '', owner: '', bairro: 'Centrinho', seg: 'produto', video: 'nao', jobs: 0, formal: false, plan: '' }, ch: {}, months: {}, sim: { price: 99.9, cost: 35, ship: 9, tax: 6, mkt: 0, over: {} }, opPhone: '', updatedAt: 0 });
+  const blank = () => ({ v: 1, id: uid(), store: { name: '', owner: '', bairro: 'Centrinho', seg: 'produto', video: 'nao', jobs: 0, formal: false, plan: '' }, ch: {}, months: {}, sim: { price: 99.9, cost: 35, ship: 9, tax: 6, mkt: 0, over: {} }, simple: { steps: {} }, opPhone: '', updatedAt: 0 });
   let self = Object.assign(blank(), ls.get(LS_SELF) || {});
   self.store = Object.assign(blank().store, self.store || {});
   self.sim = Object.assign(blank().sim, self.sim || {});
+  self.simple = Object.assign({ steps: {} }, self.simple || {});
   let op = ls.get(LS_OP) || { stores: {} };
   if (!op.stores) op.stores = {};
   const saveSelf = () => ls.set(LS_SELF, self);
@@ -448,21 +449,72 @@
     $('#btnOpDemo').onclick = demoOp; $('#btnOpDemoDel').onclick = () => { Object.keys(op.stores).forEach((k) => { if (k.indexOf('demo-') === 0) delete op.stores[k]; }); saveOp(); renderOp(); toast('Exemplos removidos.'); };
   }
 
+
+  /* ============================================================ MODO SIMPLES */
+  const LS_BIG = 'mare.painel.big';
+  const say = (t) => { try { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'pt-BR'; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) { /* sem voz */ } };
+  const hasVoice = () => !!window.speechSynthesis;
+  const ladder = () => window.MARE_LADDER(self.store.seg);
+  const stepsDone = (d) => (self.simple.steps[d.id] || []).length;
+  const degDone = (d) => stepsDone(d) >= d.steps.length;
+  function applyDegrau(d) {
+    if (d.ch) setCh(d.ch, { status: d.ch === 'whatsapp' ? 'ativo' : 'aprovado', statusAt: Date.now(), steps: d.steps.map((_, i) => i).filter((i) => i < CHB[d.ch].steps.length) });
+    if (d.id === 'formal') { self.store.formal = true; touch(); }
+  }
+  function renderSimples() {
+    const body = $('#simpleBody'), s = self.store;
+    if (!s.name) {
+      body.innerHTML = '<div class="card"><h1>Oi! 👋</h1><p class="say">Vamos ver como está a sua loja. O que você vende?</p>' +
+        '<label>Nome da sua loja<input id="sn" autocomplete="off" placeholder="Ex.: Banca da Rita"></label><div class="opts" style="margin-top:14px">' +
+        '<button data-seg="produto">🛍️ Coisas (roupa, artesanato…)</button><button data-seg="alimentacao">🍲 Comida e bebida</button><button data-seg="servico">✂️ Serviço (cabelo, unha, aluguel…)</button></div></div>';
+      $$('#simpleBody [data-seg]').forEach((b) => b.onclick = () => { self.store.name = ($('#sn').value || '').trim().slice(0, 80) || 'Minha loja'; self.store.seg = b.dataset.seg; touch(); renderSimples(); });
+      return;
+    }
+    const L = ladder(); let idx = L.findIndex((d) => !degDone(d)); const all = idx < 0; if (all) idx = L.length - 1;
+    const d = L[idx], n = stepsDone(d), mk = monthNow(), vendas = ((self.months[mk] || {}).whatsapp || {}).p || 0;
+    const intro = 'Oi, ' + s.name + '!';
+    let html = '<div class="card"><h1>' + h(intro) + '</h1>' + (all ? '<p class="say">🎉 Você subiu a escada toda! Parabéns!</p>' : '<p class="say">Você está no degrau ' + (idx + 1) + ' de ' + L.length + '.</p>') +
+      '<div class="stairs" aria-hidden="true">' + L.map((x, i) => '<span class="' + (degDone(x) ? 'done' : i === idx ? 'now' : '') + '">' + (degDone(x) ? '✔' : x.icon) + '</span>').join('') + '</div></div>';
+    if (!all) {
+      html += '<div class="card"><h1>' + d.icon + ' ' + h(d.title) + '</h1><p class="say">' + h(d.why) + '</p>' +
+        '<p class="hint">Passo ' + (n + 1) + ' de ' + d.steps.length + '</p><p class="stepnow">' + h(d.steps[n]) + '</p>' +
+        '<div class="opts">' + (hasVoice() ? '<button id="sayIt">🔊 Ouvir</button>' : '') + '<button class="go" id="didIt">✔ Já fiz</button>' + (n > 0 ? '<button id="undo">↩ Voltar um passo</button>' : '') + '<button class="help" id="needHelp">🆘 Preciso de ajuda</button></div></div>';
+    }
+    html += '<div class="card"><h1>🧾 Vendi!</h1><div class="counter"><b>' + vendas + '</b><span class="say">vendas pelo WhatsApp neste mês</span></div><div class="opts"><button class="go" id="plusSale">+1 Vendi mais uma</button>' + (vendas > 0 ? '<button class="small" id="minusSale">Errei, tirar uma</button>' : '') + '</div></div>' +
+      '<div class="card"><p class="hint">🔒 Nunca diga sua senha nem o código que chega por mensagem para ninguém, nem para o ajudante.</p><div class="opts"><button class="small" id="goFull">Ver painel completo</button></div></div>';
+    body.innerHTML = html;
+    const on = (id, fn) => { const el = $('#' + id); if (el) el.onclick = fn; };
+    on('sayIt', () => say(d.title + '. ' + d.why + ' Passo ' + (n + 1) + '. ' + d.steps[n]));
+    on('didIt', () => { const arr = self.simple.steps[d.id] || []; if (arr.indexOf(n) < 0) arr.push(n); self.simple.steps[d.id] = arr; touch(); if (degDone(d)) { applyDegrau(d); toast('Degrau completo! 🎉'); say('Parabéns! Degrau completo!'); } renderSimples(); });
+    on('undo', () => { const arr = self.simple.steps[d.id] || []; arr.pop(); self.simple.steps[d.id] = arr; touch(); renderSimples(); });
+    on('needHelp', () => {
+      const ph = String(self.opPhone || '').replace(/\D/g, '');
+      const msg = 'Preciso de ajuda na loja ' + s.name + ' (degrau ' + (idx + 1) + ': ' + d.title + ', passo ' + (n + 1) + ').';
+      if (ph) window.open('https://wa.me/' + (ph.length <= 11 ? '55' + ph : ph) + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      else showDlg('<h1>🆘 Fale com seu ajudante</h1><p class="say">Mostre esta tela para o ajudante Maré da sua região.</p><p class="stepnow">' + h(msg) + '</p>');
+    });
+    const sale = (delta) => { self.months[mk] = self.months[mk] || {}; const v = self.months[mk].whatsapp || { p: 0, f: 0 }; v.p = Math.max(0, v.p + delta); self.months[mk].whatsapp = v; touch(); renderSimples(); };
+    on('plusSale', () => sale(1)); on('minusSale', () => sale(-1));
+    on('goFull', () => setMode('lojista'));
+  }
+  $('#bigToggle').onclick = () => { const on = !document.body.classList.contains('big'); document.body.classList.toggle('big', on); $('#bigToggle').setAttribute('aria-pressed', on); ls.set(LS_BIG, on); };
+  if (ls.get(LS_BIG)) { document.body.classList.add('big'); $('#bigToggle').setAttribute('aria-pressed', 'true'); }
+
   /* ------------------------------------------------------------------ modo */
   function setMode(m) {
     ls.set(LS_MODE, m);
-    $('#modeLojista').classList.toggle('on', m === 'lojista'); $('#modeOperador').classList.toggle('on', m === 'operador');
-    $('#viewLojista').hidden = m !== 'lojista'; $('#viewOperador').hidden = m !== 'operador';
-    $('#subtitle').textContent = m === 'lojista' ? 'Projeto Maré · minha loja' : 'Projeto Maré · visão do operador';
-    if (m === 'lojista') renderLojista(); else renderOp();
+    ['Simples', 'Lojista', 'Operador'].forEach((n) => { $('#mode' + n).classList.toggle('on', m === n.toLowerCase()); $('#view' + n).hidden = m !== n.toLowerCase(); });
+    $('#subtitle').textContent = { simples: 'Projeto Maré · passo a passo', lojista: 'Projeto Maré · painel completo', operador: 'Projeto Maré · visão do operador' }[m];
+    if (m === 'simples') renderSimples(); else if (m === 'lojista') renderLojista(); else renderOp();
   }
 
+  $('#modeSimples').onclick = () => setMode('simples');
   $('#modeLojista').onclick = () => setMode('lojista');
   $('#modeOperador').onclick = () => setMode('operador');
   $('#tabsLojista').addEventListener('click', (e) => { const b = e.target.closest('button[data-tab]'); if (b) switchTab(b.dataset.tab); });
   bindInicio(); bindCanais(); bindNumeros(); bindSim(); bindEnviar(); bindAprenda(); bindOp();
   $('#n_month').value = monthNow();
-  setMode(ls.get(LS_MODE) === 'operador' ? 'operador' : 'lojista');
+  setMode(['operador', 'lojista'].indexOf(ls.get(LS_MODE)) >= 0 ? ls.get(LS_MODE) : 'simples');
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(() => {});
   window.__mare = { sanitize, encode, decode }; // facilita testes
 })();

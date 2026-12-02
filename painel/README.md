@@ -6,7 +6,13 @@ Ferramenta simples para o lojista acompanhar **em que pé está cada canal** (re
 - Funciona offline e no celular (PWA). Os dados ficam **no aparelho**.
 - Não guarda CNPJ, senhas nem documentos — só status, anotações e números do mês.
 
-## Como ensinar (10 minutos, com o botão "Carregar loja de exemplo" na aba Aprenda)
+## Três telas: Simples, Completo, Operador
+
+- **Simples** (abre por padrão): para quem tem pouca prática com celular. Um passo por vez, botões grandes, 🔊 Ouvir, 🆘 Pedir ajuda. Escada de 5 degraus (WhatsApp → mapa → Pix com QR → MEI → vender mais). Ver `docs/product/comunicacao-simples.md`.
+- **Completo**: canais, números, simulador, envio.
+- **Operador**: quadro de todas as lojas.
+
+## Como ensinar (tela Completo) (10 minutos, com o botão "Carregar loja de exemplo" na aba Aprenda)
 
 1. **Início** — nome, o que vende, se grava vídeo. O painel recomenda canais *por perfil* (produto, comida ou serviço).
 2. **Canais** — cada cartão tem status (Não iniciado → Documentos → Enviado → Em análise → Aprovado → 1ª venda → Vendendo; ou Travado), checklist do cadastro, taxas, link oficial, próxima ação e data.

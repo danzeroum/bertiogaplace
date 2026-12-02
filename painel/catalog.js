@@ -132,3 +132,20 @@ window.mareRecommend = function (store) {
   }
   return out;
 };
+
+/* Escada de 5 degraus em linguagem simples (um passo por vez). Cada degrau mapeia para um canal (ou para "formalizou"),
+ * assim o quadro do operador continua coerente. Frases curtas, sem sigla. */
+window.MARE_LADDER = function (seg) {
+  const topo = seg === 'alimentacao'
+    ? { id: 'nacional', ch: 'ifood', icon: '🛵', title: 'Entrega em casa', why: 'Cliente pede pelo celular e o entregador leva.', steps: ['Ajudante abre o cadastro com você', 'Tire foto do seu cardápio', 'Confira os preços', 'Faça um pedido de teste'] }
+    : seg === 'servico'
+    ? { id: 'nacional', ch: 'instagram', icon: '📸', title: 'Mostre seu trabalho', why: 'Foto do antes e depois traz cliente novo.', steps: ['Ajudante cria a página com você', 'Tire 3 fotos do seu trabalho', 'Ponha o número do WhatsApp na página', 'Poste a primeira foto'] }
+    : { id: 'nacional', ch: 'mercadolivre', icon: '📦', title: 'Venda para o Brasil todo', why: 'Gente de longe compra e recebe em casa.', steps: ['Escolha 1 produto para começar', 'Ajudante faz o cadastro com você', 'Tire foto do produto', 'Embale e leve ao Correio quando vender'] };
+  return [
+    { id: 'whatsapp', ch: 'whatsapp', icon: '💬', title: 'Seu WhatsApp de loja', why: 'O cliente já fala com você por aqui. Vamos deixar bonito.', steps: ['Baixe o WhatsApp Business (verde, com a letra B)', 'Ponha o nome da sua loja', 'Ponha o horário e o endereço', 'Tire foto dos produtos e dos preços', 'Mande para um cliente ver'] },
+    { id: 'google', ch: 'google', icon: '📍', title: 'Apareça no mapa', why: 'Quem chega na cidade procura no mapa do celular.', steps: ['Abra o Google Maps', 'Procure o nome da sua loja', 'Não achou? Ajudante põe você no mapa', 'Ponha 3 fotos da sua loja'] },
+    { id: 'mare', ch: 'mare', icon: '🔳', title: 'Receba pelo Pix com QR', why: 'O cliente paga na hora, sem troco e sem fiado.', steps: ['Ajudante tira foto dos seus produtos', 'Confira os preços na tela', 'Cole o QR code na sua banca', 'Faça um Pix de teste de R$ 1'] },
+    { id: 'formal', ch: null, icon: '🪪', title: 'Tenha seu MEI', why: 'Com MEI você vende para mais lugares e pode pedir crédito.', steps: ['Separe RG, CPF e um comprovante de casa', 'Ajudante vai com você ao Sebrae Aqui ou à Sala do Empreendedor', 'Guarde o papel do MEI numa pasta'] },
+    topo
+  ];
+};

@@ -13,14 +13,20 @@
 <header class="top">
   <div class="brand"><span class="logo" aria-hidden="true">🌊</span><div><strong>Painel de Canais</strong><small id="subtitle">Projeto Maré · Bertioga</small></div></div>
   <div class="modeswitch" role="tablist" aria-label="Modo">
-    <button id="modeLojista" role="tab" class="on">Minha loja</button>
+    <button id="modeSimples" role="tab" class="on">Simples</button>
+    <button id="modeLojista" role="tab">Completo</button>
     <button id="modeOperador" role="tab">Operador</button>
   </div>
 </header>
 
 <main id="app">
+  <section id="viewSimples" class="simple">
+    <div class="row between"><span></span><button id="bigToggle" aria-pressed="false" title="Letra maior">A+</button></div>
+    <div id="simpleBody"></div>
+  </section>
+
   <!-- ===================== MODO LOJISTA ===================== -->
-  <section id="viewLojista">
+  <section id="viewLojista" hidden>
     <nav class="tabs" id="tabsLojista" role="tablist">
       <button data-tab="inicio" class="on">Início</button>
       <button data-tab="canais">Canais</button>
