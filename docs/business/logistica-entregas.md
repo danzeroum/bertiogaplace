@@ -64,3 +64,9 @@
 - Se a **Morada Express** (Araraquara) e outras cooperativas ainda operam.
 - Situação atual do **PLP 152/2025** e da **CCT** de motoboys.
 - Prioridade de moto na balsa de Bertioga.
+
+## 8. Atualização de 03/12 (rodada P1 e P3 com o Gemini)
+- **Rede local real:** só **6 candidatos** servem; o único formal conferido na Receita é a **Bertlog** (CNPJ ativo, microempresa, CNAE de entrega rápida, em Bertioga). Melhor autônomo no T1: **Riviera Master Express**. T3 (Indaiá): nenhum achado. Detalhe em `docs/prospeccao/motoboys-revisao.md`.
+- **Regra local:** nenhuma lei ou formulário municipal de motofrete achado; ligar para a Secretaria de Segurança e Mobilidade.
+- **Entidades:** ASEMBASA e AMBASA aparecem **INAPTAS** na Receita; Sindimoto-Baixada e Sincomércio estão ativos.
+- **Caminho de formalização:** curso do Detran-SP e crédito no Banco do Povo (que funciona no Poupatempo de Bertioga, ao lado do Sebrae Aqui). A Uber chama o serviço de **Uber Envios**; a 99Entrega aceita até 10 kg e 35×40×30 cm.
