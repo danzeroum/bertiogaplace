@@ -11,6 +11,8 @@ Um esqueleto arquitetural completo (documentação + código + demo) para adapta
 
 > 🗺️ **Comece pelo [guia visual (`index.html`)](index.html)** — todos os documentos, simuladores e o checklist dos próximos 90 dias em uma página.
 >
+> 📞 **Entregas:** [`entregas-caderno.html`](entregas-caderno.html) — roteiro para ligar, visitar e testar parceiros de entrega.
+>
 > 🧭 **Também:** [`painel/`](painel/index.html) — Painel de Canais (gestão simples para lojistas + quadro do operador) · [`docs/analise-consistencia.md`](docs/analise-consistencia.md) — análise de coerência da pesquisa · [`docs/pesquisa/`](docs/pesquisa/) — PDFs e planilha de taxas.
 
 ---

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderno de Entregas</title>
+<meta name="description" content="Caderno para ligar, visitar e testar parceiros de entrega em Bertioga. Anotações ficam só no seu navegador.">
+<style>
+:root{--accent:#0b5c7a;--accent2:#073f55;--soft:#e3f2f7;--gold:#f2a900;--bg:#f6f8fa;--card:#fff;--text:#1c2b33;--muted:#52646e;--line:#d7e0e5;--ok:#2e7d32;--warn:#b26a00;--bad:#b3261e;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:Georgia,Cambria,"Times New Roman",serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#59c0e0;--accent2:#9fdcf0;--soft:#12303b;--bg:#0f171c;--card:#17232a;--text:#e8eff3;--muted:#a5b6bf;--line:#2b3c46;--ok:#81c784;--warn:#ffb74d;--bad:#ff8a80}}
+:root[data-theme=dark]{--accent:#59c0e0;--accent2:#9fdcf0;--soft:#12303b;--bg:#0f171c;--card:#17232a;--text:#e8eff3;--muted:#a5b6bf;--line:#2b3c46;--ok:#81c784;--warn:#ffb74d;--bad:#ff8a80}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--serif)}
+h1,h2,h3,h4,nav,button,label,summary,th,.sans{font-family:var(--sans)}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:8px 14px;flex-wrap:wrap}
+header.top b{font:700 16px var(--sans)}.sp{flex:1}
+.btn,button{font:600 15px var(--sans);min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.p,button.p{background:var(--accent);border-color:var(--accent);color:#fff}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 14px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:61px;z-index:19}
+nav.tabs a{flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font:600 14px var(--sans);color:var(--text)}
+nav.tabs a:hover{background:var(--soft)}
+main{max-width:920px;margin:0 auto;padding:16px 14px 80px}
+section{padding:24px 0;border-top:1px solid var(--line)}section:first-of-type{border-top:0}
+h1{font:800 clamp(26px,4.5vw,38px)/1.15 var(--sans);margin:8px 0}h2{font:800 24px/1.25 var(--sans);margin:0 0 4px}
+.kick{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+.sub{color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(10,40,55,.08)}
+.card h3{margin:0 0 4px;font-size:18px}.meta{font:14px var(--sans);color:var(--muted);margin:0 0 8px}
+.tag{display:inline-block;font:700 12px var(--sans);padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--accent2);margin-right:4px}
+.tag.ok{background:rgba(46,125,50,.15);color:var(--ok)}.tag.w{background:rgba(178,106,0,.15);color:var(--warn)}.tag.b{background:rgba(179,38,30,.13);color:var(--bad)}
+ul.q{margin:6px 0 10px;padding-left:20px}ul.q li{margin:4px 0}
+label.f{display:block;font:600 13px var(--sans);margin:8px 0 2px;color:var(--muted)}
+input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;font:16px var(--sans);padding:8px 10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+textarea{min-height:80px;resize:vertical}
+.row2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font:14px/1.4 var(--sans)}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--accent2)}
+td input{min-width:90px;min-height:38px;padding:5px 8px}
+.call{background:var(--soft);border-left:5px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0;font:15px/1.5 var(--sans)}
+.warn{border-left-color:var(--bad)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font:16px/1.4 var(--sans)}.chk input{width:24px;height:24px;flex:none;margin-top:2px}
+.meter{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+code{font:.88em var(--mono);background:var(--soft);padding:1px 5px;border-radius:4px}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding:6px 0 6px 38px;font-family:var(--sans)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:5px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font:700 14px/28px var(--sans);text-align:center}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:14px var(--sans)}.flow span{background:var(--soft);padding:6px 10px;border-radius:8px}.flow b{color:var(--muted)}
+footer{color:var(--muted);font:14px var(--sans);padding:20px 0}
+@media print{header.top,nav.tabs,.btn,button{display:none!important}body{background:#fff;font-size:11pt}section{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><b>🛵 Caderno de Entregas</b><span class="sp"></span><button id="exp" class="p" type="button">Exportar anotações</button><button id="th" type="button" aria-label="Tema">🌓</button></header>
+<nav class="tabs" aria-label="Seções"><a href="#resumo">Resumo</a><a href="#roteiro">Roteiro</a><a href="#ligar">1 Ligar</a><a href="#visitar">2 Visitar</a><a href="#uber">3 Uber</a><a href="#autonomos">4 Autônomos</a><a href="#formal">5 Formalizar</a><a href="#cotacao">Cotação</a><a href="#regras">Regras</a><a href="#estrutura">Estrutura</a></nav>
+<main>
+
+<section id="resumo">
+  <p class="kick">Atualizado em 03/12/2026 · Projeto Maré</p>
+  <h1>Entregas no mesmo dia em Bertioga: tudo pronto para ligar, visitar e testar</h1>
+  <p class="sub">Resumo do que foi pesquisado e o que fazer, em ordem. Suas anotações ficam <b>só neste navegador</b> (nada vai para a internet). Use o botão “Exportar anotações” para guardar.</p>
+  <div class="card">
+    <b class="sans">Em 6 linhas</b>
+    <ul class="q">
+      <li><b>Objetivo:</b> uma rede local de entregadores, com Uber/99 como reserva, para o pequeno comércio entregar no mesmo dia.</li>
+      <li><b>Rede local real:</b> só <b>6 candidatos</b> servem. O melhor formal é a <b>Bertlog</b> (Receita: CNPJ ativo, microempresa, atividade de entrega rápida, em Bertioga). Melhor autônomo no T1: <b>Riviera Master Express</b>.</li>
+      <li><b>Plataformas:</b> a Uber lista Bertioga (Envios, Envios Moto, Envios+). 99Entrega, Loggi, Lalamove e Envios iFood: <b>não confirmados</b> aqui.</li>
+      <li><b>Regra local:</b> não achei lei ou formulário municipal de motofrete: <b>ligar para a Secretaria de Segurança e Mobilidade</b>.</li>
+      <li><b>Balsa:</b> fila de até ~40 min; o ponto de partida tem de ser dentro de Bertioga.</li>
+      <li><b>Cuidado com pessoas:</b> autônomos só com identificação e opção de sair; telefone deles não vai para o repositório.</li>
+    </ul>
+  </div>
+  <div class="card"><b class="sans">Meu progresso</b><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pm"><i id="pb"></i></div><div class="sans" id="pt" style="font-size:14px;color:var(--muted)"></div><div id="ckAll"></div></div>
+</section>
+
+<section id="roteiro">
+  <p class="kick">Antes de começar</p><h2>Roteiro de abertura (30 segundos)</h2>
+  <div class="call">“Olá, <b>[seu nome]</b>, do <b>Projeto Maré</b>. Estamos montando uma rede de entregas para pequenos comércios de Bertioga, entregas no mesmo dia. Posso te fazer 5 perguntas rápidas? <b>Não estou vendendo nada</b> e você pode pedir para eu não ligar mais.”</div>
+  <div class="card"><h3>Mensagem de WhatsApp (primeiro contato)</h3>
+    <p style="font-family:var(--sans);font-size:15px">“Olá! Sou [nome], do Projeto Maré, que está montando uma rede de entregas para pequenos comércios de Bertioga. Posso te explicar em 2 minutos e combinar um teste de duas semanas? Se não quiser receber mais mensagens, é só responder SAIR.”</p>
+    <button type="button" data-copy="Olá! Sou [nome], do Projeto Maré, que está montando uma rede de entregas para pequenos comércios de Bertioga. Posso te explicar em 2 minutos e combinar um teste de duas semanas? Se não quiser receber mais mensagens, é só responder SAIR.">Copiar mensagem</button></div>
+  <div class="call warn"><b>Nunca:</b> prometer ganho ou volume; pedir senha ou código de SMS; gravar ligação sem avisar; guardar telefone de autônomo no repositório; insistir depois de um “não”.</div>
+</section>
+
+<section id="ligar">
+  <p class="kick">Passo 1</p><h2>Ligar</h2><p class="sub">Três ligações principais e duas de apoio. Preencha o resultado logo após cada uma.</p>
+
+  <div class="card" data-id="sec">
+    <h3>Secretaria Municipal de Segurança e Mobilidade <span class="tag">regra local</span></h3>
+    <p class="meta">Tel (13) 3319-9201 · secretariadeseguranca@bertioga.sp.gov.br · atendimento 9h às 16h · Rua Aprovada 251, 1040, Vista Linda (o DTT pode estar na Rua Elias Nehme, 92, Centro: confirmar)</p>
+    <b class="sans">Perguntar</b>
+    <ul class="q"><li>Bertioga exige <b>autorização local</b> para motofrete além da regra federal? Existe formulário ou lista pública?</li><li>Quem emite e quanto custa? Qual o prazo?</li><li>A prefeitura apoia uma <b>rede de entregadores local</b> (espaço de apoio, como em Araraquara)?</li></ul>
+    <div class="row2"><div><label class="f">Quem atendeu</label><input type="text" data-k="sec.quem"></div><div><label class="f">Resultado</label><select data-k="sec.res"><option value="">—</option><option>Não atendeu</option><option>Respondeu</option><option>Pediu e-mail</option><option>Retornar</option></select></div></div>
+    <label class="f">Anotações</label><textarea data-k="sec.nota"></textarea>
+  </div>
+
+  <div class="card" data-id="bert">
+    <h3>Bertlog Transportes e Motofrete <span class="tag ok">Receita ✔</span> <span class="tag">melhor candidato formal</span></h3>
+    <p class="meta">Tel comercial (13) 99644-1260 · CNPJ 45.129.690/0001-11, <b>ativo</b>, microempresa (não MEI), atividade de <b>entrega rápida</b>, município Bertioga · Maps: Av. Anchieta (Centro) e Rua Três, 2160 (Jd Albatroz), com divergência de endereço · Seg–Sáb 10h–19h · nota 5,0 (42) · site: abrir à mão</p>
+    <b class="sans">Perguntar (use a ficha na seção Cotação)</b>
+    <ul class="q"><li>Valor por entrega no T1, T2 e T3? Mínimo por corrida?</li><li>Quantos motoboys? Quantos em dia de feriado?</li><li>Licença de motofrete, moto de aluguel, curso e <b>seguro</b>?</li><li>Aceita pedido por <b>grupo de WhatsApp</b> e <b>Pix com comprovante</b>? Emite nota?</li><li>Topa <b>teste de 2 semanas</b> com valor fixo combinado?</li></ul>
+    <div class="row2"><div><label class="f">Quem atendeu</label><input type="text" data-k="bert.quem"></div><div><label class="f">Resultado</label><select data-k="bert.res"><option value="">—</option><option>Não atendeu</option><option>Cotou</option><option>Topa teste</option><option>Recusou</option><option>Retornar</option></select></div></div>
+    <label class="f">Anotações</label><textarea data-k="bert.nota"></textarea>
+  </div>
+
+  <div class="card" data-id="sind">
+    <h3>Sindimoto-Baixada (sindicato da categoria) <span class="tag ok">Receita ✔ ativo</span></h3>
+    <p class="meta">Tel (13) 3221-6106 (site com páginas antigas: confirmar) · Av. Bernardino de Campos, 18, sala 507, Santos · CNPJ ativo</p>
+    <b class="sans">Perguntar</b>
+    <ul class="q"><li>Como achar <b>motoboys regularizados</b> em Bertioga? Existe lista, associação ou cooperativa ativa?</li><li>Qual a <b>convenção coletiva</b> vigente (2026/2027) para quem contrata com carteira?</li><li>Aceitam parceria para o <b>caminho de formalização</b> do entregador?</li></ul>
+    <div class="row2"><div><label class="f">Quem atendeu</label><input type="text" data-k="sind.quem"></div><div><label class="f">Resultado</label><select data-k="sind.res"><option value="">—</option><option>Não atendeu</option><option>Respondeu</option><option>Pediu e-mail</option><option>Retornar</option></select></div></div>
+    <label class="f">Anotações</label><textarea data-k="sind.nota"></textarea>
+  </div>
+
+  <div class="card" data-id="sebr">
+    <h3>Apoio: Sebrae Aqui e CDL Bertioga <span class="tag">aliados</span></h3>
+    <p class="meta">Sebrae Aqui (Poupatempo, Av. 19 de Maio, 694/696): tel (13) 3319-9723 (a página publica com erro) · WhatsApp (13) 99613-2402 · seg–sex 9h–16h. CDL: tel (13) 3317-2541 · Av. Anchieta, 1.189.</p>
+    <ul class="q"><li>Sebrae Aqui: ajudam o entregador a abrir <b>MEI</b>? Têm curso para motofretista?</li><li>CDL: quais lojistas já sofrem com entrega? Divulgam o piloto?</li></ul>
+    <label class="f">Anotações</label><textarea data-k="sebr.nota"></textarea>
+  </div>
+</section>
+
+<section id="visitar">
+  <p class="kick">Passo 2</p><h2>Visitar</h2><p class="sub">Vá a pé, em horário comercial, e <b>avise antes</b>. Visita de 20 minutos, como no kit do multiplicador.</p>
+  <div class="card" data-id="riv">
+    <h3>Riviera Master Express <span class="tag w">autônomo com perfil</span> <span class="tag">T1</span></h3>
+    <p class="meta">R. Estêvão da Costa, 740, Centro (confirmar se é ponto comercial antes de ir) · 24 h · nota 5,0 (53 avaliações) · WhatsApp no perfil do Maps</p>
+    <label class="f">Telefone (só neste navegador; copie do cartão do P1)</label><input type="tel" data-k="riv.tel">
+    <label class="f">Anotações da visita</label><textarea data-k="riv.nota"></textarea>
+  </div>
+  <div class="card" data-id="mot">
+    <h3>Motoboy em Bertioga (Motor's Seg) <span class="tag w">autônomo com perfil</span> <span class="tag">T2</span></h3>
+    <p class="meta">Av. Anchieta, 1250, Centro · seg–sáb 8h–18h · nota 4,9 (75 avaliações, a maior amostra) · sem WhatsApp no perfil</p>
+    <label class="f">Telefone (só neste navegador)</label><input type="tel" data-k="mot.tel">
+    <label class="f">Anotações da visita</label><textarea data-k="mot.nota"></textarea>
+  </div>
+  <div class="card"><h3>Roteiro da visita (20 min)</h3>
+    <ol class="steps"><li>Apresente-se e diga que <b>não está vendendo nada</b>.</li><li>Pergunte como é a semana de pedidos e o que mais atrapalha.</li><li>Veja: moto, <b>baú</b>, colete, capacete; peça para ver a <b>licença/curso</b> se ele quiser mostrar.</li><li>Faça as perguntas da ficha de cotação.</li><li>Combine <b>um</b> próximo passo (teste de 2 semanas ou nova conversa).</li></ol>
+    <div class="call warn">Sem foto de pessoa, de documento ou de placa sem permissão. Se ele não quiser, agradeça e saia.</div></div>
+</section>
+
+<section id="uber">
+  <p class="kick">Passo 3</p><h2>Testar a Uber (Envios Moto)</h2>
+  <p class="sub">Para ter um <b>preço de referência</b> antes de negociar. Três cotações, sem precisar pedir a entrega.</p>
+  <ol class="steps"><li>Abra o app da Uber e escolha <b>Envios</b> (ou “Envios Moto”).</li><li>Informe origem e destino em Bertioga e <b>anote o preço e o tempo</b> sem confirmar.</li><li>Repita para os trechos T1→T1, T1→T2 e T2→T3.</li><li>Anote limites: peso, valor e <b>itens proibidos</b> (álcool e remédios).</li><li>Compare com a 99Entrega no app da 99 (moto, até 10 kg e 35×40×30 cm).</li></ol>
+  <div class="scroll"><table><thead><tr><th>Trecho</th><th>Preço Uber (R$)</th><th>Tempo até chegar (min)</th><th>Preço 99 (R$)</th><th>Obs.</th></tr></thead><tbody>
+    <tr><td>T1 → T1</td><td><input type="number" step="0.01" data-k="u1.p"></td><td><input type="number" data-k="u1.t"></td><td><input type="number" step="0.01" data-k="u1.n"></td><td><input type="text" data-k="u1.o"></td></tr>
+    <tr><td>T1 → T2</td><td><input type="number" step="0.01" data-k="u2.p"></td><td><input type="number" data-k="u2.t"></td><td><input type="number" step="0.01" data-k="u2.n"></td><td><input type="text" data-k="u2.o"></td></tr>
+    <tr><td>T2 → T3</td><td><input type="number" step="0.01" data-k="u3.p"></td><td><input type="number" data-k="u3.t"></td><td><input type="number" step="0.01" data-k="u3.n"></td><td><input type="text" data-k="u3.o"></td></tr>
+  </tbody></table></div>
+  <p class="sans" id="uMed" style="font-size:15px"></p>
+  <div class="card"><b class="sans">Depois das 3 cotações</b><ul class="q"><li>10 entregas reais de teste (no piloto) para medir <b>custo e tempo</b> de verdade.</li><li>A disponibilidade da moto varia: se o app não achar, anote o horário.</li></ul></div>
+</section>
+
+<section id="autonomos">
+  <p class="kick">Passo 4</p><h2>Autônomos: como abordar</h2>
+  <div class="call warn"><b>Pessoas físicas.</b> Só quem se anuncia como negócio. Telefone fica <b>só no seu aparelho</b>; o repositório tem <code>REMOVIDO_LGPD</code>. Abordagem: identifique-se, diga o motivo e <b>ofereça sair</b>.</div>
+  <div class="scroll"><table><thead><tr><th>Candidato</th><th>Onde</th><th>Evidência</th><th>Leitura</th></tr></thead><tbody>
+    <tr><td>Riviera Master Express</td><td>T1</td><td>24 h, 53 aval., WhatsApp</td><td>Melhor autônomo no T1</td></tr>
+    <tr><td>Motor's Seg</td><td>T2, Av. Anchieta</td><td>75 aval.</td><td>Mais bem avaliado</td></tr>
+    <tr><td>Fernando Mineiro</td><td>T2, Rio da Praia</td><td>24 h, 19 aval.</td><td>Base possivelmente residencial: só por telefone</td></tr>
+    <tr><td>Edjhones</td><td>Chácara Vista Linda</td><td>24 h, 9 aval.</td><td>Fora do corredor; idem</td></tr>
+    <tr><td>Expresso Log</td><td>T2, R. Gen. Osório</td><td>12 aval.</td><td>Pode ser carga, não entrega rápida</td></tr>
+  </tbody></table></div>
+  <div class="card"><h3>Meus contatos e respostas (só neste navegador)</h3>
+    <div class="row2"><div><label class="f">Candidato</label><input type="text" data-k="a1.n"></div><div><label class="f">Telefone</label><input type="tel" data-k="a1.t"></div><div><label class="f">Resposta</label><select data-k="a1.r"><option value="">—</option><option>Não atendeu</option><option>Topa conversar</option><option>Topa teste</option><option>Pediu para não contatar</option></select></div></div>
+    <div class="row2"><div><label class="f">Candidato</label><input type="text" data-k="a2.n"></div><div><label class="f">Telefone</label><input type="tel" data-k="a2.t"></div><div><label class="f">Resposta</label><select data-k="a2.r"><option value="">—</option><option>Não atendeu</option><option>Topa conversar</option><option>Topa teste</option><option>Pediu para não contatar</option></select></div></div>
+    <label class="f">Quem pediu para não ser contatado (não ligue de novo)</label><textarea data-k="a.opt"></textarea></div>
+</section>
+
+<section id="formal">
+  <p class="kick">Passo 5</p><h2>Caminho do entregador: formalizar</h2>
+  <p class="sub">Parte da rede pode virar emprego formal. As peças existem na cidade; falta combinar.</p>
+  <ol class="steps"><li><b>Curso especializado de motofretista</b> do Detran-SP (30 h EAD + prova, segundo o Gemini; confirmar).</li><li><b>MEI</b> no Sebrae Aqui (gratuito), no Poupatempo de Bertioga.</li><li><b>Crédito</b> no Banco do Povo Paulista (também no Poupatempo): programa <i>Motofretista Seguro</i> (não verifiquei).</li><li><b>Moto na categoria aluguel</b> e inspeção semestral, autorização do órgão de trânsito.</li></ol>
+  <div class="card"><b class="sans">Perguntas ao Sebrae Aqui e ao Banco do Povo</b><ul class="q"><li>O Sebrae Aqui abre MEI de entregador com o CNAE de entrega?</li><li>O Banco do Povo financia equipamento (baú, capacete) ou a moto?</li><li>Dá para fazer um mutirão de formalização para 5 a 10 entregadores?</li></ul><label class="f">Anotações</label><textarea data-k="form.nota"></textarea></div>
+</section>
+
+<section id="cotacao">
+  <p class="kick">Ficha</p><h2>Cotação comparativa</h2><p class="sub">Preencha uma coluna por entregador. Os campos ficam salvos.</p>
+  <div class="scroll"><table><thead><tr><th>Pergunta</th><th>Bertlog</th><th>Entregador 2</th><th>Entregador 3</th></tr></thead><tbody id="cotBody"></tbody></table></div>
+</section>
+
+<section id="regras">
+  <p class="kick">Para ter à mão</p><h2>Regras e riscos</h2>
+  <div class="card"><b class="sans">Motofrete (regra federal)</b><ul class="q"><li>CNH categoria A há 2 anos, <b>21 anos</b> de idade, <b>curso especializado</b>, moto na categoria <b>aluguel</b>, equipamentos de segurança, <b>inspeção semestral</b>, autorização do órgão de trânsito (Lei 12.009/2009; Resolução Contran 943/2022).</li><li>A MP 1.360/2026, que afrouxou as regras, <b>perdeu a validade</b>. Há projeto novo (PL 1419/2026) ainda sem aprovação.</li></ul></div>
+  <div class="card"><b class="sans">Outros pontos</b><ul class="q"><li><b>Trabalho por aplicativo:</b> o projeto de lei saiu da pauta em abril/2026; tratar o entregador como autônomo e consultar advogado antes de ter rede própria.</li><li><b>Convenção coletiva</b> Sincomércio × Sindimoto-Baixada cobre Bertioga para quem contrata com carteira; conferir o texto vigente.</li><li><b>Balsa Guarujá–Bertioga:</b> fila de até ~40 min e paradas por vento; app <i>Travessias</i> e telefone 0800-77-33-711 mostram o tempo.</li><li><b>Entidades inaptas na Receita:</b> ASEMBASA e AMBASA (associações de motoboys de Santos); não contar com elas.</li><li><b>Preço de referência:</b> só um anúncio de Mongaguá (sem data): R$ 18 de saída e R$ 1,79/km acima de 8 km. Ordem de grandeza apenas.</li></ul></div>
+</section>
+
+<section id="estrutura">
+  <p class="kick">A estrutura discutida</p><h2>Como a rede funciona</h2>
+  <div class="card"><b class="sans">Fluxo de um pedido</b>
+    <div class="flow"><span>Pedido (WhatsApp ou vitrine)</span><b>→</b><span>Lojista prepara (meta 15 min)</span><b>→</b><span>Mensagem ao grupo dos credenciados</span><b>→</b><span>O primeiro que aceita leva</span><b>→</b><span>Link de acompanhamento</span><b>→</b><span>Pix e comprovante</span></div></div>
+  <div class="grid"><div class="card"><h3>Camadas de entregador</h3><ul class="q"><li><b>Credenciados locais</b> (3–5): autônomos MEI com licença e seguro; valor fixo por entrega.</li><li><b>Reserva:</b> Uber Envios e 99Entrega quando não há credenciado livre.</li><li><b>Apps de comida:</b> iFood e 99Food para quem já vende neles.</li></ul></div>
+  <div class="card"><h3>Quem paga</h3><ul class="q"><li>Cliente paga taxa fixa por zona (T1, T2, T3).</li><li>Lojista pode subsidiar acima de um valor mínimo de compra.</li><li>O Maré cobra pouco por pedido e paga o entregador por Pix.</li></ul></div>
+  <div class="card"><h3>Piloto de 2 semanas</h3><ul class="q"><li>3 credenciados + 5 lojas do T1 (2 do degrau 1) + 10 entregas pela Uber.</li><li>Medir: tempo, custo, atrasos, recusas, reclamações, pedidos por fora.</li><li>Decidir: a rede local é mais barata ou rápida que a reserva?</li></ul></div></div>
+</section>
+
+<section id="docs"><p class="kick">No repositório</p><h2>Documentos de apoio</h2>
+  <ul class="q" style="font-family:var(--sans)"><li><a href="docs/business/logistica-entregas.md">logistica-entregas.md</a>: pesquisa completa e estrutura</li><li><a href="docs/prospeccao/motoboys-revisao.md">motoboys-revisao.md</a>: P1 e P3 revisados</li><li><a href="docs/prospeccao/dados/p1-motoboys-maps-2026-12-03.csv">p1-motoboys-maps (CSV)</a> e <a href="docs/prospeccao/dados/p3-entidades-regras-motofrete-2026-12-03.csv">p3-entidades (CSV)</a></li><li><a href="docs/product/kit-multiplicador.md">kit-multiplicador.md</a></li><li><a href="index.html">Guia geral do projeto</a></li></ul>
+  <p class="sub">Links relativos funcionam se este arquivo estiver na pasta do repositório.</p></section>
+<footer>Fontes e limites: Receita via BrasilAPI (Bertlog, Sindimoto, Sincomércio, ASEMBASA, AMBASA); Maps, Uber e 99 via Gemini e páginas oficiais; preços e cobertura exata só no app ou por telefone. Não substitui contador ou advogado.</footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var K='mare.caderno.v1',st={};
+try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){st={}}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+/* tema */
+var root=document.documentElement;try{var t=localStorage.getItem('mare.caderno.theme');if(t)root.setAttribute('data-theme',t)}catch(e){}
+$('#th').onclick=function(){var c=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var n=c==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('mare.caderno.theme',n)}catch(e){}};
+/* cotação */
+var COT=['Valor por entrega no T1 (R$)','Valor por entrega no T2 (R$)','Valor por entrega no T3 (R$)','Mínimo por corrida (R$)','Adicional: chuva, noite, domingo','Aceita Pix com comprovante? (sim/não)','Emite recibo ou nota?','Licença de motofrete / moto aluguel / curso?','Seguro?','Atende por grupo de WhatsApp? Tempo médio de aceite','Motoboys disponíveis: dia comum / feriado','Leva produto de loja (não comida) com bag fechada?','Topa teste de 2 semanas com valor fixo?'];
+$('#cotBody').innerHTML=COT.map(function(q,i){return '<tr><td>'+q+'</td>'+[1,2,3].map(function(c){return '<td><input type="text" data-k="c'+i+'.'+c+'"></td>'}).join('')+'</tr>'}).join('');
+/* checklist */
+var CK=['Ligar para a Secretaria de Segurança e Mobilidade (regra local de motofrete)','Ligar para a Bertlog e preencher a cotação','Ligar para o Sindimoto-Baixada','Ligar para o Sebrae Aqui e a CDL','Visitar a Riviera Master Express (T1)','Visitar o Motor\'s Seg (Av. Anchieta, 1250)','Fazer as 3 cotações na Uber e na 99','Conversar com 1 ou 2 autônomos (com identificação e opção de sair)','Perguntar ao Sebrae Aqui e ao Banco do Povo sobre formalização','Decidir o piloto de 2 semanas (3 credenciados + 5 lojas do T1)'];
+$('#ckAll').innerHTML=CK.map(function(t,i){return '<label class="chk"><input type="checkbox" data-k="ck.'+i+'"><span>'+t+'</span></label>'}).join('');
+/* ligar campos */
+$$('[data-k]').forEach(function(el){var k=el.dataset.k;
+  if(el.type==='checkbox'){el.checked=!!st[k];el.addEventListener('change',function(){st[k]=el.checked;save();prog()})}
+  else{if(st[k]!=null)el.value=st[k];el.addEventListener('input',function(){st[k]=el.value;save();if(/^u\d\./.test(k))uber()})}});
+function prog(){var d=CK.filter(function(_,i){return st['ck.'+i]}).length,p=Math.round(d/CK.length*100);$('#pb').style.width=p+'%';$('#pm').setAttribute('aria-valuenow',p);$('#pt').textContent=d+' de '+CK.length+' feitos'}
+function uber(){var ps=[1,2,3].map(function(i){return parseFloat(String(st['u'+i+'.p']||'').replace(',','.'))}).filter(isFinite),ns=[1,2,3].map(function(i){return parseFloat(String(st['u'+i+'.n']||'').replace(',','.'))}).filter(isFinite);
+  var avg=function(a){return a.length?(a.reduce(function(x,y){return x+y},0)/a.length):null},f=function(v){return v==null?'—':'R$ '+v.toFixed(2).replace('.',',')};
+  $('#uMed').textContent='Média Uber: '+f(avg(ps))+' · Média 99: '+f(avg(ns))}
+prog();uber();
+/* copiar */
+$$('[data-copy]').forEach(function(b){b.onclick=function(){var x=b.dataset.copy;if(navigator.clipboard)navigator.clipboard.writeText(x).then(function(){b.textContent='Copiado ✔'},function(){b.textContent='Selecione e copie manualmente'});else b.textContent='Selecione e copie manualmente'}});
+/* exportar */
+function exportTxt(){
+  var L=['CADERNO DE ENTREGAS — Projeto Maré','Exportado em '+new Date().toLocaleString('pt-BR'),''];
+  L.push('PROGRESSO');CK.forEach(function(t,i){L.push((st['ck.'+i]?'[x] ':'[ ] ')+t)});L.push('');
+  var secs=[['sec','Secretaria de Segurança e Mobilidade'],['bert','Bertlog'],['sind','Sindimoto-Baixada'],['sebr','Sebrae Aqui e CDL'],['riv','Riviera Master Express'],['mot','Motor\'s Seg'],['form','Formalização']];
+  secs.forEach(function(s){var ks=Object.keys(st).filter(function(k){return k.indexOf(s[0]+'.')===0&&st[k]&&k.indexOf('ck.')!==0});if(ks.length){L.push(s[1].toUpperCase());ks.forEach(function(k){L.push('  '+k.split('.')[1]+': '+st[k])});L.push('')}});
+  L.push('UBER / 99');[1,2,3].forEach(function(i){L.push('  Trecho '+i+': Uber R$ '+(st['u'+i+'.p']||'—')+', '+(st['u'+i+'.t']||'—')+' min; 99 R$ '+(st['u'+i+'.n']||'—')+(st['u'+i+'.o']?' ('+st['u'+i+'.o']+')':''))});L.push('');
+  L.push('COTAÇÃO');COT.forEach(function(q,i){var v=[1,2,3].map(function(c){return st['c'+i+'.'+c]||'—'}).join(' | ');L.push('  '+q+': '+v)});L.push('');
+  L.push('AUTÔNOMOS');['a1','a2'].forEach(function(a){if(st[a+'.n']||st[a+'.t'])L.push('  '+(st[a+'.n']||'')+' '+(st[a+'.t']||'')+' — '+(st[a+'.r']||''))});if(st['a.opt'])L.push('  NÃO CONTATAR: '+st['a.opt']);
+  var blob=new Blob([L.join('\n')],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='caderno-entregas.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+$('#exp').onclick=exportTxt;
+})();
+</script>
+</body>
+</html>
