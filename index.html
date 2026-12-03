@@ -130,6 +130,20 @@ input[type=range]{padding:0}
 footer.foot{padding:32px 0 60px;color:var(--muted);font:14px/1.5 var(--sans);border-top:1px solid var(--border)}
 code{font:.88em var(--mono);background:var(--accent-soft);padding:1px 5px;border-radius:4px}
 svg text{font-family:var(--sans)}
+
+.tl{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 0 12px;scrollbar-width:thin}
+.tl button{flex:0 0 auto;min-width:44px;min-height:44px;border-radius:999px;border:2px solid var(--border);background:var(--surface);color:var(--text);font:700 15px var(--sans);cursor:pointer;padding:6px 14px}
+.tl button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tl button.done{border-color:var(--gold)}
+#tlPanel h3{margin:0 0 4px;font-size:20px}#tlPanel .sub2{color:var(--muted);margin:0 0 12px;font-family:var(--sans)}
+#tlPanel ul{margin:6px 0 12px;padding-left:20px}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.fnd{border:1px solid var(--border);border-top:5px solid var(--border);border-radius:12px;padding:14px 16px;background:var(--surface);box-shadow:var(--shadow);font-family:var(--sans)}
+.fnd.ok{border-top-color:var(--ok)}.fnd.parc{border-top-color:var(--warn)}.fnd.lac{border-top-color:var(--bad)}
+.fnd h3{margin:0 0 6px;font-size:17px}.fnd p{margin:0 0 8px;font-size:15px;color:var(--text)}
+.sum li{margin:8px 0}
+.st{display:inline-block;font:700 12px var(--sans);border-radius:999px;padding:2px 10px}
+.st.pronto{background:rgba(46,125,50,.16);color:var(--ok)}.st.parcial{background:rgba(178,106,0,.16);color:var(--warn)}.st.falta{background:rgba(179,38,30,.14);color:var(--bad)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media print{header.top,aside.toc,#progress,.who,.sev,.tool input,.btn{display:none!important}body{background:#fff;font-size:12pt}.layout{display:block}section.sec{break-inside:avoid-page}}
 </style>
@@ -162,7 +176,7 @@ svg text{font-family:var(--sans)}
 
 <!-- ============ INÍCIO ============ -->
 <section class="hero" id="inicio" data-toc="Início">
-  <div class="chips"><span class="chip">Bertioga · SP</span><span class="chip">Projeto social</span><span class="chip warn">Em construção</span><span class="chip">Leitura: 10 min</span></div>
+  <div class="chips"><span class="chip">Bertioga · SP</span><span class="chip">Projeto social</span><span class="chip warn">Em construção</span><span class="chip">Atualizado em 03/12/2026</span><span class="chip">Leitura: 12 min</span></div>
   <h1>Ajudar o pequeno comércio de Bertioga a vender mais, passo a passo.</h1>
   <p class="lead">Uma escada de 5 degraus, um ajudante de bairro e um painel simples. Começa na banca mais simples e cresce por multiplicação, quarteirão a quarteirão.</p>
   <div class="stairs" role="group" aria-label="A escada de 5 degraus. Toque num degrau para ver o que ele é.">
@@ -175,6 +189,28 @@ svg text{font-family:var(--sans)}
   <div id="stairInfo" aria-live="polite"></div>
 </section>
 
+<!-- ============ RESUMO ============ -->
+<section class="sec" id="resumo" data-toc="Resumo em 1 minuto">
+  <p class="kicker">Visão do todo</p>
+  <h2>O que estamos construindo, em 1 minuto</h2>
+  <div class="card prose sum"><ul>
+    <li><b>O quê:</b> ajudar o pequeno comércio de Bertioga a vender mais. Uma <b>escada de 5 degraus</b> (WhatsApp → mapa → Pix com QR → MEI → vender mais), um <b>ajudante de bairro</b> que faz os passos <i>com</i> o lojista e um <b>painel simples</b>. Começa voluntário e cresce por multiplicação, quarteirão a quarteirão.</li>
+    <li><b>Como:</b> Painel de Canais (3 telas: Simples, Completo, Operador), guias e kits, e <b>prospecção assistida</b> (Gemini acha, Receita e visita confirmam).</li>
+    <li><b>Dinheiro:</b> ainda <b>não fecha sozinho</b>. Dois pilotos de cobrança (A assinatura, B por pedido); contrato público como bônus; o custo real do operador ainda precisa ser definido.</li>
+    <li><b>O que o campo ensinou:</b> a <b>99Food já opera</b> em Bertioga (desde jul/2026) e a Keeta não; o <b>Sebrae Aqui formaliza MEI de graça</b>; a associação comercial é a <b>CDL</b>; <b>4 de 10 lanchonetes</b> do Centro só existem no Maps.</li>
+    <li><b>Próximo passo:</b> conferir 3 telefones no Maps, visitar a Barraca do Japa e o Carioca, ligar para o Sebrae Aqui e a CDL, e fechar o custo do operador.</li>
+  </ul></div>
+</section>
+
+<!-- ============ JORNADA ============ -->
+<section class="sec" id="jornada" data-toc="A jornada">
+  <p class="kicker">Como chegamos até aqui</p>
+  <h2>As conversas, em 10 etapas</h2>
+  <p class="sub">Toque num número para ver o que ficou decidido em cada etapa e o que mudou.</p>
+  <div class="tl" id="tl" role="group" aria-label="Etapas da jornada"></div>
+  <div class="card" id="tlPanel" aria-live="polite"></div>
+</section>
+
 <!-- ============ COMECE AQUI ============ -->
 <section class="sec" id="comece" data-toc="Comece aqui">
   <p class="kicker">Por onde entrar</p>
@@ -182,6 +218,28 @@ svg text{font-family:var(--sans)}
   <p class="sub">Escolha seu papel. Mostramos só os 3 a 5 documentos que importam para você.</p>
   <div class="who" role="group" aria-label="Escolha seu papel" id="whoBtns"></div>
   <div class="card path" id="whoOut" aria-live="polite"></div>
+</section>
+
+<!-- ============ CAMPO ============ -->
+<section class="sec" id="campo" data-toc="O que o campo mostrou">
+  <p class="kicker">Pesquisa em Bertioga (dez/2026)</p>
+  <h2>O que descobrimos no centro da cidade</h2>
+  <p class="sub">Corredor da Vilinha (balsa) ao Indaiá, levantado com o Gemini e conferido por nós. Cores: <b class="ok">verde</b> conferido, <b class="warn">amarelo</b> parcial, <b class="bad">vermelho</b> lacuna.</p>
+  <div class="cols" id="campoCards"></div>
+</section>
+
+<!-- ============ ESTADO ============ -->
+<section class="sec" id="estado" data-toc="Estado do repositório">
+  <p class="kicker">Honestidade sobre o andamento</p>
+  <h2>O que está pronto e o que falta</h2>
+  <div class="sev" role="group" aria-label="Filtrar por estado" id="stBtns">
+    <button type="button" data-s="todos" aria-pressed="true">Todos</button><button type="button" data-s="pronto" aria-pressed="false">Pronto</button><button type="button" data-s="parcial" aria-pressed="false">Parcial</button><button type="button" data-s="falta" aria-pressed="false">Falta</button>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Item</th><th>Estado</th><th>Nota</th></tr></thead><tbody id="stBody"></tbody></table></div>
+  <h3 class="sans">Já decidido</h3>
+  <ul class="prose" id="decididas"></ul>
+  <h3 class="sans">Ainda em aberto</h3>
+  <ul class="prose" id="abertas"></ul>
 </section>
 
 <!-- ============ A IDEIA ============ -->
@@ -486,7 +544,8 @@ $$('#toolMult input').forEach(function(i){i.addEventListener('input',mult)}); mu
 /* ---- problemas */
 var ISS=[
  ['alta','Cabeleireiro, lanchonete e ambulante não vendem nos marketplaces chineses','Cerca de 60% dos maiores segmentos de Bertioga são serviço e comida. Eles precisam de outro caminho (WhatsApp, mapa, Pix, apps de entrega).'],
- ['alta','Keeta como “iminente” no litoral','O foco declarado para 2027 são as capitais. Cadastrar entregadores agora pode criar expectativa de emprego que não vem.'],
+ ['alta','Keeta no litoral','Sem cobertura confirmada em Bertioga (out/2026: só Santos e São Vicente na Baixada). A 99Food, ao contrário, já opera desde jul/2026. Não recrutar entregadores para a Keeta.'],
+ ['media','Chat do Gemini sem link do lugar','Só o Maps, sem placeId nem link: 4 de 10 lanchonetes sem fonte externa. Para provar os dados, testar a API e visitar.'],
  ['alta','Estratégias misturadas','Mandar lojistas para plataformas de terceiros deixa o histórico de vendas fora da cidade e enfraquece a ideia de crédito local.'],
  ['alta','Calendário: mutirão em janeiro','Janeiro é o pico do comércio. Cadastro em fev–mar.'],
  ['alta','Quem paga o operador','O contrato público vale 35–55% da receita do cenário A e depende de a prefeitura abrir a licitação. Tratar como bônus.'],
@@ -502,11 +561,11 @@ function renderIss(s){
 $$('#sevBtns button').forEach(function(b){b.onclick=function(){$$('#sevBtns button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});renderIss(b.dataset.s)}}); renderIss('todas');
 
 /* ---- checklist */
-var CK=['Recrutar 3–5 multiplicadores em um bairro','Fazer a Trilha do Multiplicador (~8 h) com eles','Testar o Modo Simples com 5 pessoas reais (meta: 4 de 5 completam sozinhas)','Rodar o prompt do Gemini em 1 categoria e validar os CNPJs','Reemitir o cartão CNPJ (o atual é de 17/08/2026)','Contador: confirmar CNAE de cada receita, ISS e enquadramento','Advogado: idade do CNPJ/startup (LC 182, arts. 2º–4º) e termo de voluntário','Preencher o custo real do operador no simulador','Sortear as lojas dos pilotos A e B no mesmo bairro e segmento','Convidar as lojas em fev–mar (fora do pico)','Checar cobertura de iFood, Keeta e 99Food em Bertioga'];
-var ckState={}; try{ckState=JSON.parse(store.get('mare.guia.ck')||'{}')}catch(e){ckState={}}
+var CK=['Conferir telefone e endereço de 3 lanchonetes no Maps (Japa, Júnior\'s, Casa do Pastel)','Visitar a Barraca do Japa e o Pastel e Lanches do Carioca (degrau 1, T1)','Ligar para o Sebrae Aqui e para a CDL com a pauta do projeto','Perguntar à Diretoria de Abastecimento sobre os feirantes da antiga feirinha','Testar iFood, 99Food e Keeta com um CEP de cada trecho','Obter chave de API do Gemini e comparar o método da API com o chat','Recrutar 3–5 multiplicadores em um bairro e fazer a trilha','Testar o Modo Simples com 5 pessoas reais (meta: 4 de 5)','Reemitir o cartão CNPJ (o atual é de 17/08/2026)','Contador: CNAE de cada receita, ISS e enquadramento; advogado: LC 182 e termo de voluntário','Preencher o custo real do operador no simulador e fechar o ponto de equilíbrio','Sortear as lojas dos pilotos A e B no mesmo bairro e segmento'];
+var ckState={}; try{ckState=JSON.parse(store.get('mare.guia.ck2')||'{}')}catch(e){ckState={}}
 function ckRender(){
   $('#ckList').innerHTML=CK.map(function(t,i){return '<label class="check"><input type="checkbox" data-i="'+i+'"'+(ckState[i]?' checked':'')+'><span>'+esc(t)+'</span></label>'}).join('');
-  $$('#ckList input').forEach(function(c){c.onchange=function(){ckState[c.dataset.i]=c.checked;store.set('mare.guia.ck',JSON.stringify(ckState));ckUpd()}});
+  $$('#ckList input').forEach(function(c){c.onchange=function(){ckState[c.dataset.i]=c.checked;store.set('mare.guia.ck2',JSON.stringify(ckState));ckUpd()}});
   ckUpd();
 }
 function ckUpd(){var d=CK.filter(function(_,i){return ckState[i]}).length,p=Math.round(d/CK.length*100);$('#ckBar').style.width=p+'%';$('#ckMeter').setAttribute('aria-valuenow',p);$('#ckTxt').textContent=d+' de '+CK.length+' concluídos';markDone('proximos',d===CK.length)}
@@ -562,6 +621,9 @@ var FILES=[
 ['Arquitetura','docs/references/people-and-resources.md','Referências','Autores e leituras','livros'],
 ['Arquitetura','docs/assets/arch-overview.svg','Mapa da arquitetura (SVG)','Diagrama','svg'],
 ['Arquitetura','docs/assets/china-brasil-map.svg','Mapa China→Brasil (SVG)','Tradução das camadas','svg'],
+['Prospecção','docs/prospeccao/dados/m2-lanchonete-t1-2026-12-03.csv','Dados: lanchonetes T1 (CSV)','10 negócios, 27 colunas, com revisão','csv m2 lanchonete'],
+['Prospecção','docs/prospeccao/dados/m5-ecossistema-apoio-2026-12-02.csv','Dados: ecossistema de apoio (CSV)','18 entidades de Bertioga','csv m5 sebrae cdl'],
+['Prospecção','docs/prospeccao/dados/m1-delimitacao-2026-12-02_checado.csv','Dados: delimitação T1–T3 (CSV)','49 linhas com links conferidos','csv m1'],
 ['Código','backend/README.md','Backend NestJS','API, pedidos, pagamentos, WhatsApp','api nestjs'],
 ['Código','backend/prisma/schema.prisma','Schema Prisma','Banco de dados','sql'],
 ['Código','frontend/README.md','Frontend Next.js','PWA da vitrine','next pwa'],
@@ -586,6 +648,60 @@ var QZ=[
  ['Para quem é a TikTok Shop, a SHEIN e a Temu?',['Quem vende produto físico que pode ser enviado','Cabeleireiros e manicures','Restaurantes'],0,'Comida e serviço têm outro caminho: WhatsApp, mapa, Pix e apps de entrega.']];
 $('#quiz').innerHTML=QZ.map(function(q,i){return '<fieldset><legend>'+(i+1)+'. '+esc(q[0])+'</legend>'+q[1].map(function(o,k){return '<label><input type="radio" name="q'+i+'" value="'+k+'"> '+esc(o)+'</label>'}).join('')+'<div class="fb" id="fb'+i+'" aria-live="polite"></div></fieldset>'}).join('');
 QZ.forEach(function(q,i){$$('input[name=q'+i+']').forEach(function(r){r.onchange=function(){var ok=+r.value===q[2];$('#fb'+i).innerHTML=ok?'<b class="ok">✔ Certo.</b> '+esc(q[3]):'<b class="bad">Ainda não.</b> '+esc(q[3]);var all=QZ.every(function(_,j){var c=$('input[name=q'+j+']:checked');return c&&+c.value===QZ[j][2]});markDone('teste',all)}})});
+
+/* ---- jornada */
+var JOR=[
+['A ideia','O que a China fez, em 5 camadas',['A China montou uma pilha de 5 camadas: bairro como grupo, coordenação pública, logística, pagamento e venda/crédito.','Para Bertioga, falta a camada de <b>organização local</b>; Pix e WhatsApp já existem.'],['Números chineses ficam marcados “a confirmar”; o dado de R$ 700 bi é em yuan, não em reais.'],[['docs/business/china-model-adaptation.md','Modelo chinês adaptado']]],
+['Pesquisa de canais','7 canais comparados',['TikTok Shop, Kwai, Temu, SHEIN, AliExpress, Mercado Livre e Shopee: taxas, requisitos e simulador de margem.','Roteiro de decisão em 3 perguntas e guia de inscrições.'],['Taxa fixa por item castiga ticket baixo; a Temu não é simulável (preço-base negociado).'],[['docs/pesquisa/bertioga_plataformas_comparativo_executivo.pdf','Comparativo (PDF)'],['docs/business/onboarding-inscricoes.md','Guia de inscrições']]],
+['Repositório base','Arquitetura e demo',['Multi-tenant, PWA offline-first, Pix + WhatsApp, onboarding com IA, 5 decisões (ADRs), demo navegável.'],['Backend e frontend são esqueletos <b>não compilados</b>: servem de desenho, não de produto.'],[['docs/architecture/overview.md','Arquitetura'],['demo/index.html','Demo']]],
+['Auditoria','20 incoerências achadas',['Cerca de 60% dos maiores segmentos (serviço e comida) não vendem em marketplaces.','Mutirão em janeiro cai no pico; erros de conta e de unidade.'],['Marketplaces só <b>depois do MEI</b>; mutirão em fev–mar; Keeta não é “iminente”.'],[['docs/analise-consistencia.md','Análise completa']]],
+['Painel de Canais','Status por canal',['Três telas: Simples (um passo, voz, letra grande), Completo (canais, números, simulador) e Operador (quadro de todas as lojas).','Código ou arquivo para enviar o status ao operador por WhatsApp.'],['Não lê as contas das plataformas: o status é informado por quem usa.'],[['painel/index.html','Abrir o painel'],['painel/README.md','Como usar']]],
+['Dinheiro','Quem paga o operador',['Cinco pagadores em camadas; erro de patrocínio corrigido (R$ 240 mil → R$ 60 mil).','Cenários do ano 1: R$ 1,07–1,57 mi (com contrato público), R$ 673 mil (sem), cerca de R$ 59 mil no ritmo do piloto.','Pilotos A (assinatura) e B (por pedido); custo do operador por estágio; operador é ME Ltda.'],['Só o B não paga nem o estágio 0 com 30 lojas; o contrato público vira bônus, não caixa-base.'],[['docs/business/plano-receitas.md','Plano de receitas'],['docs/business/estrutura-custos-operador.md','Custos do operador'],['docs/business/operador-cnpj.md','Cartão CNPJ']]],
+['Jurídico','Contrato público e voluntariado',['CPSI (LC 182): teto R$ 1,6 mi, 12+12 meses, matriz de riscos.','Voluntário só recebe ressarcimento de despesa (Lei 9.608).'],['A “janela até dez/2029” do CNPJ <b>não foi verificada</b>; ISS e CNAE ficam com o contador.'],[['docs/legal/memorando-estruturacao-cpsi.md','Memorando jurídico']]],
+['Para a banca mais simples','Escada, ajudante e multiplicação',['Escada de 5 degraus, ajudante de bairro, quatro níveis de autonomia, linguagem simples.','Multiplicador (8–12 lojas), embaixador de bairro, trilha de ~8 h, kit de 1 página.'],['Fase 0 quase sem custo: voluntários com ressarcimento, nenhum salário.'],[['docs/product/comunicacao-simples.md','Linguagem simples'],['docs/product/kit-multiplicador.md','Kit do multiplicador'],['docs/business/estrutura-e-multiplicacao.md','Estrutura e multiplicação']]],
+['Campo com o Gemini','Prospecção da Vilinha ao Indaiá',['Prompt de 10 módulos; M1 (limites), M5 (apoio), M6 (apps), M7 (logística) e M2 (lanchonetes no T1) rodados e revisados.','Conferidores de links e de CNPJ; guia de como pesquisar melhor.'],['O chat só usa o Maps e não dá link do lugar: para provar dados, falta testar a API.'],[['docs/prospeccao/README.md','Fluxo de prospecção'],['docs/prospeccao/m2-revisao.md','Revisão do M2'],['docs/prospeccao/como-pesquisar-com-gemini.md','Como pesquisar melhor']]],
+['Esta página','Guia vivo do repositório',['Reúne tudo em uma página, com busca nos 60+ arquivos e simuladores.'],['Atualizar a cada rodada.'],[['README.md','README']]]];
+var tlWrap=$('#tl');
+JOR.forEach(function(j,i){var b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Etapa '+(i+1)+': '+j[0]);b.setAttribute('aria-pressed',i===0?'true':'false');b.onclick=function(){tl(i)};tlWrap.appendChild(b)});
+function tl(i){
+  var j=JOR[i];$$('#tl button').forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false');b.classList.toggle('done',k<i)});
+  $('#tlPanel').innerHTML='<h3>'+(i+1)+'. '+esc(j[0])+'</h3><p class="sub2">'+esc(j[1])+'</p><b class="sans">O que ficou</b><ul>'+j[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><b class="sans">O que mudou ou o limite</b><ul>'+j[3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p>'+j[4].map(function(l){return '<a class="btn" href="'+l[0]+'">'+esc(l[1])+'</a>'}).join(' ')+'</p>';
+}
+tl(0);
+
+/* ---- campo */
+var CAMPO=[
+['ok','Quem apoia','O <b>Sebrae Aqui</b> (Poupatempo, Av. 19 de Maio, 694/696) faz a <b>formalização do MEI de graça</b>: é o degrau 4 pronto. A associação comercial é a <b>CDL Bertioga</b> (Av. Anchieta, 1.189). Turismo e Cultura cuida do Receptivo.','docs/prospeccao/m5-revisao.md','M5'],
+['ok','Feira do Bem e Receptivo','A Feirinha do Bem é uma <b>concessão pública</b> à Food Park Morada da Praia: 94 boxes (um setor para artesãos de Bertioga) e 165 vagas. O Receptivo Turístico (CAT) foi inaugurado em 21/11/2026.','docs/prospeccao/m5-revisao.md','M5'],
+['lac','Feirantes da antiga feirinha','O espaço da Av. Anchieta vira área de lazer, mas <b>não há documento</b> sobre para onde foram os feirantes. Quem responde: Diretoria de Abastecimento e Turismo e Cultura.','docs/prospeccao/m5-revisao.md','M5'],
+['ok','Apps de entrega','<b>99Food opera em Bertioga desde 21/07/2026.</b> A <b>Keeta não</b> aparece (11 cidades em out/2026, na Baixada só Santos e São Vicente). O iFood cobre a cidade, mas não consegui abrir as páginas.','docs/prospeccao/m6-revisao.md','M6'],
+['parc','O corredor T1–T3','T1 Vilinha (balsa e centro), T2 centro expandido até o fim de Vista Linda, T3 Indaiá. Os cortes são <b>inferência do Gemini</b>: confira no mapa. Há 7 pontos de fonte ainda a corrigir.','docs/prospeccao/m1-revisao.md','M1'],
+['parc','Logística','Lista de candidatos a ponto de coleta (farmácias e mercados nos três trechos), Correios, J&T e transportadoras. Retirada de Mercado Livre, Shopee e Cainiao <b>não encontrada</b> (não prova que não existe). Motoboys são pessoas físicas: telefones removidos.','docs/prospeccao/m7-revisao.md','M7'],
+['parc','10 lanchonetes do T1','<b>4 estão no degrau 1</b> (só no Maps), 2 no degrau 3 e 4 no degrau 5 (cardápio online). Só o Maps foi usado: telefones e endereços ainda precisam de conferência.','docs/prospeccao/m2-revisao.md','M2'],
+['parc','Como o Gemini pesquisa melhor','Ferramenta Maps na API (com fontes e placeId), Places API, Ask Maps (EUA e Índia, Brasil não confirmado) e Deep Research. Plano: fatos pelo Maps, julgamento pelo Gemini, CNPJ pela Receita, verdade pela visita.','docs/prospeccao/como-pesquisar-com-gemini.md','Guia']];
+$('#campoCards').innerHTML=CAMPO.map(function(c){return '<div class="fnd '+c[0]+'"><h3>'+esc(c[1])+'</h3><p>'+c[2]+'</p><a class="btn" href="'+c[3]+'">'+esc(c[4])+'</a></div>'}).join('');
+
+/* ---- estado */
+var ESTADO=[
+['Painel de Canais (Simples, Completo, Operador)','pronto','Testado no navegador; dados só no aparelho. Falta entrada por voz e por foto.','painel/index.html'],
+['Página guia (esta)','pronto','Estática; não está publicada.','index.html'],
+['Análise de consistência','pronto','20 pontos; vários já corrigidos nos documentos.','docs/analise-consistencia.md'],
+['Plano de receitas e pilotos A×B','parcial','Revisado; depende do custo real do operador.','docs/business/plano-receitas.md'],
+['Simulador de custos do operador','parcial','Planilha com fórmulas; faixas a recalibrar com contador.','docs/business/simulador_custos_operador.xlsx'],
+['Jurídico (CPSI, ISS, CNAE)','parcial','Janela do CNPJ e enquadramento de startup não verificados.','docs/legal/memorando-estruturacao-cpsi.md'],
+['Kit do multiplicador e trilha','parcial','Escritos; ainda não testados com 5 pessoas reais.','docs/product/kit-multiplicador.md'],
+['Prospecção: M1, M5, M6, M7, M2','parcial','Rodados no chat; M2 só com 10 negócios e só Maps.','docs/prospeccao/README.md'],
+['Validador de CNPJ e conferidor de links','pronto','Testados (CNPJ inventado barrado; 49 links do M1 conferidos).','scripts/validar_cnpj.py'],
+['Script Gemini API + Maps','falta','Modelo sem teste; precisa de chave de API.','scripts/gemini_maps_prospect.py'],
+['Backend NestJS e frontend Next.js','falta','Esqueletos não compilados; hoje o painel estático é o produto.','backend/README.md'],
+['Publicação (GitHub Pages)','falta','Ainda não publicado.','README.md'],
+['Primeiro teste com pessoas reais','falta','Nenhuma visita feita ainda.','docs/product/comunicacao-simples.md']];
+var stF='todos';
+function stRender(){$('#stBody').innerHTML=ESTADO.filter(function(e){return stF==='todos'||e[1]===stF}).map(function(e){return '<tr><td><a href="'+e[3]+'">'+esc(e[0])+'</a></td><td><span class="st '+e[1]+'">'+e[1]+'</span></td><td>'+esc(e[2])+'</td></tr>'}).join('')}
+$$('#stBtns button').forEach(function(b){b.onclick=function(){stF=b.dataset.s;$$('#stBtns button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});stRender()}});stRender();
+var DEC=['Marketplaces só depois do MEI; comida e serviço seguem outro caminho (WhatsApp, mapa, Pix, apps de entrega).','Ajudante de bairro faz <i>com</i> o lojista; senha e código de SMS nunca vão para ele.','Voluntário só com ressarcimento de despesa e termo de adesão; primeiro salário é da coordenação.','Dois pilotos de cobrança (A e B), sorteio no mesmo bairro e segmento, 15–30 lojas por braço, regra combinada antes.','Contrato público (CPSI) é bônus fora do caixa-base.','Primeiro teste de campo: lanchonetes no T1 (Vilinha), 10 negócios.','Cadastro das lojas em fev–mar, fora do pico.'];
+var ABR=['Custo mensal real do operador (equipe e infraestrutura).','Quem liga para o Sebrae Aqui e a CDL (sugestão: você).','Conferir telefone e endereço de 3 lanchonetes no Maps e comparar com o chat.','Chave de API do Gemini para o teste do método da API.','Destino dos feirantes da antiga feirinha (perguntar à prefeitura).','Marca única: Projeto Maré, Bertioga Digital ou Feito em Bertioga (e a marca “do Bem” da prefeitura).','Ajudante: voluntário puro ou prestação de serviço por resultado.'];
+$('#decididas').innerHTML=DEC.map(function(x){return '<li>'+x+'</li>'}).join('');$('#abertas').innerHTML=ABR.map(function(x){return '<li>'+x+'</li>'}).join('');
 
 /* ---- sumário e progresso */
 var secs=$$('[data-toc]'),toc=$('#tocList'),doneSecs={};
