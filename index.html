@@ -595,6 +595,7 @@ var FILES=[
 ['Prospecção','docs/prospeccao/prompt-gemini.md','Prompt do Gemini','Prompt único por categoria e bairro','prompt'],
 ['Prospecção','docs/prospeccao/m1-revisao.md','Revisão do M1 (Gemini)','Limites de T1/T2/T3, problemas e correções','gemini revisao delimitacao'],
 ['Prospecção','docs/prospeccao/m2-revisao.md','Revisão do M2: lanchonetes no T1','Primeiro teste de 10 negócios e o que mostra sobre a escada','lanchonete inventario teste'],
+['Negócio','docs/business/logistica-entregas.md','Entregas no mesmo dia: parceiros e estrutura','Uber Flash, 99Entrega, Loggi, Envios iFood, rede local, balsa, motofrete','entrega motoboy parceiro logistica mesmo dia'],
 ['Prospecção','docs/prospeccao/m7-revisao.md','Revisão do M7: logística','Correios, J&T, motoboys, candidatos a ponto de coleta','logistica correios coleta'],
 ['Prospecção','docs/prospeccao/m6-revisao.md','Revisão do M6: apps de entrega','iFood, 99Food e Keeta em Bertioga','ifood 99food keeta entrega'],
 ['Prospecção','docs/prospeccao/como-pesquisar-com-gemini.md','Como pesquisar melhor com o Gemini','Maps, Places API, Ask Maps, estratégia de busca','gemini maps places api'],
@@ -677,6 +678,7 @@ var CAMPO=[
 ['ok','Apps de entrega','<b>99Food opera em Bertioga desde 21/07/2026.</b> A <b>Keeta não</b> aparece (11 cidades em out/2026, na Baixada só Santos e São Vicente). O iFood cobre a cidade, mas não consegui abrir as páginas.','docs/prospeccao/m6-revisao.md','M6'],
 ['parc','O corredor T1–T3','T1 Vilinha (balsa e centro), T2 centro expandido até o fim de Vista Linda, T3 Indaiá. Os cortes são <b>inferência do Gemini</b>: confira no mapa. Há 7 pontos de fonte ainda a corrigir.','docs/prospeccao/m1-revisao.md','M1'],
 ['parc','Logística','Lista de candidatos a ponto de coleta (farmácias e mercados nos três trechos), Correios, J&T e transportadoras. Retirada de Mercado Livre, Shopee e Cainiao <b>não encontrada</b> (não prova que não existe). Motoboys são pessoas físicas: telefones removidos.','docs/prospeccao/m7-revisao.md','M7'],
+['parc','Entregas no mesmo dia','Uber lista Bertioga com moto; 99Entrega, Loggi, Lalamove e Envios iFood <b>não confirmados</b> aqui. A balsa (fila de ~40 min) pede um ponto de partida dentro de Bertioga. Proposta: rede local credenciada + Uber/99 como reserva.','docs/business/logistica-entregas.md','Logística'],
 ['parc','10 lanchonetes do T1','<b>4 estão no degrau 1</b> (só no Maps), 2 no degrau 3 e 4 no degrau 5 (cardápio online). Só o Maps foi usado: telefones e endereços ainda precisam de conferência.','docs/prospeccao/m2-revisao.md','M2'],
 ['parc','Como o Gemini pesquisa melhor','Ferramenta Maps na API (com fontes e placeId), Places API, Ask Maps (EUA e Índia, Brasil não confirmado) e Deep Research. Plano: fatos pelo Maps, julgamento pelo Gemini, CNPJ pela Receita, verdade pela visita.','docs/prospeccao/como-pesquisar-com-gemini.md','Guia']];
 $('#campoCards').innerHTML=CAMPO.map(function(c){return '<div class="fnd '+c[0]+'"><h3>'+esc(c[1])+'</h3><p>'+c[2]+'</p><a class="btn" href="'+c[3]+'">'+esc(c[4])+'</a></div>'}).join('');
@@ -692,6 +694,7 @@ var ESTADO=[
 ['Kit do multiplicador e trilha','parcial','Escritos; ainda não testados com 5 pessoas reais.','docs/product/kit-multiplicador.md'],
 ['Prospecção: M1, M5, M6, M7, M2','parcial','Rodados no chat; M2 só com 10 negócios e só Maps.','docs/prospeccao/README.md'],
 ['Validador de CNPJ e conferidor de links','pronto','Testados (CNPJ inventado barrado; 49 links do M1 conferidos).','scripts/validar_cnpj.py'],
+['Rede de entregas locais (piloto)','falta','Pesquisada e desenhada; falta cotar com 5 motoboys e testar 2 semanas.','docs/business/logistica-entregas.md'],
 ['Script Gemini API + Maps','falta','Modelo sem teste; precisa de chave de API.','scripts/gemini_maps_prospect.py'],
 ['Backend NestJS e frontend Next.js','falta','Esqueletos não compilados; hoje o painel estático é o produto.','backend/README.md'],
 ['Publicação (GitHub Pages)','falta','Ainda não publicado.','README.md'],
@@ -700,7 +703,7 @@ var stF='todos';
 function stRender(){$('#stBody').innerHTML=ESTADO.filter(function(e){return stF==='todos'||e[1]===stF}).map(function(e){return '<tr><td><a href="'+e[3]+'">'+esc(e[0])+'</a></td><td><span class="st '+e[1]+'">'+e[1]+'</span></td><td>'+esc(e[2])+'</td></tr>'}).join('')}
 $$('#stBtns button').forEach(function(b){b.onclick=function(){stF=b.dataset.s;$$('#stBtns button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});stRender()}});stRender();
 var DEC=['Marketplaces só depois do MEI; comida e serviço seguem outro caminho (WhatsApp, mapa, Pix, apps de entrega).','Ajudante de bairro faz <i>com</i> o lojista; senha e código de SMS nunca vão para ele.','Voluntário só com ressarcimento de despesa e termo de adesão; primeiro salário é da coordenação.','Dois pilotos de cobrança (A e B), sorteio no mesmo bairro e segmento, 15–30 lojas por braço, regra combinada antes.','Contrato público (CPSI) é bônus fora do caixa-base.','Primeiro teste de campo: lanchonetes no T1 (Vilinha), 10 negócios.','Cadastro das lojas em fev–mar, fora do pico.'];
-var ABR=['Custo mensal real do operador (equipe e infraestrutura).','Quem liga para o Sebrae Aqui e a CDL (sugestão: você).','Conferir telefone e endereço de 3 lanchonetes no Maps e comparar com o chat.','Chave de API do Gemini para o teste do método da API.','Destino dos feirantes da antiga feirinha (perguntar à prefeitura).','Marca única: Projeto Maré, Bertioga Digital ou Feito em Bertioga (e a marca “do Bem” da prefeitura).','Ajudante: voluntário puro ou prestação de serviço por resultado.'];
+var ABR=['Custo mensal real do operador (equipe e infraestrutura).','Cotar entregas com 5 motoboys/empresas locais e testar Uber Flash (10 entregas).','Quem liga para o Sebrae Aqui e a CDL (sugestão: você).','Conferir telefone e endereço de 3 lanchonetes no Maps e comparar com o chat.','Chave de API do Gemini para o teste do método da API.','Destino dos feirantes da antiga feirinha (perguntar à prefeitura).','Marca única: Projeto Maré, Bertioga Digital ou Feito em Bertioga (e a marca “do Bem” da prefeitura).','Ajudante: voluntário puro ou prestação de serviço por resultado.'];
 $('#decididas').innerHTML=DEC.map(function(x){return '<li>'+x+'</li>'}).join('');$('#abertas').innerHTML=ABR.map(function(x){return '<li>'+x+'</li>'}).join('');
 
 /* ---- sumário e progresso */
